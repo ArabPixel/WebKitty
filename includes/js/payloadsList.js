@@ -292,10 +292,20 @@ var payloadsList = [
     id: "PSVue",
     name: "PlayStation Vue v1.24",
     author: "Sorny",
-    description: "For setting up PlayStation Vue exploit. <br>You need an internet connection to use this payload.<br><strong>This does NOT install and setup download0 nor the save file!</strong>",
+    description: "For setting up PlayStation Vue exploit. <br>You need an internet connection to use this payload.<br><strong>To setup Vue-After-Free, use vaf-install payload</strong>",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PlayStationVue-base-installer.bin",
+    needsPayloadLoader: true
+  },
+  {
+    id: "vaf-install-bin",
+    name: "Vue-After-Slop (vaf-install)",
+    author: "TheVorkMan",
+    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork<br>You need an internet connection to use this payload.",
+    specificFW: "7.00 - 13.04",
+    category: "homebrew",
+    src: homebrewPath + "vaf-install-slop.bin",
     needsPayloadLoader: true
   },
   {
