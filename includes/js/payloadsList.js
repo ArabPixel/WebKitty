@@ -156,10 +156,40 @@ var payloadsList = [
     src: payloadsPath + "ps4-app2usb.bin"
   },
   {
+    id: "Linux512mb",
+    name: "Linux Loader 512MB (recommended)",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Recommended - it works stable on latest kernels with Dynamic VRAM (GTT) <br>Allocates 512MB VRAM as a minimum.",
+    specificFW: "5.05, 6.72 - latest",
+    category: "linux",
+    src: linuxPath + "linux-512mb.elf",
+    needsPayloadLoader: true
+  },
+  {
+    id: "Linux256mb",
+    name: "Linux Loader 256MB",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Allocates 256MB VRAM as a minimum.",
+    specificFW: "5.05, 6.72 - latest",
+    category: "linux",
+    src: linuxPath + "linux-256mb.elf",
+    needsPayloadLoader: true
+  },
+  {
+    id: "Linux128mb",
+    name: "Linux Loader 128MB",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Allocates 128MB VRAM as a minimum.",
+    specificFW: "5.05, 6.72 - latest",
+    category: "linux",
+    src: linuxPath + "linux-128mb.elf",
+    needsPayloadLoader: true
+  },
+  {
     id: "Linux1024mb",
     name: "Linux Loader 1GB",
     author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 1GB VRAM.",
+    description: "Linux Loader for all consoles. Allocates 1GB VRAM as a minimum.",
     specificFW: "5.05, 6.72 - latest",
     category: "linux",
     src: linuxPath + "linux-1024mb.elf",
@@ -169,7 +199,7 @@ var payloadsList = [
     id: "Linux2048mb",
     name: "Linux Loader 2GB",
     author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 2GB VRAM.",
+    description: "Linux Loader for all consoles. Allocates 2GB VRAM as a minimum.",
     specificFW: "5.05, 6.72 - latest",
     category: "linux",
     src: linuxPath + "linux-2048mb.elf",
@@ -179,7 +209,7 @@ var payloadsList = [
     id: "Linux3072mb",
     name: "Linux Loader 3GB",
     author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 3GB VRAM.",
+    description: "Linux Loader for all consoles. Allocates 3GB VRAM as a minimum.",
     specificFW: "5.05, 6.72 - latest",
     category: "linux",
     src: linuxPath + "linux-3072mb.elf",
@@ -189,40 +219,10 @@ var payloadsList = [
     id: "Linux4096mb",
     name: "Linux Loader 4GB",
     author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 4GB VRAM.",
+    description: "Linux Loader for all consoles. Allocates 4GB VRAM as a minimum.",
     specificFW: "5.05, 6.72 - latest",
     category: "linux",
     src: linuxPath + "linux-4096mb.elf",
-    needsPayloadLoader: true
-  },
-  {
-    id: "Linux128mb",
-    name: "Linux Loader 128MB",
-    author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 128MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
-    category: "linux",
-    src: linuxPath + "linux-128mb.elf",
-    needsPayloadLoader: true
-  },
-  {
-    id: "Linux256mb",
-    name: "Linux Loader 256MB",
-    author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 256MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
-    category: "linux",
-    src: linuxPath + "linux-256mb.elf",
-    needsPayloadLoader: true
-  },
-  {
-    id: "Linux512mb",
-    name: "Linux Loader 512MB",
-    author: "ps4boot<br>ArabPixel, rmux",
-    description: "Linux Loader for all consoles. 512MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
-    category: "linux",
-    src: linuxPath + "linux-512mb.elf",
     needsPayloadLoader: true
   },
   {
@@ -292,10 +292,20 @@ var payloadsList = [
     id: "PSVue",
     name: "PlayStation Vue v1.24",
     author: "Sorny",
-    description: "For setting up PlayStation Vue exploit. <br>You need an internet connection to use this payload.<br><strong>This does NOT install and setup download0 nor the save file!</strong>",
+    description: "For setting up PlayStation Vue exploit. <br>You need an internet connection to use this payload.<br><strong>To setup Vue-After-Free, use vaf-install payload</strong>",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PlayStationVue-base-installer.bin",
+    needsPayloadLoader: true
+  },
+  {
+    id: "vaf-install-bin",
+    name: "Vue-After-Slop (vaf-install)",
+    author: "TheVorkMan",
+    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork<br>You need an internet connection to use this payload.",
+    specificFW: "7.00 - 13.04",
+    category: "homebrew",
+    src: homebrewPath + "vaf-install-slop.bin",
     needsPayloadLoader: true
   },
   {
