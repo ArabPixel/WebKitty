@@ -97,9 +97,7 @@ var FIRMWARE_RANGES = [
         label:       'Slopkit Afterglow',
         min:         14.00,
         max:         14.02,
-        isDefault:   true,
-        prefMin:     14.00,
-        prefMax:     14.02
+        isDefault:   false
     },
     {
         id:          EXPLOIT_CHAINS.WOBKOT_LAPSE,
