@@ -83,6 +83,14 @@ CACHE:
 ../../../includes/payloads/Linux/linux-4096mb.elf
 ../../../includes/payloads/Linux/linux-512mb.elf
 ../../../includes/payloads/Linux/linux-64mb.elf
+../../../src/wobkot/ps4/impl.js
+../../../src/wobkot/ps4/afterglow.js
+../../../src/wobkot/kernel.js
+../../../src/wobkot/main.js
+../../../src/wobkot/misc.js
+../../../src/wobkot/thread.js
+../../../src/wobkot/userland.js
+../../../src/wobkot/worker.js
 ../../../src/slopkit-afterglow/afterglow.js
 ../../../src/slopkit-afterglow/core.js
 ../../../src/slopkit-afterglow/int64.js

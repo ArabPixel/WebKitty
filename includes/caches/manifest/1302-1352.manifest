@@ -91,6 +91,14 @@ CACHE:
 ../../../src/relapse/rpc_worker.js
 ../../../src/relapse/jb.js
 ../../../src/relapse/jb.js?v=10
+../../../src/wobkot/ps4/impl.js
+../../../src/wobkot/ps4/afterglow.js
+../../../src/wobkot/kernel.js
+../../../src/wobkot/main.js
+../../../src/wobkot/misc.js
+../../../src/wobkot/thread.js
+../../../src/wobkot/userland.js
+../../../src/wobkot/worker.js
 ../../../src/kpatches/1302.bin
 ../../../src/kpatches/1350.bin
 ../../../src/kpatches/1352.bin

@@ -103,6 +103,7 @@ CACHE:
 ../../../src/relapse/jb.js
 ../../../src/relapse/jb.js?v=10
 ../../../src/wobkot/ps4/impl.js
+../../../src/wobkot/ps4/afterglow.js
 ../../../src/wobkot/kernel.js
 ../../../src/wobkot/lapse.js
 ../../../src/wobkot/main.js

@@ -193,4 +193,5 @@ function updateExploitChainVisibility(fwVersion) {
     toggleVisibility('bpfDoubleFreeExp',      isChainSupported(EXPLOIT_CHAINS.BPF_DOUBLE_FREE, fwNum));
     toggleVisibility('slopkitAfterglowExp',   isChainSupported(EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW, fwNum));
     toggleVisibility('wobkotLapseExp',        isChainSupported(EXPLOIT_CHAINS.WOBKOT_LAPSE, fwNum));
+    toggleVisibility('wobkotAfterglowExp',    isChainSupported(EXPLOIT_CHAINS.WOBKOT_AFTERGLOW, fwNum));
 }

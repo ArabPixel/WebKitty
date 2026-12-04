@@ -132,6 +132,7 @@ CACHE:
 ../../../src/cssfontface/ps4/kernel.js
 ../../../src/cssfontface/ps4/userland.js
 ../../../src/wobkot/ps4/impl.js
+../../../src/wobkot/ps4/afterglow.js
 ../../../src/wobkot/kernel.js
 ../../../src/wobkot/lapse.js
 ../../../src/wobkot/main.js

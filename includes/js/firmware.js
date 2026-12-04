@@ -16,6 +16,7 @@ var EXPLOIT_CHAINS = {
     BPF_DOUBLE_FREE:     8,   // src/bpf-double-free/main.js      (4.50 – 5.07)
     SLOPKIT_AFTERGLOW:   9,   // src/slopkit-afterglow/jb.js      (13.52 – 14.00)
     WOBKOT_LAPSE:        10,  // src/wobkot/main.js               (9.00 – 12.02)
+    WOBKOT_AFTERGLOW:    11   // src/wobkot/afterglow.js          (9.00 – 14.02)
 };
 
 // Exploit chain ranges and preferences
@@ -89,9 +90,7 @@ var FIRMWARE_RANGES = [
         label:       'Slopkit Relapse',
         min:         12.50,
         max:         13.52,
-        isDefault:   true,
-        prefMin:     12.50,
-        prefMax:     13.52
+        isDefault:   false,
     },
     {
         id:          EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW,
@@ -107,9 +106,16 @@ var FIRMWARE_RANGES = [
         label:       'Wobkot Lapse',
         min:         9.00,
         max:         12.02,
+        isDefault:   false,
+    },
+    {
+        id:          EXPLOIT_CHAINS.WOBKOT_AFTERGLOW,
+        label:       'Wobkot Afterglow',
+        min:         9.00,
+        max:         14.02,
         isDefault:   true,
         prefMin:     10.00,
-        prefMax:     12.02
+        prefMax:     14.02
     }
 ];
 
