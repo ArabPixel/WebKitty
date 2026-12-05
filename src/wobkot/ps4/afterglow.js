@@ -37,6 +37,7 @@ function init() {
   arw.view(impl.wk_ADD_RAX_RDI_RET).getBInt(0, true);
   arw.view(impl.wk_MOV_RSP_RDI_RET).getBInt(0, true);
   arw.view(impl.wk_MOV_RAX_QWORD_PTR_RDI_RET).getBInt(0, true);
+  arw.view(impl.wk_MOV_QWORD_PTR_RDI_RAX_RET).getBInt(0, true);
   arw.view(impl.wk_MOV_QWORD_PTR_RDI_RSI_RET).getBInt(0, true);
   arw.view(impl.wk_PUSH_QWORD_PTR_RBX_JMP_QWORD_PTR_RAX).getBInt(0, true);
 
