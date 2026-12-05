@@ -80,6 +80,7 @@ function CheckFW() {
         else if (/Macintosh/.test(userAgent)) user.platform = 'MacOS';
         else if (/Windows/.test(userAgent)) user.platform = 'Windows';
         else if (/Linux/.test(userAgent)) user.platform = 'Linux';
+        else if (/PlayStation 5/.test(userAgent)) user.platform = 'PlayStation 5';
 
         // Restore previously selected firmware for external-device (phone/PC) usage
         if (user.ps4Fw && ui.ps4FwSelect) ui.ps4FwSelect.value = user.ps4Fw;

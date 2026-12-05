@@ -335,7 +335,7 @@ var payloadsList = [
     description: "Itemzflow is a Free and Open source PS4 home menu alternative Itemzflow expands the beyond limits of Sony's ShellUI.<br>You need an internet connection to use this payload.",
     specificFW: "4.73 - latest",
     category: "homebrew",
-    src: homebrewPath + "PS4-Itemzflow-v108.bin",
+    src: homebrewPath + "PS4-Itemzflow-v109.bin",
     needsPayloadLoader: true
   },
   {
