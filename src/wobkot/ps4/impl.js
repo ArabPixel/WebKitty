@@ -66,7 +66,7 @@ async function exploit() {
   const exploitChain = storage.getNumber('exploitChain');
 
   if (exploitChain == EXPLOIT_CHAINS.WOBKOT_LAPSE) {
-    await load_script('src/wobkot/ps4/lapse.js');
+    await load_script('src/wobkot/lapse.js');
   } else {
     await load_script('src/wobkot/ps4/afterglow.js');
   }
