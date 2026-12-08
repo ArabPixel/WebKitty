@@ -156,24 +156,6 @@ var payloadsList = [
     src: payloadsPath + "ps4-app2usb.bin"
   },
   {
-    id: "user-update-unblock",
-    name: "Unblock app patches modification",
-    author: "TheVorkMan",
-    description: "Unblocks app update patch modification. Can be used if other something had blocked updates for all or separate titles.",
-    specificFW: "4.73 - latest",
-    category: "tools",
-    src: payloadsPath + "user-update-unblock.bin"
-  },
-  {
-    id: "user-update-block",
-    name: "Block app patches modification",
-    author: "TheVorkMan",
-    description: "Makes update patch modification for all apps impossible. Useful for blocking automatic app updates from PSN without setting NP enviroment.<br><strong>But makes any patch installation or removal impossible unless unblocked afterwards, including an installation through Package Installer!</strong>",
-    specificFW: "4.73 - latest",
-    category: "tools",
-    src: payloadsPath + "user-update-block.bin"
-  },
-  {
     id: "Linux512mb",
     name: "Linux Loader 512MB (recommended)",
     author: "ps4boot<br>ArabPixel, rmux",
@@ -320,7 +302,7 @@ var payloadsList = [
     id: "vaf-install-bin",
     name: "Vue-After-Slop (vaf-install)",
     author: "TheVorkMan",
-    description: "Installs PlayStation Vue exploit. Blocks Vue app updates. Uses Vue-After-Free fork<br>You need an internet connection to use this payload.",
+    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork<br>You need an internet connection to use this payload.",
     specificFW: "7.00 - 13.04",
     category: "homebrew",
     src: homebrewPath + "vaf-install-slop.bin",
