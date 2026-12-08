@@ -56,7 +56,7 @@ function CheckFW() {
                     return toRemove.indexOf(id) === -1;
                 });
                 elementsToHide.push(
-                    'initial-screen', 'henSelection',
+                    'initial-screen', 'henSelection', 'exploitActions',
                     'autoJbContainer', 'successRate', 'bareboneJBOption', 'chooseExploitChain'
                 );
 
@@ -104,7 +104,7 @@ function CheckFW() {
                 return toRemove2.indexOf(id) === -1;
             });
             elementsToHide.push(
-                'initial-screen', 'henSelection', 'autoJbContainer', 'successRate',
+                'initial-screen', 'henSelection', 'exploitActions', 'autoJbContainer', 'successRate',
                 'bareboneJBOption', 'chooseExploitChain', 'layouts', 'layout', 'theme', 'autoJbOption'
             );
 

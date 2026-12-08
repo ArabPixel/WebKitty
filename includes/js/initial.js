@@ -5,7 +5,7 @@ var projectName = "WebKitty";
 var hideUnsupportedPayloads = false;
 var defaultAutoJbTimer = 5;
 var reloadAfterJb = true;
-var commonMax = 14.02;                 // max supported paylaods
+var commonMax = 14.04;                 // max supported paylaods
 
 var user = {
   currentLanguage: storage.getString('language', 'en'),

@@ -940,14 +940,11 @@ html {
 }
 
 @media (max-width: 980px) {
-    #henSelection {
-        display: contents;
+    #henSelection:not(.hidden) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
     }
-
-    #exploitRun{
-        width: 100% !important;
-    }
-    
 }
 
 /* --- Media Queries for Responsive Classes --- */
@@ -1295,11 +1292,30 @@ html[dir="rtl"] #autoJbTimer {
     white-space: nowrap;
 }
 
-#exploitRun{
-    width: 50%;
+#exploitRun {
+    width: 100%;
+    min-height: 42px;
 }
 
-#exploitRun svg{
+#exploitActions:not(.hidden) {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    text-align: center;
+}
+
+#exploitRun svg {
+    width: 25px;
+    flex: 0 0 auto;
+}
+
+#exploit-status-panel > * + * {
+    margin-top: 16px;
+}
+
+#henSelection > label {
+    margin: 8px;
+}
+
+#exploitActions > button + button {
+    margin-top: 8px;
 }

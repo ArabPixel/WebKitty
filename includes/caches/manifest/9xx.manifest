@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.6
-# Generated on 2026-11-21
+# Generated on 2026-12-08
 
 CACHE:
 ../../../
@@ -39,18 +39,14 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-app-dumper.bin
 ../../../includes/payloads/Bins/ps4-app2usb.bin
 ../../../includes/payloads/Bins/ps4-backup.bin
-../../../includes/payloads/Bins/ps4-disable-aslr.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
 ../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-module-dumper.bin
 ../../../includes/payloads/Bins/ps4-permanent-uart.bin
-../../../includes/payloads/Bins/ps4-pup-decrypt.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
-../../../includes/payloads/Bins/ps4-rif-renamer.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
 ../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/elfldr.bin

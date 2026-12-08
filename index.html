@@ -158,10 +158,10 @@
                         <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
                     </label>
                     <label id="nexHEN-label-initial"
-                        class="hidden flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN<br>Experimental</span>
+                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
                     </label>
                 </div>
             </div>
@@ -179,9 +179,9 @@
         <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
             <div id="exploitContainer" class="grid md:grid-cols-2">
                 <!-- Exploit console panel -->
-                <div id="exploit-status-panel" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
                     <div class="flex justify-between w-auto" style="align-items: baseline;">
-                        <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
+                        <h2 class="text-xl font-semibold mb-4">Exploit status</h2>
                         <button id="successRate" style="white-space: nowrap;"
                             class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
                             onclick="clearStats()">
@@ -194,7 +194,7 @@
                         <pre id='console'><center>--</center></pre>
                     </div>
                     <!-- HEN Selector -->
-                    <div id="henSelection" class="flex items-center justify-center gap-4">
+                    <div id="henSelection" class="flex items-center justify-center">
                         <label
                             class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
                             id="goldhen-label-exploit">
@@ -209,18 +209,21 @@
                             <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
                         </label>
                         <label id="nexHEN-label-exploit"
-                            class="hidden flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
                             <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
                         </label>
+                    </div>
+                    <div id="exploitActions">
                         <button id="exploitRun"
-                            class="flex items-center justify-center bg-blue-600 hover:bg-blue-700 p-2 rounded-full transition-colors">
+                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
-                                class="bi bi-play" viewBox="0 0 16 16">
+                                class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
                                 <path
                                     d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
                             </svg>
+                            <span id="exploitRunLabel">Click to start</span>
                         </button>
                         <button id="autoJbTempStop"
                             class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
@@ -274,7 +277,7 @@
                             </header>
                         </div>
                         <div class="flex items-center flex-col gap-2">
-                            <input type="text" id="ps4IpInput"
+                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
                                 class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
                                 placeholder="PS4 IP Address">
                             <select style="background: transparent;" id="ps4FwSelect"
@@ -342,6 +345,7 @@
                                 <option value="13.52">13.52</option>
                                 <option value="14.00">14.00</option>
                                 <option value="14.02">14.02</option>
+                                <option value="14.04">14.04</option>
                             </select>
                         </div>
                     </div>
@@ -692,6 +696,11 @@
                         <input type="radio" name="language" value="pt-br" class="ml-2"
                             onchange="saveLanguage(this.value);">
                         <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
                     </label>
                 </div>
             </div>

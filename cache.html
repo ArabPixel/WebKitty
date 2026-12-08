@@ -21,6 +21,7 @@
             <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
         </section>
         <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
+        <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
     </main>
 
     <iframe id="cacheFrame" src="about:blank"></iframe>
@@ -36,6 +37,8 @@
         var fillEl = document.getElementById('progressFill');
         var frame = document.getElementById('cacheFrame');
 
+        // display firmware
+        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion
         // Listen for postMessages from the iframe (iframe_cache.js)
         window.addEventListener('message', function (event) {
             var data = event.data;
@@ -82,7 +85,7 @@
                 var reason = data.reason || 'Unknown error';
                 statusEl.textContent = 'Cache error: ' + reason;
                 setTimeout(function () {
-                    window.location.replace(mainPage);
+                    // window.location.replace(mainPage);
                 }, 3000);
             }
         }, false);

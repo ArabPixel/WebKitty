@@ -16,8 +16,8 @@ var payloadsList = [
     
   },
   {
-    id: "BinLoader",
-    name: "Bin Loader",
+    id: "ExploitBinLoader",
+    name: "Exploit Bin Loader",
     author: "Exploit",
     description: "Launches BinLoader server on port 9020 to send bin payloads.",
     specificFW: "4.50 - 5.07, 7.00 - 9.60",
@@ -28,7 +28,7 @@ var payloadsList = [
   {
     id: "ElfLoader",
     name: "Elf Loader",
-    author: "John T&#246;rnblom",
+    author: "John T&#246;rnblom and ItsJokerZz",
     description: "Launches the Elf Loader server on port 9021 to receive ELF payloads.",
     specificFW: "4.71 - latest",
     category: "tools",
@@ -43,6 +43,16 @@ var payloadsList = [
     category: "tools",
     src: payloadsPath + "ps4-disable-updates.bin",
     legacySrc: legacyPayloadsPath + "ps4-disable-updates-legacy.bin"
+  },
+  {
+    id: "EnableUpdates",
+    name: "Enable Updates",
+    author: "Scene Collective",
+    description: "Enables automatic system software updates.",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "ps4-enable-updates.bin",
+    requiresInternet: true
   },
   {
     id: "DBRebuilder",
@@ -96,7 +106,7 @@ var payloadsList = [
     name: "NP Fake Signin",
     author: "earthonion",
     description: "Sets PSN state to 'signed in' on PS4, use after fake activation. Useful for vue after free",
-    specificFW: "4.71 - latest",
+    specificFW: "4.71 - 14.00",
     category: "tools",
     src: payloadsPath + "np-fake-signin-ps4.elf",
     needsPayloadLoader: true
@@ -160,7 +170,7 @@ var payloadsList = [
     name: "Linux Loader 512MB (recommended)",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Recommended - it works stable on latest kernels with Dynamic VRAM (GTT) <br>Allocates 512MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-512mb.elf",
     needsPayloadLoader: true
@@ -170,7 +180,7 @@ var payloadsList = [
     name: "Linux Loader 1GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 1GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-1024mb.elf",
     needsPayloadLoader: true
@@ -180,7 +190,7 @@ var payloadsList = [
     name: "Linux Loader 2GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 2GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-2048mb.elf",
     needsPayloadLoader: true
@@ -190,7 +200,7 @@ var payloadsList = [
     name: "Linux Loader 3GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 3GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-3072mb.elf",
     needsPayloadLoader: true
@@ -200,7 +210,7 @@ var payloadsList = [
     name: "Linux Loader 4GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 4GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-4096mb.elf",
     needsPayloadLoader: true
@@ -210,8 +220,8 @@ var payloadsList = [
     name: "Linux Loader 256MB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 256MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
-    categyory: "linux",
+    specificFW: "5.05, 6.72 - 14.02",
+    category: "linux",
     src: linuxPath + "linux-256mb.elf",
     needsPayloadLoader: true
   },
@@ -220,7 +230,7 @@ var payloadsList = [
     name: "Linux Loader 128MB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 128MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.72 - 14.02",
     category: "linux",
     src: linuxPath + "linux-128mb.elf",
     needsPayloadLoader: true
@@ -230,7 +240,7 @@ var payloadsList = [
     name: "PS4Debug-NG",
     author: "golden, Pharaoh2k",
     description: "Next-Gen version of ps4debug for PlayStation 4",
-    specificFW: "5.05 - latest",
+    specificFW: "5.05 - 14.02",
     category: "advanced",
     src: payloadsPath + "ps4debug-ng_v1.3.4.bin"
   },
@@ -238,10 +248,11 @@ var payloadsList = [
     id: "PUPDecrypt",
     name: "PUP Decrypt",
     author: "andy-man",
-    description: "Payload to decrypt the contents of a firmware update file (PUP) on the PS4",
+    description: "Decrypt the contents of a firmware update file (PUP) on the PS4 to a USB<br>Needs an internet connection",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-pup-decrypt.bin"
+    src: payloadsPath + "ps4-pup-decrypt.bin",
+    requiresInternet: true
   },
   {
     id: "ModuleDumper",
@@ -250,7 +261,8 @@ var payloadsList = [
     description: "Dumps the decrypted modules from /system, /system_ex, /update and the root of the filesystem to a USB device.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-module-dumper.bin"
+    src: payloadsPath + "ps4-module-dumper.bin",
+    requiresInternet: true
   },
   {
     id: "KernelDumper",
@@ -259,7 +271,8 @@ var payloadsList = [
     description: "Dumps the PS4 kernel.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-kernel-dumper.bin"
+    src: payloadsPath + "ps4-kernel-dumper.bin",
+    requiresInternet: true
   },
   {
     id: "DisableASLR",
@@ -268,7 +281,8 @@ var payloadsList = [
     description: "Disables the ASLR (Address space layout randomization) to make working with memory easier/repeatable.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-disable-aslr.bin"
+    src: payloadsPath + "ps4-disable-aslr.bin",
+    requiresInternet: true
   },
   {
     id: "PermanentUART",
@@ -286,66 +300,73 @@ var payloadsList = [
     description: "Renames 'fake' RIFs to 'free' RIFs for better HEN compatibility. Use this if your PKGs only work with Mira+HEN.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-rif-renamer.bin"
+    src: payloadsPath + "ps4-rif-renamer.bin",
+    requiresInternet: true
   },
   {
     id: "PSVue",
     name: "PlayStation Vue v1.24",
     author: "Sorny",
-    description: "For setting up PlayStation Vue exploit. <br>You need an internet connection to use this payload.<br><strong>To setup Vue-After-Free, use vaf-install payload</strong>",
+    description: "For setting up PlayStation Vue exploit.<br><strong>To setup Vue-After-Free, use vaf-install payload</strong>",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PlayStationVue-base-installer.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "vaf-install-bin",
     name: "Vue-After-Slop (vaf-install)",
     author: "TheVorkMan",
-    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork<br>You need an internet connection to use this payload.",
+    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork.",
     specificFW: "7.00 - 13.04",
     category: "homebrew",
     src: homebrewPath + "vaf-install-slop.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "OnlineStoreInstall",
     name: "Homebrew Store",
     author: "LightningMods",
-    description: "Online Installer for the PS4 Homebrew Store.<br>You need an internet connection to use this payload.",
+    description: "Online Installer for the PS4 Homebrew Store.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "online-store-installer.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "ApolloSaveTool",
     name: "Apollo Save Tool",
     author: "Bucanero",
-    description: "Apollo Save Tool is an application to manage save-game files on the PlayStation 4.<br>You need an internet connection to use this payload.",
+    description: "Apollo Save Tool is an application to manage save-game files on the PlayStation 4.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "ApolloSaveToolv232.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Itemzflow",
     name: "Itemzflow Installer",
     author: "LightningMods",
-    description: "Itemzflow is a Free and Open source PS4 home menu alternative Itemzflow expands the beyond limits of Sony's ShellUI.<br>You need an internet connection to use this payload.",
+    description: "Itemzflow is a Free and Open source PS4 home menu alternative Itemzflow expands the beyond limits of Sony's ShellUI.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PS4-Itemzflow-v109.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "PS4Xplorer2.10",
     name: "File Xplorer 2.0",
     author: "Lapy",
-    description: "A File Manager for the PlayStation 4 console.<br>You need an internet connection to use this payload.",
+    description: "A File Manager for the PlayStation 4 console.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PS4-Xplorer-210.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   }
 ];

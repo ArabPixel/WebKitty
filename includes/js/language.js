@@ -192,6 +192,7 @@ function applyLanguage(lang) {
     if (ui.secondHostBtn && ui.secondHostBtn[0]) updateText(ui.secondHostBtn[0], 'secondHostBtn');
     if (ui.secondHostBtn && ui.secondHostBtn[1]) updateText(ui.secondHostBtn[1], 'secondHostBtn');
     updateTitle(ui.exploitRunBtn, 'clickToStart');
+    updateText(document.getElementById('exploitRunLabel'), 'clickToStart');
     updateText(ui.stopAutoJbBtn, 'stopAutoJbBtn');
     updateText(document.getElementById('autoJbTempStop'), 'pauseAutoJbRetry');
 

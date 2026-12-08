@@ -710,14 +710,11 @@ section {
 }
 
 @media (max-width: 980px) {
-    #henSelection {
-        display: contents;
+    #henSelection:not(.hidden) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
     }
-
-    #exploitRun{
-        width: 100% !important;
-    }
-    
 }
 
 /* Small devices (sm) */
@@ -893,12 +890,31 @@ button {
 }
 
 #exploitRun {
-    width: 50%;
+    width: 100%;
+    min-height: 42px;
 }
 
-#exploitRun svg{
+#exploitActions:not(.hidden) {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    text-align: center;
+}
+
+#exploitRun svg {
+    width: 25px;
+    flex: 0 0 auto;
+}
+
+#exploit-status-panel > * + * {
+    margin-top: 16px;
+}
+
+#henSelection > label {
+    margin: 8px;
+}
+
+#exploitActions > button + button {
+    margin-top: 8px;
 }
 
 #DebugConsole:hover {
@@ -935,4 +951,10 @@ html[dir="rtl"] #autoJbTimer {
     align-self: center;
     margin: 0 8px;
     white-space: nowrap;
+}
+
+#henSelection:not(.hidden) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }

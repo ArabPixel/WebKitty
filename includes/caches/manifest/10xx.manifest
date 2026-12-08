@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.4
-# Generated on 2026-12-05
+# Generated on 2026-12-08
 
 CACHE:
 ../../../
@@ -37,18 +37,14 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-app-dumper.bin
 ../../../includes/payloads/Bins/ps4-app2usb.bin
 ../../../includes/payloads/Bins/ps4-backup.bin
-../../../includes/payloads/Bins/ps4-disable-aslr.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
 ../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-module-dumper.bin
 ../../../includes/payloads/Bins/ps4-permanent-uart.bin
-../../../includes/payloads/Bins/ps4-pup-decrypt.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
-../../../includes/payloads/Bins/ps4-rif-renamer.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
 ../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/elfldr.bin
@@ -66,6 +62,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.9.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.10.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
+../../../includes/payloads/HEN/nexHEN-ps4.elf
 ../../../includes/payloads/Linux/linux-32mb.elf
 ../../../includes/payloads/Linux/linux-64mb.elf
 ../../../includes/payloads/Linux/linux-128mb.elf

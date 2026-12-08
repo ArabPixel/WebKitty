@@ -128,6 +128,11 @@ function renderPayloads(payloads) {
             payloadCard.dataset.payloadId = payload.id;
 
             var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
+            var internetRequiredHtml = payload.requiresInternet
+                ? '<span class="inline-flex items-center gap-1 text-sky-300" title="Requires an internet connection" aria-label="Requires an internet connection">' +
+                    '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>' +
+                    '<span>Internet required</span></span>'
+                : '';
 
             payloadCard.innerHTML =
                 '<button class="w-full payloadContainer">' +
@@ -146,6 +151,7 @@ function renderPayloads(payloads) {
                 '<p class="text-start text-white/70 text-sm leading-relaxed">' + payload.description + '</p>' +
                 '<div class="flex items-center justify-between text-xs text-white/60">' +
                 specificFwHtml +
+                internetRequiredHtml +
                 '</div>' +
                 '</div>' +
                 '</button>';

@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v4
-# Generated on 2026-11-21
+# Generated on 2026-12-08
 
 CACHE:
 ../../../
@@ -50,19 +50,14 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-app-dumper.bin
 ../../../includes/payloads/Bins/ps4-app2usb.bin
 ../../../includes/payloads/Bins/ps4-backup.bin
-../../../includes/payloads/Bins/ps4-disable-aslr.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
 ../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-kernel-dumper.bin
-../../../includes/payloads/Bins/ps4-module-dumper.bin
 ../../../includes/payloads/Bins/ps4-permanent-uart.bin
-../../../includes/payloads/Bins/ps4-pup-decrypt.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
-../../../includes/payloads/Bins/ps4-rif-renamer.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
 ../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/ps4-southbridge-detector.bin
@@ -83,6 +78,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/PS4HEN-474.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
+../../../includes/payloads/HEN/nexHEN-ps4.elf
 ../../../includes/payloads/Legacy/ps4-disable-updates-legacy.bin
 ../../../includes/payloads/Legacy/ps4-enable-browser-legacy.bin
 ../../../includes/payloads/Legacy/ps4-ftp-legacy.bin
