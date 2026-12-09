@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.4
-# Generated on 2026-12-08
+# Generated on 2026-12-09
 
 CACHE:
 ../../../
@@ -64,7 +64,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.9.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.10.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
-../../../includes/payloads/HEN/nexHEN-ps4.elf
+../../../includes/payloads/HEN/nexHEN-ps4.bin
 ../../../includes/payloads/Linux/linux-32mb.elf
 ../../../includes/payloads/Linux/linux-64mb.elf
 ../../../includes/payloads/Linux/linux-128mb.elf
