@@ -44,6 +44,7 @@ CACHE:
 ../../../includes/js/languages/pt-br.js
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
+../../../includes/js/languages/ja.js
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
 ../../../includes/payloads/Bins/elfldr.bin

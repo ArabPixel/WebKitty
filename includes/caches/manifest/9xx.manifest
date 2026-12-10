@@ -33,6 +33,7 @@ CACHE:
 ../../../includes/js/languages/pt-br.js
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
+../../../includes/js/languages/ja.js
 ../../../includes/assets/icons/webkitty.svg
 ../../../includes/assets/icons/favicon.ico
 ../../../includes/js/deliverPayload.js
