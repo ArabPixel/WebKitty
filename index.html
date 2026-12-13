@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
@@ -16,8 +16,8 @@
     <meta property="og:title" content="معرض الياسري | خدمات PlayStation">
     <meta property="og:description"
         content="معرض الياسري - باب الشرقي، بغداد. خدمات ومعلومات توافق PlayStation 4 وPlayStation 5.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+    <meta property="og:image" content="https://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://webkitty.arabpixel.net">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
@@ -141,11 +141,10 @@
         if (savedColor) {
             document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
         }
+        var selectedLanguage = localStorage.getItem('language') || "ar";
         var rtlLangs = ["ar", "fa"];
-        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
-            document.dir = "rtl";
-        else
-            document.dir = "ltr";
+        document.documentElement.lang = selectedLanguage;
+        document.documentElement.dir = rtlLangs.indexOf(selectedLanguage) !== -1 ? "rtl" : "ltr";
 
         // redirect to http request
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
@@ -914,7 +913,7 @@
         <a href="#initial-screen">العودة إلى قسم PS4 ↑</a>
       </div>
       <h2 id="ps5-title">مركز PlayStation 5</h2>
-      <p class="ps5-muted">قسم PS5 مدمج في الصفحة نفسها — معلومات التوافق والإعداد المحلي والأوفلاين.</p>
+      <p class="ps5-muted">قسم PS5 مدمج في الصفحة نفسها — معلومات التوافق والإعداد المحلي والأوفلاين. فاحص الإصدار أدناه يتحقق من نطاق المشغّل فقط، ولا يمنح صلاحيات أو ينفذ استغلالاً.</p>
       <div class="ps5-panel">
         <h3>PS5 WebKit Autoloader</h3>
         <p>المشروع الأصلي يعلن نطاق توافق من 3.00 إلى 13.60. هذا النطاق خاص بالمشغّل ولا يعني أن كل إصدار يملك Kernel Exploit أو HEN جاهزاً.</p>
@@ -928,7 +927,7 @@
       <div class="ps5-panel">
         <h3>فحص إصدار Firmware للـ PS5</h3>
         <label for="ps5-fw">أدخل الإصدار:</label>
-        <input id="ps5-fw" inputmode="decimal" placeholder="مثال: 9.60">
+        <input id="ps5-fw" inputmode="decimal" autocomplete="off" aria-describedby="ps5-fw-result" placeholder="مثال: 9.60">
         <button id="ps5-check-fw" type="button">فحص التوافق</button>
         <p class="ps5-result" id="ps5-fw-result" role="status" aria-live="polite">أدخل الإصدار ثم اضغط فحص.</p>
       </div>
@@ -957,14 +956,33 @@
         var input = document.getElementById('ps5-fw');
         var output = document.getElementById('ps5-fw-result');
         function parseVersion(value) {
-          var m = /^\s*(\d{1,2})\.(\d{1,2})\s*$/.exec(value);
-          return m ? Number(m[1]) + Number(m[2]) / 100 : null;
+          var match = /^\s*(\d{1,2})\.(\d{1,2})\s*$/.exec(value);
+          if (!match) return null;
+          var major = Number(match[1]);
+          var minor = Number(match[2]);
+          if (minor > 99) return null;
+          return { major: major, minor: minor };
         }
-        document.getElementById('ps5-check-fw').addEventListener('click', function () {
-          var v = parseVersion(input.value);
-          if (v === null) output.textContent = 'أدخل الإصدار بصيغة صحيحة مثل 9.60.';
-          else if (v >= 3 && v <= 13.60) output.textContent = 'ضمن نطاق المشغّل المعلن 3.00–13.60؛ لا يضمن ذلك نجاح كسر الحماية.';
-          else output.textContent = 'خارج نطاق هذا المشغّل المعلن. راجع المصادر الرسمية ولا تستخدم مساراً غير متوافق.';
+        function isWithinAutoloaderRange(version) {
+          var atLeast300 = version.major > 3 || (version.major === 3 && version.minor >= 0);
+          var atMost1360 = version.major < 13 || (version.major === 13 && version.minor <= 60);
+          return atLeast300 && atMost1360;
+        }
+        function checkFirmware() {
+          var version = parseVersion(input.value);
+          if (!version) {
+            output.textContent = 'أدخل الإصدار بصيغة صحيحة مثل 9.60 أو 13.60.';
+            return;
+          }
+          if (isWithinAutoloaderRange(version)) {
+            output.textContent = 'الإصدار ضمن نطاق WebKit Autoloader المعلن (3.00–13.60) فقط. هذا لا يؤكد توفر Kernel Exploit أو HEN لجهازك.';
+          } else {
+            output.textContent = 'الإصدار خارج نطاق WebKit Autoloader المعلن (3.00–13.60). لا تعرض الصفحة مسار تشغيل لهذا الإصدار.';
+          }
+        }
+        document.getElementById('ps5-check-fw').addEventListener('click', checkFirmware);
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') checkFirmware();
         });
       })();
     </script>
