@@ -261,7 +261,8 @@
                     class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
                     Update Cache
                 </button>
-            </header>
+                            <a id="admin-entry" href="./admin.html" style="display:inline-flex;align-items:center;gap:.4rem;margin:0 .5rem;padding:.55rem .8rem;border:1px solid #416184;border-radius:10px;background:#0b1b2d;color:#dbeafe;text-decoration:none;font-size:.82rem;font-weight:700">✎ إدارة المحتوى</a>
+</header>
 
             <!-- اسم سعد -->
             <h1 class="saad-name" lang="ar" dir="rtl">معرض الياسري</h1>
@@ -1090,6 +1091,31 @@
                 loadSettings();
             }
         });
+    </script>
+    <script>
+    (function () {
+      fetch('./site-config.json', { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('site config unavailable');
+        return response.json();
+      }).then(function (config) {
+        var setText = function (id, value) {
+          var element = document.getElementById(id);
+          if (element && typeof value === 'string') element.textContent = value;
+        };
+        setText('host-brand', config.brandName);
+        setText('host-address', config.address);
+        document.title = (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation';
+        if (typeof window.projectName !== 'undefined') window.projectName = config.brandName || window.projectName;
+        if (typeof window.hostName !== 'undefined') window.hostName = config.address || window.hostName;
+        var phone = String(config.whatsappNumber || '').replace(/[^0-9]/g, '');
+        var wa = document.getElementById('wa-float');
+        if (wa && /^\d{7,18}$/.test(phone)) wa.href = 'https://wa.me/' + phone;
+        var address = document.getElementById('host-address');
+        if (address && config.contactPhone) address.setAttribute('aria-label', 'رقم التواصل: ' + config.contactPhone);
+      }).catch(function (error) {
+        console.info('Using built-in showroom defaults.', error);
+      });
+    })();
     </script>
 </body>
 
