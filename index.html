@@ -289,6 +289,9 @@
             <!-- Host name -->
             <h1 id="host-brand" lang="ar" dir="rtl">معرض الياسري</h1>
             <p id="host-address" lang="ar" dir="rtl" style="margin-top:.5rem;color:#cbd5e1;font-weight:700;text-align:center">باب الشرقي - بغداد</p>
+            <h2 id="site-hero-title" lang="ar" dir="rtl" style="margin:1.2rem 0 .3rem;text-align:center;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:900">عالم PlayStation بين يديك</h2>
+            <p id="site-hero-subtitle" lang="ar" dir="rtl" style="max-width:680px;margin:.2rem auto 0;text-align:center;color:#cbd5e1">خدمات ومعلومات ودعم منصتي PlayStation 4 وPlayStation 5</p>
+            <p id="host-contact" lang="ar" dir="rtl" style="margin:.4rem 0;color:#93c5fd;font-size:.9rem;text-align:center">للتواصل: 07712476788</p>
             <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
@@ -1104,6 +1107,12 @@
         };
         setText('host-brand', config.brandName);
         setText('host-address', config.address);
+        setText('site-hero-title', config.heroTitle);
+        setText('site-hero-subtitle', config.heroSubtitle);
+        setText('host-contact', config.contactPhone ? 'للتواصل: ' + config.contactPhone : '');
+        var description = (config.brandName || 'معرض الياسري') + ' - ' + (config.address || 'بغداد') + '. ' + (config.heroSubtitle || 'خدمات PlayStation 4 وPlayStation 5');
+        document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) { meta.setAttribute('content', (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation'); });
+        document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]').forEach(function (meta) { meta.setAttribute('content', description); });
         document.title = (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation';
         if (typeof window.projectName !== 'undefined') window.projectName = config.brandName || window.projectName;
         if (typeof window.hostName !== 'undefined') window.hostName = config.address || window.hostName;
