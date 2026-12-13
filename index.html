@@ -973,7 +973,7 @@
         var input = document.getElementById('ps5-fw');
         var output = document.getElementById('ps5-fw-result');
         function parseVersion(value) {
-          var match = /^\\s*(\\d{1,2})\\.(\\d{2})\\s*$/.exec(value);
+          var match = /^\s*(\d{1,2})\.(\d{2})\s*$/.exec(value);
           if (!match) return null;
           return { major: Number(match[1]), minor: Number(match[2]) };
         }
