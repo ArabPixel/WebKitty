@@ -942,6 +942,18 @@
         <p class="ps5-muted">لا توجد طريقة موحدة تعمل على جميع إصدارات PS5؛ وقد تختلف متطلبات WebKit وKernel وPayload وHEN حسب إصدار النظام.</p>
       </div>
       <div class="ps5-panel">
+        <h3>طريقة الإعداد الأولي للمشغّل</h3>
+        <p><strong>إذا كان الجهاز مكسور الحماية مسبقاً:</strong> نزّل ملف Installer ELF من صفحة الإصدارات الرسمية، ثم أرسله إلى PS5 باستخدام ELF Loader أو Payload Manager. يتولى المثبّت تخزين صفحة المشغّل وإنشاء اختصار على الشاشة الرئيسية. أعد تشغيل الجهاز مرة واحدة ثم افتح الاختصار.</p>
+        <p><strong>إذا لم يكن الجهاز مكسور الحماية:</strong> شغّل ملف الاستضافة الرسمي Python أو Windows على حاسوب ضمن الشبكة المحلية، واجعل عنوان IP للحاسوب خادم DNS في إعدادات شبكة PS5، ثم افتح دليل المستخدم من إعدادات الجهاز واتبع خطوات المثبّت الرسمية. هذه الخطوة الأولى تحتاج الحاسوب والشبكة المحلية.</p>
+        <p class="ps5-warning">بعد نجاح الإعداد والتخزين المحلي، يذكر المطوّر أن تشغيل المشغّل لاحقاً لا يحتاج إلى حاسوب أو اتصال إنترنت. لا يعني ذلك أن الاستغلال دائم؛ قد تحتاج إلى تشغيله مجدداً بعد إعادة تشغيل الجهاز.</p>
+        <h3>تحميل الحمولات تلقائياً (اختياري)</h3>
+        <p>إذا لم يجد المشغّل ملف <code dir="ltr">autoload.txt</code>، يمكنه فتح Payload Manager تلقائياً. ولإعداد قائمة يدوية، أنشئ مجلداً باسم <code dir="ltr">ps5_autoloader</code> وضع بداخله ملفات ELF أو BIN وملف <code dir="ltr">autoload.txt</code>، مع كتابة اسم كل ملف في سطر مستقل. يمكن وضع المجلد في جذر USB أو في <code dir="ltr">/data/ps5_autoloader</code> على الجهاز.</p>
+        <div class="ps5-actions">
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">تنزيل ملفات الإعداد الرسمية</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader#setup-instructions" target="_blank" rel="noopener noreferrer">دليل المطوّر الكامل</a>
+        </div>
+      </div>
+      <div class="ps5-panel">
         <h3>مصادر PS5 الإضافية</h3>
         <ul>
           <li><a href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse Exploit</a> — سلسلة استغلال منفصلة، تحقق من نطاقها ومتطلباتها.</li>
@@ -956,7 +968,7 @@
         var input = document.getElementById('ps5-fw');
         var output = document.getElementById('ps5-fw-result');
         function parseVersion(value) {
-          var match = /^\s*(\d{1,2})\.(\d{1,2})\s*$/.exec(value);
+          var match = /^\s*(\d{1,2})\.(\d{2})\s*$/.exec(value);
           if (!match) return null;
           var major = Number(match[1]);
           var minor = Number(match[2]);
