@@ -917,83 +917,83 @@
         <a href="#initial-screen">العودة إلى قسم PS4 ↑</a>
       </div>
       <h2 id="ps5-title">مركز PlayStation 5</h2>
-      <p class="ps5-muted">قسم PS5 مدمج في الصفحة نفسها — معلومات التوافق والإعداد المحلي والأوفلاين. فاحص الإصدار أدناه يتحقق من نطاق المشغّل فقط، ولا يمنح صلاحيات أو ينفذ استغلالاً.</p>
+      <p class="ps5-muted">مركز موحد لمعلومات التوافق ومسار التشغيل المحلي. يعتمد هذا القسم على مشاريع المطورين الأصليين ولا يزعم أن الموقع نفسه ينفّذ الاستغلال.</p>
+
       <div class="ps5-panel">
-        <h3>PS5 WebKit Autoloader</h3>
-        <p>المشروع الأصلي يعلن نطاق توافق من 3.00 إلى 13.60. هذا النطاق خاص بالمشغّل ولا يعني أن كل إصدار يملك Kernel Exploit أو HEN جاهزاً.</p>
-        <p class="ps5-warning"><strong>تنبيه:</strong> الموقع لا ينفّذ كسر الحماية وحده. يتطلب الإعداد الأولي مساراً متوافقاً وملفات المشروع الرسمية؛ وبعد نجاح الإعداد المحلي يمكن استخدام الملفات المخزنة دون اتصال بحسب تعليمات المشروع.</p>
+        <h3>مسار PS5 WebKit Autoloader — الإصدار المستقر v0.9.0</h3>
+        <p>الإصدار المستقر v0.9.0 يدمج Wobkot مع Relapse ويذكر أن Relapse يعمل دون اتصال بعد الإعداد. نطاق المشغّل المعلن هو 3.00–13.60. هذا النطاق لا يعني أن كل إصدار فرعي أو كل حمولة مضمونة؛ راجع ملاحظات الإصدار الرسمية قبل الاستخدام.</p>
+        <p class="ps5-warning"><strong>تنبيه مهم:</strong> لا يوجد دعم عام معلن لسلسلة كسر حماية مكتملة على Firmware 14.00 أو أحدث حتى تاريخ تحديث هذه الصفحة (13 ديسمبر 2026). لا تحدّث جهازك لمجرد تجربة هذا الموقع؛ التحديث قد يخرجك من نطاق التوافق.</p>
         <div class="ps5-actions">
-          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">إصدارات المشغّل الرسمية</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">المصدر والتعليمات</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">PS5 Payload Manager</a>
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">الإصدار المستقر v0.9.0</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">المصدر والتعليمات الرسمية</a>
+          <a class="ps5-btn secondary" href="https://github.com/ufm42/wobkot" target="_blank" rel="noopener noreferrer">Wobkot</a>
+          <a class="ps5-btn secondary" href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse</a>
         </div>
+        <p class="ps5-muted">يوجد إصدار v0.9.1 تجريبي (Pre-release) منشور للاختبار؛ اعتمدنا v0.9.0 المستقر في هذا الدليل، ولا نوصي بالتجريبي كخيار افتراضي.</p>
       </div>
+
       <div class="ps5-panel">
-        <h3>فحص إصدار Firmware للـ PS5</h3>
-        <label for="ps5-fw">أدخل الإصدار:</label>
+        <h3>فاحص توافق Firmware للـ PS5</h3>
+        <label for="ps5-fw">أدخل إصدار النظام كما يظهر في الإعدادات:</label>
         <input id="ps5-fw" inputmode="decimal" autocomplete="off" aria-describedby="ps5-fw-result" placeholder="مثال: 9.60">
         <button id="ps5-check-fw" type="button">فحص التوافق</button>
         <p class="ps5-result" id="ps5-fw-result" role="status" aria-live="polite">أدخل الإصدار ثم اضغط فحص.</p>
+        <p class="ps5-muted">الفاحص يطابق نطاق المشغّل المعلن فقط؛ لا يفحص جهازك فعلياً ولا يثبت نجاح الاستغلال أو توافق كل Payload.</p>
       </div>
+
       <div class="ps5-panel">
-        <h3>الإعداد الأوفلاين باختصار</h3>
+        <h3>الإعداد المحلي والتشغيل دون إنترنت</h3>
         <ol>
-          <li>راجع تعليمات وإصدار المشروع الرسمي أولاً، وتأكد من توافق Firmware جهازك.</li>
-          <li>نزّل ملفات الإصدار من صفحة Releases الرسمية فقط، وتحقق من سلامة الملفات.</li>
-          <li>نفّذ الإعداد الأولي بالطريقة الموثقة للمشروع وباستخدام مسار تشغيل متوافق مع جهازك.</li>
-          <li>بعد اكتمال إعداد الملفات المحلية، استخدم الاختصار المحلي الذي ينشئه المشروع وفق تعليماته.</li>
+          <li>تحقق من Firmware أولاً، ولا تحدّث النظام قبل التأكد من التوافق.</li>
+          <li>نزّل حزمة الإصدار المستقر من صفحة Releases الرسمية فقط، وتجنب ملفات الروابط المعاد رفعها من مصادر مجهولة.</li>
+          <li>اتبع README الرسمي للإعداد الأولي باستخدام حاسوب على الشبكة المحلية، أو استخدم مسار Installer ELF فقط إذا كان الجهاز مهيأً مسبقاً ويملك ELF Loader.</li>
+          <li>بعد نجاح التثبيت وإنشاء اختصار المشغّل على الشاشة الرئيسية، أعد التشغيل مرة واحدة كما توضح تعليمات المطور.</li>
+          <li>شغّل الاختصار المحلي. يوضح المطور أن الملفات المخزنة محلياً تسمح بالتشغيل دون خادم خارجي؛ كسر الحماية غير دائم وقد يلزم تشغيله مجدداً بعد إعادة تشغيل الجهاز.</li>
         </ol>
-        <p class="ps5-muted">لا توجد طريقة موحدة تعمل على جميع إصدارات PS5؛ وقد تختلف متطلبات WebKit وKernel وPayload وHEN حسب إصدار النظام.</p>
-      </div>
-      <div class="ps5-panel">
-        <h3>طريقة الإعداد الأولي للمشغّل</h3>
-        <p><strong>إذا كان الجهاز مكسور الحماية مسبقاً:</strong> نزّل ملف Installer ELF من صفحة الإصدارات الرسمية، ثم أرسله إلى PS5 باستخدام ELF Loader أو Payload Manager. يتولى المثبّت تخزين صفحة المشغّل وإنشاء اختصار على الشاشة الرئيسية. أعد تشغيل الجهاز مرة واحدة ثم افتح الاختصار.</p>
-        <p><strong>إذا لم يكن الجهاز مكسور الحماية:</strong> شغّل ملف الاستضافة الرسمي Python أو Windows على حاسوب ضمن الشبكة المحلية، واجعل عنوان IP للحاسوب خادم DNS في إعدادات شبكة PS5، ثم افتح دليل المستخدم من إعدادات الجهاز واتبع خطوات المثبّت الرسمية. هذه الخطوة الأولى تحتاج الحاسوب والشبكة المحلية.</p>
-        <p class="ps5-warning">بعد نجاح الإعداد والتخزين المحلي، يذكر المطوّر أن تشغيل المشغّل لاحقاً لا يحتاج إلى حاسوب أو اتصال إنترنت. لا يعني ذلك أن الاستغلال دائم؛ قد تحتاج إلى تشغيله مجدداً بعد إعادة تشغيل الجهاز.</p>
-        <h3>تحميل الحمولات تلقائياً (اختياري)</h3>
-        <p>إذا لم يجد المشغّل ملف <code dir="ltr">autoload.txt</code>، يمكنه فتح Payload Manager تلقائياً. ولإعداد قائمة يدوية، أنشئ مجلداً باسم <code dir="ltr">ps5_autoloader</code> وضع بداخله ملفات ELF أو BIN وملف <code dir="ltr">autoload.txt</code>، مع كتابة اسم كل ملف في سطر مستقل. يمكن وضع المجلد في جذر USB أو في <code dir="ltr">/data/ps5_autoloader</code> على الجهاز.</p>
+        <p class="ps5-warning">الإعداد الأولي ليس أوفلاين بالكامل: يحتاج حاسوباً وشبكة محلية بحسب المسار الرسمي. بعد التخزين المحلي يمكن تشغيل المشغّل دون إنترنت. لا تفصل الشبكة المحلية إذا كان مسار إصدارك يتطلب اتصالاً محلياً.</p>
         <div class="ps5-actions">
-          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">تنزيل ملفات الإعداد الرسمية</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader#setup-instructions" target="_blank" rel="noopener noreferrer">دليل المطوّر الكامل</a>
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">ملفات الإصدار الرسمي</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader#setup-instructions" target="_blank" rel="noopener noreferrer">خطوات الإعداد بالتفصيل</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">PS5 Payload Manager</a>
         </div>
       </div>
+
       <div class="ps5-panel">
-        <h3>مصادر PS5 الإضافية</h3>
+        <h3>مكوّنات ومراجع إضافية</h3>
         <ul>
-          <li><a href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse Exploit</a> — سلسلة استغلال منفصلة، تحقق من نطاقها ومتطلباتها.</li>
-          <li><a href="https://github.com/etaHEN/etaHEN" target="_blank" rel="noopener noreferrer">etaHEN</a> — بيئة HEN/أدوات وليست مدخل استغلال بحد ذاتها.</li>
-          <li><a href="https://github.com/PS5Dev/Byepervisor-Reborn" target="_blank" rel="noopener noreferrer">Byepervisor-Reborn</a> — مشروع بحثي منخفض المستوى وليس HEN جاهزاً.</li>
+          <li><a href="https://github.com/etaHEN/etaHEN" target="_blank" rel="noopener noreferrer">etaHEN</a> — بيئة Homebrew/حمولات، وليست نقطة دخول للاستغلال بمفردها.</li>
+          <li><a href="https://github.com/PS5Dev/PS5-UMTX-Jailbreak" target="_blank" rel="noopener noreferrer">PS5 UMTX Jailbreak</a> — مسار بحثي منفصل بإمكانات وقيود مختلفة؛ لا تخلط دعمه الجزئي مع سلسلة HEN كاملة.</li>
+          <li><a href="https://github.com/PS5Dev/PS5SDK" target="_blank" rel="noopener noreferrer">PS5SDK</a> — أدوات تطوير للمطورين.</li>
         </ul>
       </div>
-      <p class="ps5-muted">حقوق المشاريع الخارجية وتراخيصها محفوظة لأصحابها. معرض الياسري لا يستضيف أو يعدّل ملفات الاستغلال.</p>
+      <p class="ps5-muted">التوافق المنشور ليس ضماناً ضد التعليق أو إعادة التشغيل أو فقدان البيانات. استخدم الملفات الرسمية وعلى جهاز تملكه أو لديك تصريح باختباره، واحتفظ بنسخة احتياطية من بياناتك.</p>
     </section>
     <script>
       (function () {
         var input = document.getElementById('ps5-fw');
         var output = document.getElementById('ps5-fw-result');
         function parseVersion(value) {
-          var match = /^\s*(\d{1,2})\.(\d{2})\s*$/.exec(value);
+          var match = /^\\s*(\\d{1,2})\\.(\\d{2})\\s*$/.exec(value);
           if (!match) return null;
-          var major = Number(match[1]);
-          var minor = Number(match[2]);
-          if (minor > 99) return null;
-          return { major: major, minor: minor };
+          return { major: Number(match[1]), minor: Number(match[2]) };
         }
-        function isWithinAutoloaderRange(version) {
-          var atLeast300 = version.major > 3 || (version.major === 3 && version.minor >= 0);
-          var atMost1360 = version.major < 13 || (version.major === 13 && version.minor <= 60);
-          return atLeast300 && atMost1360;
+        function compareVersion(a, b) {
+          return a.major === b.major ? a.minor - b.minor : a.major - b.major;
         }
         function checkFirmware() {
           var version = parseVersion(input.value);
           if (!version) {
-            output.textContent = 'أدخل الإصدار بصيغة صحيحة مثل 9.60 أو 13.60.';
+            output.textContent = 'صيغة غير صحيحة. أدخل الإصدار مثل 9.60 أو 13.60.';
             return;
           }
-          if (isWithinAutoloaderRange(version)) {
-            output.textContent = 'الإصدار ضمن نطاق WebKit Autoloader المعلن (3.00–13.60) فقط. هذا لا يؤكد توفر Kernel Exploit أو HEN لجهازك.';
+          var lower = { major: 3, minor: 0 };
+          var upper = { major: 13, minor: 60 };
+          if (compareVersion(version, lower) < 0) {
+            output.textContent = 'هذا الإصدار أقدم من نطاق PS5 WebKit Autoloader (3.00–13.60). توجد أبحاث ومسارات أقدم منفصلة، لكنها ليست مسار HEN موحداً ضمن هذا الموقع.';
+          } else if (compareVersion(version, upper) <= 0) {
+            output.textContent = 'الإصدار يقع ضمن نطاق المشغّل الرسمي المعلن 3.00–13.60 في v0.9.0. راجع جدول المطور وتعليماته؛ الفحص لا يضمن نجاح التشغيل أو توافق كل حمولة.';
           } else {
-            output.textContent = 'الإصدار خارج نطاق WebKit Autoloader المعلن (3.00–13.60). لا تعرض الصفحة مسار تشغيل لهذا الإصدار.';
+            output.textContent = 'الإصدار خارج النطاق المعلن 3.00–13.60. لا يوجد في هذا الدليل مسار كسر حماية عام مكتمل لهذا الإصدار؛ لا تجرّب ملفات إصدارات أخرى.';
           }
         }
         document.getElementById('ps5-check-fw').addEventListener('click', checkFirmware);
