@@ -93,6 +93,25 @@
                 padding: 6px 10px;
             }
         }
+
+        /* PS5 offline autoloader entry */
+        .ps5-hub-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            margin: .25rem 0 1rem;
+            padding: .8rem 1.25rem;
+            border: 1px solid rgba(96, 165, 250, .65);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, .28), rgba(14, 165, 233, .16));
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 0 18px rgba(59, 130, 246, .2);
+            transition: transform .2s ease, background .2s ease;
+        }
+        .ps5-hub-link:hover { transform: translateY(-2px); background: rgba(37, 99, 235, .38); }
     </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
@@ -229,6 +248,11 @@
 
             <!-- اسم سعد -->
             <h1 class="saad-name" lang="ar" dir="rtl">معرض الياسري</h1>
+
+            <a class="ps5-hub-link" href="./ps5.html" lang="ar" dir="rtl">
+                <span aria-hidden="true">🎮</span>
+                <span>مركز PS5 — التشغيل الأوفلاين</span>
+            </a>
 
             <!-- PS Button -->
             <button id="pslogo">
