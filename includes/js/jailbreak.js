@@ -153,8 +153,13 @@ async function badHoistJailbreak() {
 
 async function cssFontFaceJailbreak() {
   log("Loading ufm42's CSSFontFace exploit chain implementation..");
-  await getScript('src/cssfontface/main.js', false, devMode);
-  doCssFontFaceJailbreak();
+  let userFirmware = getPs4FwVersion();
+  if (userFirmware <= 6.72 && userFirmware >= 6.00){
+    await getScript('src/cssfontface-afterglow-6xx/main.js', false, devMode);
+  } else {
+    await getScript('src/cssfontface/main.js', false, devMode);
+    doCssFontFaceJailbreak();
+  }
 }
 
 async function slopKit() {
@@ -281,6 +286,7 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.PSFREE_BUNDLE] = psfreeLapse;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BADHOIST] = badHoistJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_NETCTRL] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_LAPSE] = cssFontFaceJailbreak;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_AFTERGLOW_6XX] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_LAPSE] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_NETCTRL] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.RELAPSE] = relapseJailbreak;

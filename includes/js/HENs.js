@@ -101,7 +101,7 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05) ? true : false;
+    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05 || (fwNum < 6.72 && fwNum >= 6.00)) ? true : false;
     
     var hidenexHEN = (fwNum > commonMax || fwNum < 4.74) ? true : false;
 

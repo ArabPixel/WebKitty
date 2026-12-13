@@ -5,18 +5,19 @@
 var EXPLOIT_HANDLERS = {};
 
 var EXPLOIT_CHAINS = {
-    PSFREE_MODULAR:      0,   // src/psfree-lapse/alert.mjs       (7.00 – 9.60)
-    PSFREE_BUNDLE:       1,   // src/psfree-lapse/bundle.js       (7.00 – 9.60)
-    BADHOIST:            2,   // src/badhoist/672kexploit.js      (6.70 – 6.72)
-    CSSFONTFACE_NETCTRL: 3,   // src/cssfontface/main.js          (9.00 – 11.02)
-    CSSFONTFACE_LAPSE:   4,   // src/cssfontface/main.js          (9.00 – 11.02)
-    SLOPKIT_LAPSE:       5,   // src/slopkit/chain_lapse.js       (11.00 – 12.02)
-    SLOPKIT_NETCTRL:     6,   // src/slopkit/chain_poops.js       (12.50 – 13.00)
-    RELAPSE:             7,   // src/relapse/jb.js                (12.50 – 13.52)
-    BPF_DOUBLE_FREE:     8,   // src/bpf-double-free/main.js      (4.50 – 5.07)
-    SLOPKIT_AFTERGLOW:   9,   // src/slopkit-afterglow/jb.js      (13.52 – 14.00)
-    WOBKOT_LAPSE:        10,  // src/wobkot/main.js               (9.00 – 12.02)
-    WOBKOT_AFTERGLOW:    11   // src/wobkot/afterglow.js          (9.00 – 14.02)
+    PSFREE_MODULAR:      0,             // src/psfree-lapse/alert.mjs               (7.00 – 9.60)
+    PSFREE_BUNDLE:       1,             // src/psfree-lapse/bundle.js               (7.00 – 9.60)
+    BADHOIST:            2,             // src/badhoist/672kexploit.js              (6.70 – 6.72)
+    CSSFONTFACE_NETCTRL: 3,             // src/cssfontface/main.js                  (9.00 – 11.02)
+    CSSFONTFACE_LAPSE:   4,             // src/cssfontface/main.js                  (9.00 – 11.02)
+    SLOPKIT_LAPSE:       5,             // src/slopkit/chain_lapse.js               (11.00 – 12.02)
+    SLOPKIT_NETCTRL:     6,             // src/slopkit/chain_poops.js               (12.50 – 13.00)
+    RELAPSE:             7,             // src/relapse/jb.js                        (12.50 – 13.52)
+    BPF_DOUBLE_FREE:     8,             // src/bpf-double-free/main.js              (4.50 – 5.07)
+    SLOPKIT_AFTERGLOW:   9,             // src/slopkit-afterglow/jb.js              (13.52 – 14.00)
+    WOBKOT_LAPSE:        10,            // src/wobkot/main.js                       (9.00 – 12.02)
+    WOBKOT_AFTERGLOW:    11,            // src/wobkot/afterglow.js                  (9.00 – 14.02)
+    CSSFONTFACE_AFTERGLOW_6XX: 12,      // src/cssfontface-afterglow-6xx/main.js    (6.00 - 6.72)
 };
 
 // Exploit chain ranges and preferences
@@ -35,9 +36,7 @@ var FIRMWARE_RANGES = [
         label:       'Bad Hoist',
         min:         6.70,
         max:         6.72,
-        isDefault:   true,
-        prefMin:     6.70,
-        prefMax:     6.72
+        isDefault:   false,
     },
     {
         id:          EXPLOIT_CHAINS.PSFREE_MODULAR,
@@ -114,7 +113,16 @@ var FIRMWARE_RANGES = [
         isDefault:   true,
         prefMin:     10.00,
         prefMax:     14.02
-    }
+    },
+    {
+        id:          EXPLOIT_CHAINS.CSSFONTFACE_AFTERGLOW_6XX,
+        label:       'CSSFontFace Afterglow',
+        min:         6.00,
+        max:         6.72,
+        isDefault:   true,
+        prefMin:     6.00,
+        prefMax:     6.72
+    },
 ];
 
 /**
@@ -239,7 +247,7 @@ function getCachePage(fwVersion) {
     var routes = [
         { min: 4.50, max: 4.72, page: 'cache450-472.html' },
         { min: 4.73, max: 5.07, page: 'cache473-507.html' },
-        { min: 6.70, max: 6.72, page: 'cache67x.html' },
+        { min: 6.00, max: 6.72, page: 'cache6xx.html' },
         { min: 7.00, max: 7.55, page: 'cache7xx.html' },
         { min: 8.00, max: 8.52, page: 'cache8xx.html' },
         { min: 9.00, max: 9.60, page: 'cache9xx.html' },

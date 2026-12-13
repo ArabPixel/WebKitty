@@ -236,15 +236,27 @@ function cssFontFaceJailbreak() {
 }
 function _cssFontFaceJailbreak() {
   _cssFontFaceJailbreak = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+    var userFirmware;
     return _regenerator().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
           log("Loading ufm42's CSSFontFace exploit chain implementation..");
+          userFirmware = getPs4FwVersion();
+          if (!(userFirmware <= 6.72 && userFirmware >= 6.00)) {
+            _context4.n = 2;
+            break;
+          }
           _context4.n = 1;
-          return getScript('src/cssfontface/main.js', false, devMode);
+          return getScript('src/cssfontface-afterglow-6xx/main.js', false, devMode);
         case 1:
-          doCssFontFaceJailbreak();
+          _context4.n = 4;
+          break;
         case 2:
+          _context4.n = 3;
+          return getScript('src/cssfontface/main.js', false, devMode);
+        case 3:
+          doCssFontFaceJailbreak();
+        case 4:
           return _context4.a(2);
       }
     }, _callee4);
@@ -518,9 +530,11 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.PSFREE_BUNDLE] = psfreeLapse;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BADHOIST] = badHoistJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_NETCTRL] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_LAPSE] = cssFontFaceJailbreak;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_AFTERGLOW_6XX] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_LAPSE] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_NETCTRL] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.RELAPSE] = relapseJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;

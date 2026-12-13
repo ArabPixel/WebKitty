@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v4
-# Generated on 2026-12-09
+# Generated on 2026-12-13
 
 CACHE:
 ../../../
@@ -87,6 +87,12 @@ CACHE:
 ../../../includes/payloads/Linux/linux-64mb.elf
 ../../../src/badhoist/672entrypoint.js
 ../../../src/badhoist/672kexploit.js
+../../../src/cssfontface-afterglow-6xx/ps4/afterglow.js
+../../../src/cssfontface-afterglow-6xx/ps4/constants.js
+../../../src/cssfontface-afterglow-6xx/ps4/userland.js
+../../../src/cssfontface-afterglow-6xx/kernel.js
+../../../src/cssfontface-afterglow-6xx/main.js
+../../../src/cssfontface-afterglow-6xx/misc.js
 
 NETWORK:
 *
