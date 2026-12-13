@@ -957,7 +957,7 @@
         var input = document.getElementById('ps5-fw');
         var output = document.getElementById('ps5-fw-result');
         function parseVersion(value) {
-          var m = /^\\s*(\\d{1,2})\\.(\\d{1,2})\\s*$/.exec(value);
+          var m = /^\s*(\d{1,2})\.(\d{1,2})\s*$/.exec(value);
           return m ? Number(m[1]) + Number(m[2]) / 100 : null;
         }
         document.getElementById('ps5-check-fw').addEventListener('click', function () {
