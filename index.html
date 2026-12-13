@@ -939,11 +939,13 @@
  if(button&&status){
   var detected=typeof isPS4Console==='function'&&isPS4Console();
   var firmware=typeof getPs4FwVersion==='function'?getPs4FwVersion():null;
-  if(detected&&firmware){
+  var supported=firmware&&typeof isFirmwareSupported==='function'&&isFirmwareSupported(firmware);
+  if(detected&&firmware&&supported){
    status.textContent='تم اكتشاف PlayStation 4 — إصدار النظام '+firmware;
    button.disabled=false;button.textContent='بدء التفعيل';
    button.addEventListener('click',function(){var launcher=document.getElementById('ps-logo-container');if(launcher)launcher.click();});
-  }else if(detected){status.textContent='تم اكتشاف PS4 لكن المتصفح لم يكشف رقم إصدار النظام.';button.textContent='تعذر الكشف التلقائي';}
+  }else if(detected&&firmware){status.textContent='تم اكتشاف إصدار النظام '+firmware+' لكنه غير مدعوم من أداة التفعيل.';button.textContent='الإصدار غير مدعوم';}
+  else if(detected){status.textContent='تم اكتشاف PS4 لكن المتصفح لم يكشف رقم إصدار النظام.';button.textContent='تعذر الكشف التلقائي';}
   else{status.textContent='افتح الموقع من متصفح جهاز PS4 ليتم كشف الإصدار تلقائياً.';button.textContent='بانتظار جهاز PS4';}
  }
  var p5=document.getElementById('ps5-oneclick'),p5status=document.getElementById('ps5-detect-status');
