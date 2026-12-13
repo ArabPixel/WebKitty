@@ -16,7 +16,16 @@ ol{padding-right:22px}.actions{margin-top:14px}.small{font-size:.88rem}.hash{ove
 <section class="panel"><h2>فحص إصدار النظام</h2><p class="muted">أدخل إصدار النظام أو افتح الصفحة من متصفح PS5 لمحاولة اكتشافه تلقائياً.</p>
 <div class="row"><label for="fw">إصدار النظام</label><input id="fw" inputmode="decimal" placeholder="مثال 7.61"><button id="check">فحص التوافق</button></div>
 <div id="status" class="status" role="status" aria-live="polite">لم يتم الفحص بعد.</div>
-<p class="small muted">النطاق المعلن للمشروع: 3.00–13.60. فحص النطاق لا يضمن نجاح جميع مراحل الاستغلال ولا يعني أن كسر الحماية دائم بعد إعادة التشغيل.</p></section>
+<p class="small muted">النطاق المعلن رسمياً للنسخة v0.9.0 هو Firmware 3.00–13.60. هذا يعني توافق مسار WebKit Autoloader وWobkot Relapse ضمن النطاق المعلن، وليس ضمان عمل كل إضافة أو Payload على كل جهاز.</p></section>
+<section class="panel"><h2>ما الذي يدعمه فعلياً؟</h2>
+<ul>
+<li><strong>Firmware:</strong> النطاق المعلن من مطوّر WebKit Autoloader هو 3.00 إلى 13.60.</li>
+<li><strong>سلسلة التشغيل:</strong> مرحلة WebKit ثم Wobkot Relapse لاستغلال النواة؛ الإصدار v0.9.0 أزال Poops ويعتمد Relapse وحده.</li>
+<li><strong>تحميل الملفات:</strong> يتضمن الإصدار ps5-elfldr v0.28 وPayload Manager v0.6.6 لإدارة وإرسال ملفات ELF المتوافقة.</li>
+<li><strong>التشغيل دون اتصال:</strong> بعد التثبيت الأولي وتخزين AppCache بنجاح، يذكر المطوّر أن تشغيل الاختصار والموارد يكون محلياً دون حاسوب أو إنترنت.</li>
+</ul>
+<div class="status warn"><strong>حدود مهمة:</strong> هذا لا يعني أن etaHEN أو kstuff أو كل الألعاب والإضافات مضمونة. هذه ملفات منفصلة، ولكل منها توافق Firmware خاص. لا يتم تضمين etaHEN تلقائياً في هذا الإصدار. كما أن الاستغلال ليس دائماً بعد إعادة تشغيل الجهاز.</div>
+</section>
 <section class="panel"><h2>ملفات المشغّل الرسمية — v0.9.0</h2><p>روابط مباشرة إلى إصدار المطوّر الرسمي. لا نعيد استضافة ملفات ELF أو ملفات الاستضافة التنفيذية على موقع المعرض.</p>
 <div class="actions">
 <a class="btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf" rel="noopener">تنزيل Installer ELF</a>
@@ -30,7 +39,7 @@ ol{padding-right:22px}.actions{margin-top:14px}.small{font-size:.88rem}.hash{ove
 <h3>إذا كان الجهاز مهيأً مسبقاً</h3><ol><li>نزّل ملف ELF الرسمي.</li><li>أرسله عبر ELF Loader أو Payload Manager المتوافق.</li><li>شغّل المثبّت حتى ينشئ اختصار WebKit Autoloader على الشاشة الرئيسية.</li><li>أعد التشغيل مرة واحدة، ثم افتح الاختصار.</li></ol>
 <h3>إذا لم يكن الجهاز مهيأً بعد</h3><ol><li>شغّل ملف المستضيف الرسمي EXE أو PY على حاسوب ضمن الشبكة المحلية.</li><li>اضبط DNS في PS5 إلى عنوان IP للحاسوب وفق تعليمات المشروع.</li><li>افتح دليل المستخدم من إعدادات الجهاز واتبع مسار التثبيت الرسمي.</li><li>بعد إكمال التخزين وإعادة التشغيل، افتح الاختصار من الشاشة الرئيسية.</li></ol>
 <div class="status warn">بعد الإعداد الناجح، يذكر المطوّر أن التشغيل اللاحق يتم محلياً دون حاسوب أو إنترنت. نجاح التثبيت الأولي يعتمد على توفر مسار متوافق مسبقاً.</div></section>
-<section class="panel"><h2>حدود الدعم والمصادر</h2><ul><li>النطاق المعلن للمشغّل: 3.00–13.60.</li><li>لا يعني ذلك دعم جميع إصدارات PS5 أو ضمان نجاح الاستغلال على كل جهاز.</li><li>هذا الموقع واجهة إرشادية وروابط تنزيل؛ لا ينفّذ الاستغلال من GitHub Pages.</li></ul>
+<section class="panel"><h2>حدود الدعم والمصادر</h2><ul><li>النسخة المرجعية هنا هي WebKit Autoloader v0.9.0 المستقرة.</li><li>Firmware المعلن: 3.00–13.60، حسب README وCHANGELOG الرسميين.</li><li>Poops غير مستخدم في v0.9.0؛ Relapse هو استغلال النواة الوحيد المضمن.</li><li>الموقع يوفّر الواجهة وروابط ملفات المطوّر الرسمية؛ GitHub Pages لا ينفّذ الاستغلال بنفسه.</li><li>التوافق العملي النهائي يحتاج تجربة على الجهاز الفعلي، ولا يمكن ضمان كل Payload أو وظيفة خارج المشغّل.</li></ul>
 <p><a href="https://github.com/itsPLK/ps5-webkit-autoloader" rel="noopener">المستودع الرسمي</a> · <a href="https://github.com/itsPLK/ps5-webkit-autoloader/blob/main/README.md" rel="noopener">تعليمات التثبيت</a> · <a href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" rel="noopener">الإصدار v0.9.0</a></p></section>
 </main>
 <script>
