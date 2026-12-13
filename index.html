@@ -175,7 +175,7 @@
 
             <section class="console-launcher" aria-label="اختيار جهاز PlayStation">
 <article class="console-card ps4-card"><div class="console-mark">PS4</div><h2>PlayStation 4</h2><p id="ps4-detect-status">جارٍ التحقق من الجهاز وإصدار النظام…</p><button id="ps4-oneclick" class="console-action" type="button" disabled>كشف الإصدار والبدء</button></article>
-<article class="console-card ps5-card"><div class="console-mark">PS5</div><h2>PlayStation 5</h2><p>فحص الإصدار وتنزيل الأداة الرسمية.</p><a class="console-action" href="./ps5.html">الانتقال إلى PS5</a></article>
+<article class="console-card ps5-card"><div class="console-mark">PS5</div><h2>PlayStation 5</h2><p id="ps5-detect-status">جارٍ التحقق من جهاز PS5 وإصدار النظام…</p><button id="ps5-oneclick" class="console-action" type="button" disabled>كشف الإصدار والتنزيل</button></article>
 </section>
 
             <!-- PS Button -->
@@ -936,19 +936,29 @@
 <script>
 (function(){
  var button=document.getElementById('ps4-oneclick'),status=document.getElementById('ps4-detect-status');
- if(!button||!status)return;
- var detected=typeof isPS4Console==='function'&&isPS4Console();
- var firmware=typeof getPs4FwVersion==='function'?getPs4FwVersion():null;
- if(detected&&firmware){
-  status.textContent='تم اكتشاف PlayStation 4 — إصدار النظام '+firmware;
-  button.disabled=false;button.textContent='بدء التفعيل';
-  button.addEventListener('click',function(){var launcher=document.getElementById('ps-logo-container');if(launcher)launcher.click();});
- }else if(detected){
-  status.textContent='تم اكتشاف PS4 لكن المتصفح لم يكشف رقم إصدار النظام.';
-  button.textContent='تعذر الكشف التلقائي';
- }else{
-  status.textContent='افتح الموقع من متصفح جهاز PS4 ليتم كشف الإصدار تلقائياً.';
-  button.textContent='بانتظار جهاز PS4';
+ if(button&&status){
+  var detected=typeof isPS4Console==='function'&&isPS4Console();
+  var firmware=typeof getPs4FwVersion==='function'?getPs4FwVersion():null;
+  if(detected&&firmware){
+   status.textContent='تم اكتشاف PlayStation 4 — إصدار النظام '+firmware;
+   button.disabled=false;button.textContent='بدء التفعيل';
+   button.addEventListener('click',function(){var launcher=document.getElementById('ps-logo-container');if(launcher)launcher.click();});
+  }else if(detected){status.textContent='تم اكتشاف PS4 لكن المتصفح لم يكشف رقم إصدار النظام.';button.textContent='تعذر الكشف التلقائي';}
+  else{status.textContent='افتح الموقع من متصفح جهاز PS4 ليتم كشف الإصدار تلقائياً.';button.textContent='بانتظار جهاز PS4';}
+ }
+ var p5=document.getElementById('ps5-oneclick'),p5status=document.getElementById('ps5-detect-status');
+ if(p5&&p5status){
+  var p5ua=/PlayStation 5/i.test(navigator.userAgent);
+  var match=navigator.userAgent.match(new RegExp('PlayStation 5/([0-9]+[.][0-9]{2})','i'));
+  if(!p5ua){p5status.textContent='افتح الموقع من متصفح جهاز PS5 ليتم كشف الإصدار تلقائياً.';p5.textContent='بانتظار جهاز PS5';}
+  else if(!match){p5status.textContent='تم اكتشاف PS5 لكن المتصفح لا يعرض رقم الإصدار.';p5.textContent='تعذر الكشف التلقائي';}
+  else{
+   var v=match[1],parts=v.split('.').map(Number);
+   p5status.textContent='تم اكتشاف PlayStation 5 — إصدار النظام '+v;
+   var ok=(parts[0]>3||(parts[0]===3&&parts[1]>=0))&&(parts[0]<13||(parts[0]===13&&parts[1]<=60));
+   if(ok){p5.disabled=false;p5.textContent='تنزيل أداة التفعيل';p5.addEventListener('click',function(){window.location.href='https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf';});}
+   else{p5.textContent='الإصدار غير مدعوم';p5status.textContent+=' — خارج نطاق الأداة الرسمية المحددة.';}
+  }
  }
 })();
 </script></body>

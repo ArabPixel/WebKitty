@@ -16,7 +16,7 @@ h1{font-size:clamp(1.7rem,5vw,2.3rem);margin:.2rem 0}.muted{color:var(--muted)}.
 <script>
 (function(){
  var status=document.getElementById('status'),button=document.getElementById('download');
- var match=navigator.userAgent.match(/PlayStation 5\/([0-9]+\.[0-9]+)/i);
+ var match=navigator.userAgent.match(new RegExp('PlayStation 5/([0-9]+[.][0-9]{2})','i'));
  if(!/PlayStation 5/i.test(navigator.userAgent)){status.textContent='افتح الصفحة من متصفح جهاز PS5 لمحاولة اكتشاف الإصدار تلقائياً.';button.textContent='بانتظار جهاز PS5';return;}
  if(!match){status.textContent='تم اكتشاف PS5، لكن المتصفح لا يعرض رقم إصدار النظام. لا يمكن اختيار ملف متوافق تلقائياً.';button.textContent='تعذر الكشف التلقائي';return;}
  var version=match[1],p=version.split('.').map(Number);status.textContent='تم اكتشاف إصدار النظام: '+version;
