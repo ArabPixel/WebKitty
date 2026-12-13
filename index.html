@@ -95,6 +95,24 @@
         }
 
         /* PS5 offline autoloader entry */
+        .console-nav{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0 1.2rem}
+        .console-nav a{display:inline-flex;padding:.65rem 1rem;border:1px solid rgba(96,165,250,.65);border-radius:999px;background:rgba(30,64,175,.22);color:#fff;text-decoration:none;font-weight:800}
+        .console-nav a:hover{background:rgba(37,99,235,.42)}
+        #ps5-tools{width:min(920px,calc(100% - 28px));margin:3rem auto 4rem;padding:1.25rem;background:#111d30;color:#eef5ff;border:1px solid #263953;border-radius:18px;line-height:1.8;font-family:Tahoma,Arial,sans-serif;scroll-margin-top:1rem}
+        #ps5-tools h2,#ps5-tools h3{color:#fff}
+        #ps5-tools a{color:#93c5fd}
+        #ps5-tools .ps5-panel{background:#0b1628;border:1px solid #263953;border-radius:13px;padding:1rem;margin:1rem 0}
+        #ps5-tools .ps5-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}
+        #ps5-tools .ps5-btn{display:inline-block;padding:.6rem .9rem;border-radius:9px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700}
+        #ps5-tools .ps5-btn.secondary{background:#1e293b;border:1px solid #40516a}
+        #ps5-tools .ps5-warning{border-right:4px solid #fcd34d;padding:.6rem .8rem;background:#3b2d102e;border-radius:8px}
+        #ps5-tools input{max-width:150px;background:#08111f;border:1px solid #40516a;color:#fff;padding:.6rem;border-radius:8px}
+        #ps5-tools button{cursor:pointer;padding:.6rem .9rem;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700}
+        #ps5-tools .ps5-hash{font-size:.78rem;overflow-wrap:anywhere;color:#cbd5e1}
+        #ps5-tools .ps5-muted{color:#a9bad0;font-size:.9rem}
+        #ps5-tools .ps5-result{font-weight:700;color:#fcd34d}
+        @media(max-width:640px){#ps5-tools{padding:1rem}}
+
         .ps5-hub-link {
             display: inline-flex;
             align-items: center;
@@ -249,10 +267,10 @@
             <!-- اسم سعد -->
             <h1 class="saad-name" lang="ar" dir="rtl">معرض الياسري</h1>
 
-            <a class="ps5-hub-link" href="./ps5.html" lang="ar" dir="rtl">
-                <span aria-hidden="true">🎮</span>
-                <span>مركز PS5 — التشغيل الأوفلاين</span>
-            </a>
+            <nav class="console-nav" aria-label="اختيار المنصة" dir="rtl">
+                <a href="#initial-screen">PlayStation 4</a>
+                <a href="#ps5-tools">PlayStation 5</a>
+            </nav>
 
             <!-- PS Button -->
             <button id="pslogo">
@@ -888,6 +906,68 @@
                 Close</button>
         </div>
     </div>
+
+
+    <section id="ps5-tools" lang="ar" dir="rtl" aria-labelledby="ps5-title">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <strong>معرض الياسري · باب الشرقي — بغداد</strong>
+        <a href="#initial-screen">العودة إلى قسم PS4 ↑</a>
+      </div>
+      <h2 id="ps5-title">مركز PlayStation 5</h2>
+      <p class="ps5-muted">قسم PS5 مدمج في الصفحة نفسها — معلومات التوافق والإعداد المحلي والأوفلاين.</p>
+      <div class="ps5-panel">
+        <h3>PS5 WebKit Autoloader</h3>
+        <p>المشروع الأصلي يعلن نطاق توافق من 3.00 إلى 13.60. هذا النطاق خاص بالمشغّل ولا يعني أن كل إصدار يملك Kernel Exploit أو HEN جاهزاً.</p>
+        <p class="ps5-warning"><strong>تنبيه:</strong> الموقع لا ينفّذ كسر الحماية وحده. يتطلب الإعداد الأولي مساراً متوافقاً وملفات المشروع الرسمية؛ وبعد نجاح الإعداد المحلي يمكن استخدام الملفات المخزنة دون اتصال بحسب تعليمات المشروع.</p>
+        <div class="ps5-actions">
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">إصدارات المشغّل الرسمية</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">المصدر والتعليمات</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">PS5 Payload Manager</a>
+        </div>
+      </div>
+      <div class="ps5-panel">
+        <h3>فحص إصدار Firmware للـ PS5</h3>
+        <label for="ps5-fw">أدخل الإصدار:</label>
+        <input id="ps5-fw" inputmode="decimal" placeholder="مثال: 9.60">
+        <button id="ps5-check-fw" type="button">فحص التوافق</button>
+        <p class="ps5-result" id="ps5-fw-result" role="status" aria-live="polite">أدخل الإصدار ثم اضغط فحص.</p>
+      </div>
+      <div class="ps5-panel">
+        <h3>الإعداد الأوفلاين باختصار</h3>
+        <ol>
+          <li>راجع تعليمات وإصدار المشروع الرسمي أولاً، وتأكد من توافق Firmware جهازك.</li>
+          <li>نزّل ملفات الإصدار من صفحة Releases الرسمية فقط، وتحقق من سلامة الملفات.</li>
+          <li>نفّذ الإعداد الأولي بالطريقة الموثقة للمشروع وباستخدام مسار تشغيل متوافق مع جهازك.</li>
+          <li>بعد اكتمال إعداد الملفات المحلية، استخدم الاختصار المحلي الذي ينشئه المشروع وفق تعليماته.</li>
+        </ol>
+        <p class="ps5-muted">لا توجد طريقة موحدة تعمل على جميع إصدارات PS5؛ وقد تختلف متطلبات WebKit وKernel وPayload وHEN حسب إصدار النظام.</p>
+      </div>
+      <div class="ps5-panel">
+        <h3>مصادر PS5 الإضافية</h3>
+        <ul>
+          <li><a href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse Exploit</a> — سلسلة استغلال منفصلة، تحقق من نطاقها ومتطلباتها.</li>
+          <li><a href="https://github.com/etaHEN/etaHEN" target="_blank" rel="noopener noreferrer">etaHEN</a> — بيئة HEN/أدوات وليست مدخل استغلال بحد ذاتها.</li>
+          <li><a href="https://github.com/PS5Dev/Byepervisor-Reborn" target="_blank" rel="noopener noreferrer">Byepervisor-Reborn</a> — مشروع بحثي منخفض المستوى وليس HEN جاهزاً.</li>
+        </ul>
+      </div>
+      <p class="ps5-muted">حقوق المشاريع الخارجية وتراخيصها محفوظة لأصحابها. معرض الياسري لا يستضيف أو يعدّل ملفات الاستغلال.</p>
+    </section>
+    <script>
+      (function () {
+        var input = document.getElementById('ps5-fw');
+        var output = document.getElementById('ps5-fw-result');
+        function parseVersion(value) {
+          var m = /^\\s*(\\d{1,2})\\.(\\d{1,2})\\s*$/.exec(value);
+          return m ? Number(m[1]) + Number(m[2]) / 100 : null;
+        }
+        document.getElementById('ps5-check-fw').addEventListener('click', function () {
+          var v = parseVersion(input.value);
+          if (v === null) output.textContent = 'أدخل الإصدار بصيغة صحيحة مثل 9.60.';
+          else if (v >= 3 && v <= 13.60) output.textContent = 'ضمن نطاق المشغّل المعلن 3.00–13.60؛ لا يضمن ذلك نجاح كسر الحماية.';
+          else output.textContent = 'خارج نطاق هذا المشغّل المعلن. راجع المصادر الرسمية ولا تستخدم مساراً غير متوافق.';
+        });
+      })();
+    </script>
 
     <script>
         // Global Error Tracker
