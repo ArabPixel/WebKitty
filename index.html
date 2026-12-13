@@ -29,107 +29,9 @@
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
     <style>
-        /* ===== إضافات سعد (اسم + واتساب) فقط ===== */
-        .saad-name {
-            font-family: "Cairo", "Tahoma", "Segoe UI", Arial, sans-serif;
-            font-weight: 900;
-            font-size: 3rem;
-            line-height: 1.1;
-            letter-spacing: 0;
-            margin: 0 0 0.75rem 0;
-            text-align: center;
-            color: #ffffff;
-            text-shadow:
-                0 0 12px rgba(59, 130, 246, 0.95),
-                0 0 30px rgba(59, 130, 246, 0.55),
-                0 2px 6px rgba(0, 0, 0, 0.65);
-        }
+        /* Branding */
+        .saad-name{font-family:Tahoma,Arial,sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:0 0 .8rem;text-align:center;color:#fff;text-shadow:0 8px 32px #2563eb88}
 
-        @media (max-width: 640px) {
-            .saad-name {
-                font-size: 2.25rem;
-                margin-bottom: 0.5rem;
-            }
-        }
-
-        .wa-float {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 40;
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(37, 211, 102, 0.12);
-            border: 1px solid rgba(37, 211, 102, 0.55);
-            box-shadow: 0 0 14px rgba(37, 211, 102, 0.25);
-            transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
-        }
-
-        .wa-float svg {
-            width: 20px;
-            height: 20px;
-            fill: #25d366;
-            margin-left: 8px;
-            flex-shrink: 0;
-        }
-
-        .wa-float:hover {
-            background: rgba(37, 211, 102, 0.22);
-            box-shadow: 0 0 22px rgba(37, 211, 102, 0.5);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 640px) {
-            .wa-float {
-                top: 12px;
-                right: 12px;
-                font-size: 13px;
-                padding: 6px 10px;
-            }
-        }
-
-        /* PS5 offline autoloader entry */
-        .console-nav{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0 1.2rem}
-        .console-nav a{display:inline-flex;padding:.65rem 1rem;border:1px solid rgba(96,165,250,.65);border-radius:999px;background:rgba(30,64,175,.22);color:#fff;text-decoration:none;font-weight:800}
-        .console-nav a:hover{background:rgba(37,99,235,.42)}
-        #ps5-tools{width:min(920px,calc(100% - 28px));margin:3rem auto 4rem;padding:1.25rem;background:#111d30;color:#eef5ff;border:1px solid #263953;border-radius:18px;line-height:1.8;font-family:Tahoma,Arial,sans-serif;scroll-margin-top:1rem}
-        #ps5-tools h2,#ps5-tools h3{color:#fff}
-        #ps5-tools a{color:#93c5fd}
-        #ps5-tools .ps5-panel{background:#0b1628;border:1px solid #263953;border-radius:13px;padding:1rem;margin:1rem 0}
-        #ps5-tools .ps5-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}
-        #ps5-tools .ps5-btn{display:inline-block;padding:.6rem .9rem;border-radius:9px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700}
-        #ps5-tools .ps5-btn.secondary{background:#1e293b;border:1px solid #40516a}
-        #ps5-tools .ps5-warning{border-right:4px solid #fcd34d;padding:.6rem .8rem;background:#3b2d102e;border-radius:8px}
-        #ps5-tools input{max-width:150px;background:#08111f;border:1px solid #40516a;color:#fff;padding:.6rem;border-radius:8px}
-        #ps5-tools button{cursor:pointer;padding:.6rem .9rem;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700}
-        #ps5-tools .ps5-hash{font-size:.78rem;overflow-wrap:anywhere;color:#cbd5e1}
-        #ps5-tools .ps5-muted{color:#a9bad0;font-size:.9rem}
-        #ps5-tools .ps5-result{font-weight:700;color:#fcd34d}
-        @media(max-width:640px){#ps5-tools{padding:1rem}}
-
-        .ps5-hub-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: .55rem;
-            margin: .25rem 0 1rem;
-            padding: .8rem 1.25rem;
-            border: 1px solid rgba(96, 165, 250, .65);
-            border-radius: 999px;
-            background: linear-gradient(135deg, rgba(37, 99, 235, .28), rgba(14, 165, 233, .16));
-            color: #fff;
-            font-weight: 800;
-            text-decoration: none;
-            box-shadow: 0 0 18px rgba(59, 130, 246, .2);
-            transition: transform .2s ease, background .2s ease;
-        }
-        .ps5-hub-link:hover { transform: translateY(-2px); background: rgba(37, 99, 235, .38); }
     </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
@@ -204,18 +106,22 @@
             -webkit-user-select: none;
         }
     </style>
-</head>
+<style>
+.console-launcher{width:min(880px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:1.6rem auto 2rem}
+.console-card{position:relative;overflow:hidden;min-height:245px;padding:26px 22px;border:1px solid #ffffff24;border-radius:24px;background:linear-gradient(145deg,#172b45ee,#0b1729f5);box-shadow:0 18px 48px #0005;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.console-card:before{content:"";position:absolute;inset:-60% 20% auto;height:180px;background:#3b82f633;filter:blur(40px);pointer-events:none}
+.console-card h2{font-size:1.45rem;font-weight:900;margin:0;position:relative}
+.console-card p{color:#c6d4e6;margin:0 0 8px;min-height:3em;position:relative}
+.console-mark{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-weight:1000;font-size:1.55rem;letter-spacing:-.06em;background:linear-gradient(145deg,#398bff,#1748a5);box-shadow:0 10px 28px #2563eb55;position:relative}
+.ps5-card .console-mark{background:linear-gradient(145deg,#e9f3ff,#7da6d8);color:#10284b}
+.console-action{width:min(100%,270px);min-height:50px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(100deg,#287df0,#1552bf);color:#fff;font:800 1rem Tahoma,Arial;text-decoration:none;cursor:pointer;position:relative}
+.console-action:disabled{opacity:.55;cursor:not-allowed}
+.console-action:focus-visible{outline:3px solid #bfdbfe;outline-offset:3px}
+#pslogo,#host-brand,#host-address,#site-hero-title,#site-hero-subtitle,#click-to-start-text,.compatibilityMessage,#choosejb-initial,#scrollDown{display:none!important}
+@media(max-width:640px){.console-launcher{grid-template-columns:1fr;gap:12px;margin:1rem auto}.console-card{min-height:210px;padding:20px}.console-mark{width:64px;height:64px}}
+</style></head>
 
 <body class="bg-gray-900 text-white">
-    <!-- واتساب -->
-    <a class="wa-float" href="https://wa.me/9647712476788" target="_blank" rel="noopener noreferrer"
-        title="واتساب" dir="ltr">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-        <span>07712476788</span>
-    </a>
 
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
@@ -267,11 +173,10 @@
             <!-- اسم سعد -->
             <h1 class="saad-name" lang="ar" dir="rtl">معرض الياسري</h1>
 
-            <nav class="console-nav" aria-label="اختيار المنصة" dir="rtl">
-                <a href="#initial-screen">PlayStation 4</a>
-                <a href="#ps5-tools">PlayStation 5</a>
-                <a href="./ps5.html">مشغل PS5</a>
-            </nav>
+            <section class="console-launcher" aria-label="اختيار جهاز PlayStation">
+<article class="console-card ps4-card"><div class="console-mark">PS4</div><h2>PlayStation 4</h2><p id="ps4-detect-status">جارٍ التحقق من الجهاز وإصدار النظام…</p><button id="ps4-oneclick" class="console-action" type="button" disabled>كشف الإصدار والبدء</button></article>
+<article class="console-card ps5-card"><div class="console-mark">PS5</div><h2>PlayStation 5</h2><p>فحص الإصدار وتنزيل الأداة الرسمية.</p><a class="console-action" href="./ps5.html">الانتقال إلى PS5</a></article>
+</section>
 
             <!-- PS Button -->
             <button id="pslogo">
@@ -292,7 +197,6 @@
             <p id="host-address" lang="ar" dir="rtl" style="margin-top:.5rem;color:#cbd5e1;font-weight:700;text-align:center">باب الشرقي - بغداد</p>
             <h2 id="site-hero-title" lang="ar" dir="rtl" style="margin:1.2rem 0 .3rem;text-align:center;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:900">عالم PlayStation بين يديك</h2>
             <p id="site-hero-subtitle" lang="ar" dir="rtl" style="max-width:680px;margin:.2rem auto 0;text-align:center;color:#cbd5e1">خدمات ومعلومات ودعم منصتي PlayStation 4 وPlayStation 5</p>
-            <p id="host-contact" lang="ar" dir="rtl" style="margin:.4rem 0;color:#93c5fd;font-size:.9rem;text-align:center">للتواصل: 07712476788</p>
             <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
@@ -912,101 +816,6 @@
     </div>
 
 
-    <section id="ps5-tools" lang="ar" dir="rtl" aria-labelledby="ps5-title">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <strong>معرض الياسري · باب الشرقي — بغداد</strong>
-        <a href="#initial-screen">العودة إلى قسم PS4 ↑</a>
-      </div>
-      <h2 id="ps5-title">مركز PlayStation 5</h2>
-      <p class="ps5-muted">مركز موحد لمعلومات التوافق ومسار التشغيل المحلي. يعتمد هذا القسم على مشاريع المطورين الأصليين ولا يزعم أن الموقع نفسه ينفّذ الاستغلال.</p>
-
-      <div class="ps5-panel">
-        <h3>مسار PS5 WebKit Autoloader — الإصدار المستقر v0.9.0</h3>
-        <p>الإصدار المستقر v0.9.0 يدمج Wobkot مع Relapse ويذكر أن Relapse يعمل دون اتصال بعد الإعداد. نطاق المشغّل المعلن هو 3.00–13.60. هذا النطاق لا يعني أن كل إصدار فرعي أو كل حمولة مضمونة؛ راجع ملاحظات الإصدار الرسمية قبل الاستخدام.</p>
-        <p class="ps5-warning"><strong>تنبيه مهم:</strong> لا يوجد دعم عام معلن لسلسلة كسر حماية مكتملة على Firmware 14.00 أو أحدث حتى تاريخ تحديث هذه الصفحة (13 ديسمبر 2026). لا تحدّث جهازك لمجرد تجربة هذا الموقع؛ التحديث قد يخرجك من نطاق التوافق.</p>
-        <div class="ps5-actions">
-          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">الإصدار المستقر v0.9.0</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf" target="_blank" rel="noopener noreferrer">تنزيل Installer ELF للـPS5</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-host_v0.9.0.py" target="_blank" rel="noopener noreferrer">تنزيل مضيف الحاسوب Python</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-host_v0.9.0.exe" target="_blank" rel="noopener noreferrer">تنزيل مضيف Windows</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">المصدر والتعليمات الرسمية</a>
-          <a class="ps5-btn secondary" href="https://github.com/ufm42/wobkot" target="_blank" rel="noopener noreferrer">Wobkot</a>
-          <a class="ps5-btn secondary" href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse</a>
-        </div>
-        <p class="ps5-muted">ملفات التنزيل أعلاه تُحمّل مباشرة من صفحة الإصدار الرسمي v0.9.0. لا تستخدم ملف المضيف التجريبي v0.9.1-pre المرفق في هذه المحادثة بديلاً عنها؛ اجتاز فحص صياغة Python فقط ولم يكتمل اختباره على جهاز PS5 فعلي.</p>
-      </div>
-
-      <div class="ps5-panel">
-        <h3>فاحص توافق Firmware للـ PS5</h3>
-        <label for="ps5-fw">أدخل إصدار النظام كما يظهر في الإعدادات:</label>
-        <input id="ps5-fw" inputmode="decimal" autocomplete="off" aria-describedby="ps5-fw-result" placeholder="مثال: 9.60">
-        <button id="ps5-check-fw" type="button">فحص التوافق</button>
-        <p class="ps5-result" id="ps5-fw-result" role="status" aria-live="polite">أدخل الإصدار ثم اضغط فحص.</p>
-        <p class="ps5-muted">الفاحص يطابق نطاق المشغّل المعلن فقط؛ لا يفحص جهازك فعلياً ولا يثبت نجاح الاستغلال أو توافق كل Payload.</p>
-      </div>
-
-      <div class="ps5-panel">
-        <h3>الإعداد المحلي والتشغيل دون إنترنت</h3>
-        <ol>
-          <li>تحقق من Firmware أولاً، ولا تحدّث النظام قبل التأكد من التوافق.</li>
-          <li>نزّل حزمة الإصدار المستقر من صفحة Releases الرسمية فقط، وتجنب ملفات الروابط المعاد رفعها من مصادر مجهولة.</li>
-          <li>اتبع README الرسمي للإعداد الأولي باستخدام حاسوب على الشبكة المحلية، أو استخدم مسار Installer ELF فقط إذا كان الجهاز مهيأً مسبقاً ويملك ELF Loader.</li>
-          <li>بعد نجاح التثبيت وإنشاء اختصار المشغّل على الشاشة الرئيسية، أعد التشغيل مرة واحدة كما توضح تعليمات المطور.</li>
-          <li>شغّل الاختصار المحلي. يوضح المطور أن الملفات المخزنة محلياً تسمح بالتشغيل دون خادم خارجي؛ كسر الحماية غير دائم وقد يلزم تشغيله مجدداً بعد إعادة تشغيل الجهاز.</li>
-        </ol>
-        <p class="ps5-warning">الإعداد الأولي ليس أوفلاين بالكامل: يحتاج حاسوباً وشبكة محلية بحسب المسار الرسمي. بعد التخزين المحلي يمكن تشغيل المشغّل دون إنترنت. لا تفصل الشبكة المحلية إذا كان مسار إصدارك يتطلب اتصالاً محلياً.</p>
-        <div class="ps5-actions">
-          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">ملفات الإصدار الرسمي</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader#setup-instructions" target="_blank" rel="noopener noreferrer">خطوات الإعداد بالتفصيل</a>
-          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">PS5 Payload Manager</a>
-        </div>
-      </div>
-
-      <div class="ps5-panel">
-        <h3>مكوّنات ومراجع إضافية</h3>
-        <ul>
-          <li><a href="https://github.com/etaHEN/etaHEN" target="_blank" rel="noopener noreferrer">etaHEN</a> — بيئة Homebrew/حمولات، وليست نقطة دخول للاستغلال بمفردها.</li>
-          <li><a href="https://github.com/PS5Dev/PS5-UMTX-Jailbreak" target="_blank" rel="noopener noreferrer">PS5 UMTX Jailbreak</a> — مسار بحثي منفصل بإمكانات وقيود مختلفة؛ لا تخلط دعمه الجزئي مع سلسلة HEN كاملة.</li>
-          <li><a href="https://github.com/PS5Dev/PS5SDK" target="_blank" rel="noopener noreferrer">PS5SDK</a> — أدوات تطوير للمطورين.</li>
-        </ul>
-      </div>
-      <p class="ps5-muted">التوافق المنشور ليس ضماناً ضد التعليق أو إعادة التشغيل أو فقدان البيانات. استخدم الملفات الرسمية وعلى جهاز تملكه أو لديك تصريح باختباره، واحتفظ بنسخة احتياطية من بياناتك.</p>
-    </section>
-    <script>
-      (function () {
-        var input = document.getElementById('ps5-fw');
-        var output = document.getElementById('ps5-fw-result');
-        function parseVersion(value) {
-          var match = /^\s*(\d{1,2})\.(\d{2})\s*$/.exec(value);
-          if (!match) return null;
-          return { major: Number(match[1]), minor: Number(match[2]) };
-        }
-        function compareVersion(a, b) {
-          return a.major === b.major ? a.minor - b.minor : a.major - b.major;
-        }
-        function checkFirmware() {
-          var version = parseVersion(input.value);
-          if (!version) {
-            output.textContent = 'صيغة غير صحيحة. أدخل الإصدار مثل 9.60 أو 13.60.';
-            return;
-          }
-          var lower = { major: 3, minor: 0 };
-          var upper = { major: 13, minor: 60 };
-          if (compareVersion(version, lower) < 0) {
-            output.textContent = 'هذا الإصدار أقدم من نطاق PS5 WebKit Autoloader (3.00–13.60). توجد أبحاث ومسارات أقدم منفصلة، لكنها ليست مسار HEN موحداً ضمن هذا الموقع.';
-          } else if (compareVersion(version, upper) <= 0) {
-            output.textContent = 'الإصدار يقع ضمن نطاق المشغّل الرسمي المعلن 3.00–13.60 في v0.9.0. راجع جدول المطور وتعليماته؛ الفحص لا يضمن نجاح التشغيل أو توافق كل حمولة.';
-          } else {
-            output.textContent = 'الإصدار خارج النطاق المعلن 3.00–13.60. لا يوجد في هذا الدليل مسار كسر حماية عام مكتمل لهذا الإصدار؛ لا تجرّب ملفات إصدارات أخرى.';
-          }
-        }
-        document.getElementById('ps5-check-fw').addEventListener('click', checkFirmware);
-        input.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter') checkFirmware();
-        });
-      })();
-    </script>
-
     <script>
         // Global Error Tracker
         function reportGlobalError(title, details) {
@@ -1113,23 +922,35 @@
         setText('host-address', config.address);
         setText('site-hero-title', config.heroTitle);
         setText('site-hero-subtitle', config.heroSubtitle);
-        setText('host-contact', config.contactPhone ? 'للتواصل: ' + config.contactPhone : '');
         var description = (config.brandName || 'معرض الياسري') + ' - ' + (config.address || 'بغداد') + '. ' + (config.heroSubtitle || 'خدمات PlayStation 4 وPlayStation 5');
         document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) { meta.setAttribute('content', (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation'); });
         document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]').forEach(function (meta) { meta.setAttribute('content', description); });
         document.title = (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation';
         if (typeof window.projectName !== 'undefined') window.projectName = config.brandName || window.projectName;
         if (typeof window.hostName !== 'undefined') window.hostName = config.address || window.hostName;
-        var phone = String(config.whatsappNumber || '').replace(/[^0-9]/g, '');
-        var wa = document.getElementById('wa-float');
-        if (wa && /^\d{7,18}$/.test(phone)) wa.href = 'https://wa.me/' + phone;
-        var address = document.getElementById('host-address');
-        if (address && config.contactPhone) address.setAttribute('aria-label', 'رقم التواصل: ' + config.contactPhone);
       }).catch(function (error) {
         console.info('Using built-in showroom defaults.', error);
       });
     })();
     </script>
-</body>
+<script>
+(function(){
+ var button=document.getElementById('ps4-oneclick'),status=document.getElementById('ps4-detect-status');
+ if(!button||!status)return;
+ var detected=typeof isPS4Console==='function'&&isPS4Console();
+ var firmware=typeof getPs4FwVersion==='function'?getPs4FwVersion():null;
+ if(detected&&firmware){
+  status.textContent='تم اكتشاف PlayStation 4 — إصدار النظام '+firmware;
+  button.disabled=false;button.textContent='بدء التفعيل';
+  button.addEventListener('click',function(){var launcher=document.getElementById('ps-logo-container');if(launcher)launcher.click();});
+ }else if(detected){
+  status.textContent='تم اكتشاف PS4 لكن المتصفح لم يكشف رقم إصدار النظام.';
+  button.textContent='تعذر الكشف التلقائي';
+ }else{
+  status.textContent='افتح الموقع من متصفح جهاز PS4 ليتم كشف الإصدار تلقائياً.';
+  button.textContent='بانتظار جهاز PS4';
+ }
+})();
+</script></body>
 
 </html>

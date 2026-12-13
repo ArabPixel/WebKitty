@@ -21,7 +21,7 @@ small{color:var(--muted)}@media(max-width:620px){.grid{grid-template-columns:1fr
 <body>
 <main>
 <div class="top">
- <div><h1>لوحة تعديل معرض الياسري</h1><p class="sub">تحرير بيانات الواجهة ومعلومات التواصل</p></div>
+ <div><h1>لوحة تعديل معرض الياسري</h1><p class="sub">تحرير بيانات الواجهة</p></div>
  <a class="btn secondary" href="./index.html">العودة إلى الموقع ←</a>
 </div>
 <section class="panel">
@@ -30,10 +30,8 @@ small{color:var(--muted)}@media(max-width:620px){.grid{grid-template-columns:1fr
   <div class="field"><label for="address">العنوان</label><input id="address" maxlength="100"></div>
   <div class="field wide"><label for="heroTitle">العنوان الرئيسي</label><input id="heroTitle" maxlength="100"></div>
   <div class="field wide"><label for="heroSubtitle">الوصف التعريفي</label><textarea id="heroSubtitle" maxlength="240"></textarea></div>
-  <div class="field"><label for="contactPhone">رقم الهاتف للعرض</label><input id="contactPhone" inputmode="tel" maxlength="24"></div>
-  <div class="field"><label for="whatsappNumber">رقم واتساب الدولي (أرقام فقط)</label><input id="whatsappNumber" inputmode="numeric" maxlength="18"></div>
  </div>
- <div class="preview"><small>معاينة مباشرة</small><br><strong id="previewBrand">معرض الياسري</strong><p id="previewAddress">باب الشرقي - بغداد</p><h2 id="previewTitle">عالم PlayStation بين يديك</h2><p id="previewSubtitle"></p><small id="previewPhone"></small></div>
+ <div class="preview"><small>معاينة مباشرة</small><br><strong id="previewBrand">معرض الياسري</strong><p id="previewAddress">باب الشرقي - بغداد</p><h2 id="previewTitle">عالم PlayStation بين يديك</h2><p id="previewSubtitle"></p></div>
  <div class="actions">
   <button class="primary" id="saveDraft">حفظ مسودة على هذا الجهاز</button>
   <button class="secondary" id="exportConfig">تنزيل ملف الإعدادات للنشر</button>
@@ -42,22 +40,22 @@ small{color:var(--muted)}@media(max-width:620px){.grid{grid-template-columns:1fr
  </div>
  <div class="status" id="status" role="status" aria-live="polite"></div>
  <div class="note"><strong>مهم — آلية الحفظ:</strong> هذه نسخة موقع ثابتة على GitHub Pages. زر حفظ المسودة يحفظ التغييرات على هذا المتصفح فقط. لن تتغير نسخة الموقع عند الزوار إلا بعد تنزيل ملف <code>site-config.json</code> ورفعه إلى المستودع مع اعتماد التعديل. لا نضع رمز GitHub أو كلمة مرور داخل صفحة عامة.</div>
- <p><small>يمكنك تحرير الاسم والعنوان والعناوين وأرقام التواصل. لا تغيّر هذه اللوحة إعدادات الاستغلال أو ملفات PS4/PS5 التنفيذية.</small></p>
+ <p><small>يمكنك تحرير الاسم والعنوان والعناوين فقط. لا تغيّر هذه اللوحة إعدادات الاستغلال أو ملفات PS4/PS5 التنفيذية.</small></p>
 </section>
 </main>
 <script>
-const defaults={"brandName":"معرض الياسري","address":"باب الشرقي - بغداد","heroTitle":"عالم PlayStation بين يديك","heroSubtitle":"خدمات ومعلومات ودعم منصتي PlayStation 4 وPlayStation 5","contactPhone":"07712476788","whatsappNumber":"9647712476788"};
-const fields=["brandName","address","heroTitle","heroSubtitle","contactPhone","whatsappNumber"];
+const defaults={"brandName":"معرض الياسري","address":"باب الشرقي - بغداد","heroTitle":"عالم PlayStation بين يديك","heroSubtitle":"خدمات ومعلومات ودعم منصتي PlayStation 4 وPlayStation 5"};
+const fields=["brandName","address","heroTitle","heroSubtitle"];
 const $=id=>document.getElementById(id);
 let published={...defaults};
 function values(){const o={};fields.forEach(k=>o[k]=$(k).value.trim());return o}
 function fill(o){fields.forEach(k=>$(k).value=typeof o[k]==="string"?o[k]:(defaults[k]||""));preview()}
-function preview(){const v=values();$("previewBrand").textContent=v.brandName;$("previewAddress").textContent=v.address;$("previewTitle").textContent=v.heroTitle;$("previewSubtitle").textContent=v.heroSubtitle;$("previewPhone").textContent=v.contactPhone}
+function preview(){const v=values();$("previewBrand").textContent=v.brandName;$("previewAddress").textContent=v.address;$("previewTitle").textContent=v.heroTitle;$("previewSubtitle").textContent=v.heroSubtitle}
 function say(t){$("status").textContent=t}
 async function load(){try{const r=await fetch("./site-config.json",{cache:"no-store"});if(!r.ok)throw Error("config");published={...defaults,...await r.json()}}catch(e){published={...defaults}}let draft=null;try{draft=JSON.parse(localStorage.getItem("yasri-admin-draft")||"null")}catch(e){}fill(draft&&typeof draft==="object"?{...published,...draft}:published)}
 fields.forEach(k=>$(k).addEventListener("input",preview));
 $("saveDraft").addEventListener("click",()=>{const v=values();localStorage.setItem("yasri-admin-draft",JSON.stringify(v));say("حُفظت المسودة على هذا الجهاز فقط.")});
-$("exportConfig").addEventListener("click",()=>{const v=values();if(!v.brandName||!v.address||!/^\d{7,18}$/.test(v.whatsappNumber)){say("تحقق من الاسم والعنوان ورقم واتساب الدولي (أرقام فقط).");return}const blob=new Blob([JSON.stringify(v,null,2)+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="site-config.json";a.click();URL.revokeObjectURL(url);say("تم تجهيز ملف site-config.json. ارفعه إلى جذر المستودع لنشر التغييرات.");});
+$("exportConfig").addEventListener("click",()=>{const v=values();if(!v.brandName||!v.address){say("تحقق من اسم المعرض والعنوان.");return}const blob=new Blob([JSON.stringify(v,null,2)+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="site-config.json";a.click();URL.revokeObjectURL(url);say("تم تجهيز ملف site-config.json. ارفعه إلى جذر المستودع لنشر التغييرات.");});
 $("importConfig").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||typeof obj!=="object"||Array.isArray(obj))throw Error();fill({...defaults,...obj});say("تم استيراد الإعدادات. اضغط تنزيل ملف الإعدادات للنشر عند الانتهاء.");}catch(err){say("تعذر قراءة الملف. اختر ملف JSON صالحاً.");}e.target.value="";});
 $("reset").addEventListener("click",()=>{fill(published);localStorage.removeItem("yasri-admin-draft");say("أُعيدت الحقول إلى إعدادات الموقع المنشورة.");});
 load();

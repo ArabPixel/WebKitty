@@ -1,50 +1,28 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426"><title>مشغل PS5 | معرض الياسري</title>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>PlayStation 5 | معرض الياسري</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#294563;--blue:#287df0;--muted:#b6c7da;--text:#f5f8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d4774,transparent 55%),var(--bg);color:var(--text);font:16px/1.85 Tahoma,Arial,sans-serif}
-main{width:min(980px,calc(100% - 28px));margin:32px auto 70px}.top,.actions,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;margin-bottom:22px}h1{font-size:clamp(1.6rem,5vw,2.5rem);margin:0}h2{font-size:1.2rem;margin:.1rem 0 .7rem}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#132943,#0b1b2e);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:16px 0;box-shadow:0 16px 44px #0004}
-input{background:#071525;color:white;border:1px solid #48617e;border-radius:10px;padding:12px;font:inherit;width:150px;direction:ltr;text-align:center}
-button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font:700 .95rem Tahoma;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.secondary{background:#203750;border:1px solid #45617f}.status{margin-top:12px;padding:12px;border-radius:10px;background:#071525;border:1px solid #334b68}.good{color:#86efac}.warn{color:#fde68a}.bad{color:#fca5a5}
-ol{padding-right:22px}.actions{margin-top:14px}.small{font-size:.88rem}.hash{overflow-wrap:anywhere;font-family:monospace;direction:ltr;text-align:left}
-@media(max-width:600px){.top{align-items:flex-start}.actions>*{flex:1}}
-</style></head><body><main>
-<div class="top"><div><h1>مشغل PlayStation 5</h1><div class="muted">معرض الياسري — باب الشرقي، بغداد</div></div><a class="btn secondary" href="./index.html">العودة للموقع</a></div>
-<section class="panel"><h2>فحص إصدار النظام</h2><p class="muted">أدخل إصدار النظام أو افتح الصفحة من متصفح PS5 لمحاولة اكتشافه تلقائياً.</p>
-<div class="row"><label for="fw">إصدار النظام</label><input id="fw" inputmode="decimal" placeholder="مثال 7.61"><button id="check">فحص التوافق</button></div>
-<div id="status" class="status" role="status" aria-live="polite">لم يتم الفحص بعد.</div>
-<p class="small muted">النطاق المعلن رسمياً للنسخة v0.9.0 هو Firmware 3.00–13.60. هذا يعني توافق مسار WebKit Autoloader وWobkot Relapse ضمن النطاق المعلن، وليس ضمان عمل كل إضافة أو Payload على كل جهاز.</p></section>
-<section class="panel"><h2>ما الذي يدعمه فعلياً؟</h2>
-<ul>
-<li><strong>Firmware:</strong> النطاق المعلن من مطوّر WebKit Autoloader هو 3.00 إلى 13.60.</li>
-<li><strong>سلسلة التشغيل:</strong> مرحلة WebKit ثم Wobkot Relapse لاستغلال النواة؛ الإصدار v0.9.0 أزال Poops ويعتمد Relapse وحده.</li>
-<li><strong>تحميل الملفات:</strong> يتضمن الإصدار ps5-elfldr v0.28 وPayload Manager v0.6.6 لإدارة وإرسال ملفات ELF المتوافقة.</li>
-<li><strong>التشغيل دون اتصال:</strong> بعد التثبيت الأولي وتخزين AppCache بنجاح، يذكر المطوّر أن تشغيل الاختصار والموارد يكون محلياً دون حاسوب أو إنترنت.</li>
-</ul>
-<div class="status warn"><strong>حدود مهمة:</strong> هذا لا يعني أن etaHEN أو kstuff أو كل الألعاب والإضافات مضمونة. هذه ملفات منفصلة، ولكل منها توافق Firmware خاص. لا يتم تضمين etaHEN تلقائياً في هذا الإصدار. كما أن الاستغلال ليس دائماً بعد إعادة تشغيل الجهاز.</div>
-</section>
-<section class="panel"><h2>ملفات المشغّل الرسمية — v0.9.0</h2><p>روابط مباشرة إلى إصدار المطوّر الرسمي. لا نعيد استضافة ملفات ELF أو ملفات الاستضافة التنفيذية على موقع المعرض.</p>
-<div class="actions">
-<a class="btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf" rel="noopener">تنزيل Installer ELF</a>
-<a class="btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-host_v0.9.0.py" rel="noopener">تنزيل مستضيف Python</a>
-<a class="btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-host_v0.9.0.exe" rel="noopener">تنزيل مستضيف Windows</a>
-<a class="btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" rel="noopener">كل الإصدارات</a></div>
-<p class="small muted">بصمة ELF الرسمية SHA-256:</p><p class="hash">64a06c787918d2eb8822545e98a8a187dee3e3a21d5e2485c30512719300fdbe</p>
-<p class="small muted">بصمة مستضيف Windows SHA-256:</p><p class="hash">4b837a6e085f25fcaea673b46db000cb40cd0638d13cd82f494057a27916f228</p>
-<p class="small muted">بصمة مستضيف Python SHA-256:</p><p class="hash">bd0826e3fc5e60ba96d5119a27bab6ce1c4e9985b37d5712c755d40598d2d9d0</p></section>
-<section class="panel"><h2>الإعداد الأولي حسب توثيق المطوّر</h2>
-<h3>إذا كان الجهاز مهيأً مسبقاً</h3><ol><li>نزّل ملف ELF الرسمي.</li><li>أرسله عبر ELF Loader أو Payload Manager المتوافق.</li><li>شغّل المثبّت حتى ينشئ اختصار WebKit Autoloader على الشاشة الرئيسية.</li><li>أعد التشغيل مرة واحدة، ثم افتح الاختصار.</li></ol>
-<h3>إذا لم يكن الجهاز مهيأً بعد</h3><ol><li>شغّل ملف المستضيف الرسمي EXE أو PY على حاسوب ضمن الشبكة المحلية.</li><li>اضبط DNS في PS5 إلى عنوان IP للحاسوب وفق تعليمات المشروع.</li><li>افتح دليل المستخدم من إعدادات الجهاز واتبع مسار التثبيت الرسمي.</li><li>بعد إكمال التخزين وإعادة التشغيل، افتح الاختصار من الشاشة الرئيسية.</li></ol>
-<div class="status warn">بعد الإعداد الناجح، يذكر المطوّر أن التشغيل اللاحق يتم محلياً دون حاسوب أو إنترنت. نجاح التثبيت الأولي يعتمد على توفر مسار متوافق مسبقاً.</div></section>
-<section class="panel"><h2>حدود الدعم والمصادر</h2><ul><li>النسخة المرجعية هنا هي WebKit Autoloader v0.9.0 المستقرة.</li><li>Firmware المعلن: 3.00–13.60، حسب README وCHANGELOG الرسميين.</li><li>Poops غير مستخدم في v0.9.0؛ Relapse هو استغلال النواة الوحيد المضمن.</li><li>الموقع يوفّر الواجهة وروابط ملفات المطوّر الرسمية؛ GitHub Pages لا ينفّذ الاستغلال بنفسه.</li><li>التوافق العملي النهائي يحتاج تجربة على الجهاز الفعلي، ولا يمكن ضمان كل Payload أو وظيفة خارج المشغّل.</li></ul>
-<p><a href="https://github.com/itsPLK/ps5-webkit-autoloader" rel="noopener">المستودع الرسمي</a> · <a href="https://github.com/itsPLK/ps5-webkit-autoloader/blob/main/README.md" rel="noopener">تعليمات التثبيت</a> · <a href="https://github.com/itsPLK/ps5-webkit-autoloader/releases/tag/v0.9.0" rel="noopener">الإصدار v0.9.0</a></p></section>
-</main>
+:root{color-scheme:dark;--bg:#071426;--line:#294563;--muted:#b6c7da}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1d4774,transparent 55%),var(--bg);color:#f5f8ff;font:16px/1.8 Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(620px,100%)}a{color:#bfdbfe}.card{background:linear-gradient(145deg,#132943,#0b1b2e);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,38px);text-align:center;box-shadow:0 24px 70px #0007}
+.logo{width:94px;height:94px;margin:0 auto 18px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#e9f3ff,#7da6d8);color:#10284b;font-size:2rem;font-weight:1000}
+h1{font-size:clamp(1.7rem,5vw,2.3rem);margin:.2rem 0}.muted{color:var(--muted)}.status{margin:22px 0;padding:14px;border:1px solid #34516f;border-radius:14px;background:#071525;min-height:56px}
+.action{width:100%;min-height:56px;border:0;border-radius:15px;background:linear-gradient(100deg,#287df0,#1552bf);color:white;font:800 1.05rem Tahoma,Arial;cursor:pointer}.action:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.9rem;color:#b6c7da;margin:18px 0 0}.back{display:inline-block;margin-top:22px;text-decoration:none}
+</style></head><body><main><section class="card"><div class="logo">PS5</div><h1>PlayStation 5</h1><p class="muted">معرض الياسري · باب الشرقي – بغداد</p>
+<div id="status" class="status" role="status" aria-live="polite">جارٍ اكتشاف إصدار النظام تلقائياً…</div>
+<button id="download" class="action" type="button" disabled>بدء التنزيل</button>
+<p class="note">سيتم استخدام ملف الأداة الرسمي عند التعرف على إصدار مدعوم. تنزيل الملف لا يعني تثبيته أو تفعيل الجهاز تلقائياً؛ التثبيت الأولي لا تستطيع صفحة ويب عادية تنفيذه وحدها.</p>
+<a class="back" href="./index.html">العودة إلى معرض الياسري</a></section></main>
 <script>
-(function(){var input=document.getElementById('fw'),status=document.getElementById('status');var ua=navigator.userAgent.match(/PlayStation 5\/(\d+\.\d+)/i);if(ua)input.value=ua[1];
-function parse(v){var m=/^\s*(\d{1,2})\.(\d{1,2})\s*$/.exec(v);return m?Number(m[1])+Number(m[2])/100:null}
-function check(){var n=parse(input.value);if(n===null){status.className='status bad';status.textContent='أدخل إصداراً صحيحاً مثل 9.60.'}else if(n>=3&&n<=13.60){status.className='status good';status.textContent='الإصدار ضمن نطاق المشغّل المعلن 3.00–13.60. هذا لا يضمن نجاح جميع مراحل الاستغلال.'}else{status.className='status bad';status.textContent='الإصدار خارج نطاق الدعم المعلن لهذا المشغّل.'}}
-document.getElementById('check').addEventListener('click',check);if(ua)check()})();
+(function(){
+ var status=document.getElementById('status'),button=document.getElementById('download');
+ var match=navigator.userAgent.match(/PlayStation 5\/([0-9]+\.[0-9]+)/i);
+ if(!/PlayStation 5/i.test(navigator.userAgent)){status.textContent='افتح الصفحة من متصفح جهاز PS5 لمحاولة اكتشاف الإصدار تلقائياً.';button.textContent='بانتظار جهاز PS5';return;}
+ if(!match){status.textContent='تم اكتشاف PS5، لكن المتصفح لا يعرض رقم إصدار النظام. لا يمكن اختيار ملف متوافق تلقائياً.';button.textContent='تعذر الكشف التلقائي';return;}
+ var version=match[1],p=version.split('.').map(Number);status.textContent='تم اكتشاف إصدار النظام: '+version;
+ var supported=(p[0]>3||(p[0]===3&&p[1]>=0))&&(p[0]<13||(p[0]===13&&p[1]<=60));
+ if(!supported){status.textContent+=' — الإصدار خارج نطاق الأداة المحددة.';button.textContent='غير مدعوم';return;}
+ status.textContent+=' — الإصدار ضمن النطاق المعلن للأداة الرسمية.';button.disabled=false;button.textContent='تنزيل أداة التفعيل';
+ button.addEventListener('click',function(){window.location.href='https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf';});
+})();
 </script></body></html>
