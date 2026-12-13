@@ -49,6 +49,7 @@ This table indicates firmware versions for which the *current version* of this r
 | :--- | :---: | :--- |
 | **Have A Bad Time & <br> Stack Unitialized Read** | Bpf Double Free | 4.50 - 5.07 |
 | **Bad Hoist** | sleirsgoevy's kexploit | 6.70 - 6.72 |
+| **CSSFontFace** | Afterglow | 6.00 - 6.72 |
 | **PSFree** | Lapse | 7.00 - 9.60 |
 | **CSSFontFace** | Lapse | 7.00 - 11.02 |
 | **CSSFontFace** | Netctrl | 9.00 - 11.02 |
