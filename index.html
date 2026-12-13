@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>TEa.G3 _saad | WebKitty</title>
-    <meta name="description" content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02." />
-    <meta name="author" content="TEa.G3 _saad">
+    <title>معرض الياسري | خدمات PlayStation</title>
+    <meta name="description" content="معرض الياسري - باب الشرقي، بغداد. خدمات ومعلومات توافق PlayStation 4 وPlayStation 5." />
+    <meta name="author" content="معرض الياسري">
     <meta name="keywords"
         content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
 
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="TEa.G3 _saad | WebKitty">
+    <meta property="og:title" content="معرض الياسري | خدمات PlayStation">
     <meta property="og:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+        content="معرض الياسري - باب الشرقي، بغداد. خدمات ومعلومات توافق PlayStation 4 وPlayStation 5.">
+    <meta property="og:image" content="https://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://webkitty.arabpixel.net">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="TEa.G3 _saad | WebKitty">
+    <meta name="twitter:title" content="معرض الياسري | خدمات PlayStation">
     <meta name="twitter:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
+        content="معرض الياسري - باب الشرقي، بغداد. خدمات ومعلومات توافق PlayStation 4 وPlayStation 5.">
     <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
@@ -93,6 +93,43 @@
                 padding: 6px 10px;
             }
         }
+
+        /* PS5 offline autoloader entry */
+        .console-nav{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0 1.2rem}
+        .console-nav a{display:inline-flex;padding:.65rem 1rem;border:1px solid rgba(96,165,250,.65);border-radius:999px;background:rgba(30,64,175,.22);color:#fff;text-decoration:none;font-weight:800}
+        .console-nav a:hover{background:rgba(37,99,235,.42)}
+        #ps5-tools{width:min(920px,calc(100% - 28px));margin:3rem auto 4rem;padding:1.25rem;background:#111d30;color:#eef5ff;border:1px solid #263953;border-radius:18px;line-height:1.8;font-family:Tahoma,Arial,sans-serif;scroll-margin-top:1rem}
+        #ps5-tools h2,#ps5-tools h3{color:#fff}
+        #ps5-tools a{color:#93c5fd}
+        #ps5-tools .ps5-panel{background:#0b1628;border:1px solid #263953;border-radius:13px;padding:1rem;margin:1rem 0}
+        #ps5-tools .ps5-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}
+        #ps5-tools .ps5-btn{display:inline-block;padding:.6rem .9rem;border-radius:9px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700}
+        #ps5-tools .ps5-btn.secondary{background:#1e293b;border:1px solid #40516a}
+        #ps5-tools .ps5-warning{border-right:4px solid #fcd34d;padding:.6rem .8rem;background:#3b2d102e;border-radius:8px}
+        #ps5-tools input{max-width:150px;background:#08111f;border:1px solid #40516a;color:#fff;padding:.6rem;border-radius:8px}
+        #ps5-tools button{cursor:pointer;padding:.6rem .9rem;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700}
+        #ps5-tools .ps5-hash{font-size:.78rem;overflow-wrap:anywhere;color:#cbd5e1}
+        #ps5-tools .ps5-muted{color:#a9bad0;font-size:.9rem}
+        #ps5-tools .ps5-result{font-weight:700;color:#fcd34d}
+        @media(max-width:640px){#ps5-tools{padding:1rem}}
+
+        .ps5-hub-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            margin: .25rem 0 1rem;
+            padding: .8rem 1.25rem;
+            border: 1px solid rgba(96, 165, 250, .65);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, .28), rgba(14, 165, 233, .16));
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 0 18px rgba(59, 130, 246, .2);
+            transition: transform .2s ease, background .2s ease;
+        }
+        .ps5-hub-link:hover { transform: translateY(-2px); background: rgba(37, 99, 235, .38); }
     </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
@@ -104,11 +141,10 @@
         if (savedColor) {
             document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
         }
+        var selectedLanguage = localStorage.getItem('language') || "ar";
         var rtlLangs = ["ar", "fa"];
-        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
-            document.dir = "rtl";
-        else
-            document.dir = "ltr";
+        document.documentElement.lang = selectedLanguage;
+        document.documentElement.dir = rtlLangs.indexOf(selectedLanguage) !== -1 ? "rtl" : "ltr";
 
         // redirect to http request
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
@@ -225,10 +261,16 @@
                     class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
                     Update Cache
                 </button>
-            </header>
+                            <a id="admin-entry" href="./admin.html" style="display:inline-flex;align-items:center;gap:.4rem;margin:0 .5rem;padding:.55rem .8rem;border:1px solid #416184;border-radius:10px;background:#0b1b2d;color:#dbeafe;text-decoration:none;font-size:.82rem;font-weight:700">✎ إدارة المحتوى</a>
+</header>
 
             <!-- اسم سعد -->
-            <h1 class="saad-name" lang="ar" dir="rtl">سعد</h1>
+            <h1 class="saad-name" lang="ar" dir="rtl">معرض الياسري</h1>
+
+            <nav class="console-nav" aria-label="اختيار المنصة" dir="rtl">
+                <a href="#initial-screen">PlayStation 4</a>
+                <a href="#ps5-tools">PlayStation 5</a>
+            </nav>
 
             <!-- PS Button -->
             <button id="pslogo">
@@ -245,7 +287,11 @@
                 </div>
             </button>
             <!-- Host name -->
-            <h1 id="host-brand" dir="ltr">TEa.G3 _saad</h1>
+            <h1 id="host-brand" lang="ar" dir="rtl">معرض الياسري</h1>
+            <p id="host-address" lang="ar" dir="rtl" style="margin-top:.5rem;color:#cbd5e1;font-weight:700;text-align:center">باب الشرقي - بغداد</p>
+            <h2 id="site-hero-title" lang="ar" dir="rtl" style="margin:1.2rem 0 .3rem;text-align:center;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:900">عالم PlayStation بين يديك</h2>
+            <p id="site-hero-subtitle" lang="ar" dir="rtl" style="max-width:680px;margin:.2rem auto 0;text-align:center;color:#cbd5e1">خدمات ومعلومات ودعم منصتي PlayStation 4 وPlayStation 5</p>
+            <p id="host-contact" lang="ar" dir="rtl" style="margin:.4rem 0;color:#93c5fd;font-size:.9rem;text-align:center">للتواصل: 07712476788</p>
             <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
@@ -356,7 +402,7 @@
                             <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
                                 Payloads
                             </h2>
-                            <p id="host-brand-panel" dir="ltr">TEa.G3 _saad</p>
+                            <p id="host-brand-panel" lang="ar" dir="rtl">معرض الياسري | باب الشرقي - بغداد</p>
                             <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
                                 <button onclick="settingsPopup()"
                                     class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
@@ -555,9 +601,9 @@
             <h2 class="text-2xl font-bold">About WebKitty</h2>
             <div class="space-y-2 text-white/80">
                 <p>Version: 2.0</p>
-                <p>A feature rich exploit host to jailbreak your PS4</p>
+                <p>خدمات PlayStation 4 ومعلومات توافق وأدوات PlayStation 5</p>
                 <p>Hosted on GitHub</p>
-                <p class="font-semibold" style="color:#60a5fa;" dir="ltr">TEa.G3 _saad</p>
+                <p class="font-semibold" style="color:#60a5fa;" lang="ar" dir="rtl">معرض الياسري - باب الشرقي، بغداد</p>
             </div>
             <div id="PS4FWOK" class="mt-4">
                 <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
@@ -864,6 +910,99 @@
         </div>
     </div>
 
+
+    <section id="ps5-tools" lang="ar" dir="rtl" aria-labelledby="ps5-title">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <strong>معرض الياسري · باب الشرقي — بغداد</strong>
+        <a href="#initial-screen">العودة إلى قسم PS4 ↑</a>
+      </div>
+      <h2 id="ps5-title">مركز PlayStation 5</h2>
+      <p class="ps5-muted">قسم PS5 مدمج في الصفحة نفسها — معلومات التوافق والإعداد المحلي والأوفلاين. فاحص الإصدار أدناه يتحقق من نطاق المشغّل فقط، ولا يمنح صلاحيات أو ينفذ استغلالاً.</p>
+      <div class="ps5-panel">
+        <h3>PS5 WebKit Autoloader</h3>
+        <p>المشروع الأصلي يعلن نطاق توافق من 3.00 إلى 13.60. هذا النطاق خاص بالمشغّل ولا يعني أن كل إصدار يملك Kernel Exploit أو HEN جاهزاً.</p>
+        <p class="ps5-warning"><strong>تنبيه:</strong> الموقع لا ينفّذ كسر الحماية وحده. يتطلب الإعداد الأولي مساراً متوافقاً وملفات المشروع الرسمية؛ وبعد نجاح الإعداد المحلي يمكن استخدام الملفات المخزنة دون اتصال بحسب تعليمات المشروع.</p>
+        <div class="ps5-actions">
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">إصدارات المشغّل الرسمية</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">المصدر والتعليمات</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">PS5 Payload Manager</a>
+        </div>
+      </div>
+      <div class="ps5-panel">
+        <h3>فحص إصدار Firmware للـ PS5</h3>
+        <label for="ps5-fw">أدخل الإصدار:</label>
+        <input id="ps5-fw" inputmode="decimal" autocomplete="off" aria-describedby="ps5-fw-result" placeholder="مثال: 9.60">
+        <button id="ps5-check-fw" type="button">فحص التوافق</button>
+        <p class="ps5-result" id="ps5-fw-result" role="status" aria-live="polite">أدخل الإصدار ثم اضغط فحص.</p>
+      </div>
+      <div class="ps5-panel">
+        <h3>الإعداد الأوفلاين باختصار</h3>
+        <ol>
+          <li>راجع تعليمات وإصدار المشروع الرسمي أولاً، وتأكد من توافق Firmware جهازك.</li>
+          <li>نزّل ملفات الإصدار من صفحة Releases الرسمية فقط، وتحقق من سلامة الملفات.</li>
+          <li>نفّذ الإعداد الأولي بالطريقة الموثقة للمشروع وباستخدام مسار تشغيل متوافق مع جهازك.</li>
+          <li>بعد اكتمال إعداد الملفات المحلية، استخدم الاختصار المحلي الذي ينشئه المشروع وفق تعليماته.</li>
+        </ol>
+        <p class="ps5-muted">لا توجد طريقة موحدة تعمل على جميع إصدارات PS5؛ وقد تختلف متطلبات WebKit وKernel وPayload وHEN حسب إصدار النظام.</p>
+      </div>
+      <div class="ps5-panel">
+        <h3>طريقة الإعداد الأولي للمشغّل</h3>
+        <p><strong>إذا كان الجهاز مكسور الحماية مسبقاً:</strong> نزّل ملف Installer ELF من صفحة الإصدارات الرسمية، ثم أرسله إلى PS5 باستخدام ELF Loader أو Payload Manager. يتولى المثبّت تخزين صفحة المشغّل وإنشاء اختصار على الشاشة الرئيسية. أعد تشغيل الجهاز مرة واحدة ثم افتح الاختصار.</p>
+        <p><strong>إذا لم يكن الجهاز مكسور الحماية:</strong> شغّل ملف الاستضافة الرسمي Python أو Windows على حاسوب ضمن الشبكة المحلية، واجعل عنوان IP للحاسوب خادم DNS في إعدادات شبكة PS5، ثم افتح دليل المستخدم من إعدادات الجهاز واتبع خطوات المثبّت الرسمية. هذه الخطوة الأولى تحتاج الحاسوب والشبكة المحلية.</p>
+        <p class="ps5-warning">بعد نجاح الإعداد والتخزين المحلي، يذكر المطوّر أن تشغيل المشغّل لاحقاً لا يحتاج إلى حاسوب أو اتصال إنترنت. لا يعني ذلك أن الاستغلال دائم؛ قد تحتاج إلى تشغيله مجدداً بعد إعادة تشغيل الجهاز.</p>
+        <h3>تحميل الحمولات تلقائياً (اختياري)</h3>
+        <p>إذا لم يجد المشغّل ملف <code dir="ltr">autoload.txt</code>، يمكنه فتح Payload Manager تلقائياً. ولإعداد قائمة يدوية، أنشئ مجلداً باسم <code dir="ltr">ps5_autoloader</code> وضع بداخله ملفات ELF أو BIN وملف <code dir="ltr">autoload.txt</code>، مع كتابة اسم كل ملف في سطر مستقل. يمكن وضع المجلد في جذر USB أو في <code dir="ltr">/data/ps5_autoloader</code> على الجهاز.</p>
+        <div class="ps5-actions">
+          <a class="ps5-btn" href="https://github.com/itsPLK/ps5-webkit-autoloader/releases" target="_blank" rel="noopener noreferrer">تنزيل ملفات الإعداد الرسمية</a>
+          <a class="ps5-btn secondary" href="https://github.com/itsPLK/ps5-webkit-autoloader#setup-instructions" target="_blank" rel="noopener noreferrer">دليل المطوّر الكامل</a>
+        </div>
+      </div>
+      <div class="ps5-panel">
+        <h3>مصادر PS5 الإضافية</h3>
+        <ul>
+          <li><a href="https://github.com/ntfargo/Relapse-Exploit" target="_blank" rel="noopener noreferrer">Relapse Exploit</a> — سلسلة استغلال منفصلة، تحقق من نطاقها ومتطلباتها.</li>
+          <li><a href="https://github.com/etaHEN/etaHEN" target="_blank" rel="noopener noreferrer">etaHEN</a> — بيئة HEN/أدوات وليست مدخل استغلال بحد ذاتها.</li>
+          <li><a href="https://github.com/PS5Dev/Byepervisor-Reborn" target="_blank" rel="noopener noreferrer">Byepervisor-Reborn</a> — مشروع بحثي منخفض المستوى وليس HEN جاهزاً.</li>
+        </ul>
+      </div>
+      <p class="ps5-muted">حقوق المشاريع الخارجية وتراخيصها محفوظة لأصحابها. معرض الياسري لا يستضيف أو يعدّل ملفات الاستغلال.</p>
+    </section>
+    <script>
+      (function () {
+        var input = document.getElementById('ps5-fw');
+        var output = document.getElementById('ps5-fw-result');
+        function parseVersion(value) {
+          var match = /^\s*(\d{1,2})\.(\d{2})\s*$/.exec(value);
+          if (!match) return null;
+          var major = Number(match[1]);
+          var minor = Number(match[2]);
+          if (minor > 99) return null;
+          return { major: major, minor: minor };
+        }
+        function isWithinAutoloaderRange(version) {
+          var atLeast300 = version.major > 3 || (version.major === 3 && version.minor >= 0);
+          var atMost1360 = version.major < 13 || (version.major === 13 && version.minor <= 60);
+          return atLeast300 && atMost1360;
+        }
+        function checkFirmware() {
+          var version = parseVersion(input.value);
+          if (!version) {
+            output.textContent = 'أدخل الإصدار بصيغة صحيحة مثل 9.60 أو 13.60.';
+            return;
+          }
+          if (isWithinAutoloaderRange(version)) {
+            output.textContent = 'الإصدار ضمن نطاق WebKit Autoloader المعلن (3.00–13.60) فقط. هذا لا يؤكد توفر Kernel Exploit أو HEN لجهازك.';
+          } else {
+            output.textContent = 'الإصدار خارج نطاق WebKit Autoloader المعلن (3.00–13.60). لا تعرض الصفحة مسار تشغيل لهذا الإصدار.';
+          }
+        }
+        document.getElementById('ps5-check-fw').addEventListener('click', checkFirmware);
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') checkFirmware();
+        });
+      })();
+    </script>
+
     <script>
         // Global Error Tracker
         function reportGlobalError(title, details) {
@@ -955,6 +1094,37 @@
                 loadSettings();
             }
         });
+    </script>
+    <script>
+    (function () {
+      fetch('./site-config.json', { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('site config unavailable');
+        return response.json();
+      }).then(function (config) {
+        var setText = function (id, value) {
+          var element = document.getElementById(id);
+          if (element && typeof value === 'string') element.textContent = value;
+        };
+        setText('host-brand', config.brandName);
+        setText('host-address', config.address);
+        setText('site-hero-title', config.heroTitle);
+        setText('site-hero-subtitle', config.heroSubtitle);
+        setText('host-contact', config.contactPhone ? 'للتواصل: ' + config.contactPhone : '');
+        var description = (config.brandName || 'معرض الياسري') + ' - ' + (config.address || 'بغداد') + '. ' + (config.heroSubtitle || 'خدمات PlayStation 4 وPlayStation 5');
+        document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) { meta.setAttribute('content', (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation'); });
+        document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]').forEach(function (meta) { meta.setAttribute('content', description); });
+        document.title = (config.brandName || 'معرض الياسري') + ' | خدمات PlayStation';
+        if (typeof window.projectName !== 'undefined') window.projectName = config.brandName || window.projectName;
+        if (typeof window.hostName !== 'undefined') window.hostName = config.address || window.hostName;
+        var phone = String(config.whatsappNumber || '').replace(/[^0-9]/g, '');
+        var wa = document.getElementById('wa-float');
+        if (wa && /^\d{7,18}$/.test(phone)) wa.href = 'https://wa.me/' + phone;
+        var address = document.getElementById('host-address');
+        if (address && config.contactPhone) address.setAttribute('aria-label', 'رقم التواصل: ' + config.contactPhone);
+      }).catch(function (error) {
+        console.info('Using built-in showroom defaults.', error);
+      });
+    })();
     </script>
 </body>
 
