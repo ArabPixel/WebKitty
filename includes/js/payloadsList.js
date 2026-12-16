@@ -170,7 +170,7 @@ var payloadsList = [
     name: "Linux Loader 512MB (recommended)",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Recommended - it works stable on latest kernels with Dynamic VRAM (GTT) <br>Allocates 512MB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-512mb.elf",
     needsPayloadLoader: true
@@ -180,7 +180,7 @@ var payloadsList = [
     name: "Linux Loader 1GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 1GB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-1024mb.elf",
     needsPayloadLoader: true
@@ -190,7 +190,7 @@ var payloadsList = [
     name: "Linux Loader 2GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 2GB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-2048mb.elf",
     needsPayloadLoader: true
@@ -200,7 +200,7 @@ var payloadsList = [
     name: "Linux Loader 3GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 3GB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-3072mb.elf",
     needsPayloadLoader: true
@@ -210,7 +210,7 @@ var payloadsList = [
     name: "Linux Loader 4GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 4GB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-4096mb.elf",
     needsPayloadLoader: true
@@ -220,7 +220,7 @@ var payloadsList = [
     name: "Linux Loader 256MB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 256MB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-256mb.elf",
     needsPayloadLoader: true
@@ -230,7 +230,7 @@ var payloadsList = [
     name: "Linux Loader 128MB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Linux Loader for all consoles. Allocates 128MB VRAM.",
-    specificFW: "5.05, 6.72 - 14.02",
+    specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-128mb.elf",
     needsPayloadLoader: true
