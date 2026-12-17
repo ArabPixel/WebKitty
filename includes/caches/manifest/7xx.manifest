@@ -55,7 +55,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-backup.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
-../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
 ../../../includes/payloads/Bins/ps4-kernel-dumper.bin
@@ -78,14 +77,7 @@ CACHE:
 ../../../includes/payloads/HEN/PS4HEN.bin
 ../../../includes/payloads/HEN/nexHEN-ps4.bin
 ../../../includes/payloads/Linux/linux-1024mb.elf
-../../../includes/payloads/Linux/linux-128mb.elf
-../../../includes/payloads/Linux/linux-2048mb.elf
-../../../includes/payloads/Linux/linux-256mb.elf
-../../../includes/payloads/Linux/linux-3072mb.elf
-../../../includes/payloads/Linux/linux-32mb.elf
-../../../includes/payloads/Linux/linux-4096mb.elf
 ../../../includes/payloads/Linux/linux-512mb.elf
-../../../includes/payloads/Linux/linux-64mb.elf
 ../../../src/psfree-lapse/alert.mjs
 ../../../src/psfree-lapse/bundle.js
 ../../../src/psfree-lapse/config.mjs

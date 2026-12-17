@@ -136,7 +136,9 @@ var payloadsList = [
     description: "Exits IDU mode and restarts the console.",
     specificFW: "4.73 - latest",
     category: "tools",
-    src: payloadsPath + "ps4-exit-idu.bin"
+    src: payloadsPath + "ps4-exit-idu.bin",
+    requiresInternet: true,
+    requiresInternet: true
   },
   {
     id: "WebRTE",
@@ -193,7 +195,19 @@ var payloadsList = [
     specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-2048mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
+  },
+  {
+    id: "Linux2560mb",
+    name: "Linux Loader 2.5GB",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Allocates 2.5GB VRAM.",
+    specificFW: "5.05, 6.72 - 14.04",
+    category: "linux",
+    src: linuxPath + "linux-2560mb.elf",
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux3072mb",
@@ -203,7 +217,8 @@ var payloadsList = [
     specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-3072mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux4096mb",
@@ -213,7 +228,8 @@ var payloadsList = [
     specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-4096mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux256mb",
@@ -223,7 +239,8 @@ var payloadsList = [
     specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-256mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux128mb",
@@ -233,7 +250,8 @@ var payloadsList = [
     specificFW: "5.05, 6.72 - 14.04",
     category: "linux",
     src: linuxPath + "linux-128mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "PS4DebugNG",

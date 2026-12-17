@@ -184,6 +184,8 @@ function updateExploitChainVisibility(fwVersion) {
         ui.exploitChainLabel.textContent = getChainLabel(user.exploitChain);
     }
 
+    // show all exploits in devMode
+    if (devMode) return;
     toggleVisibility('modularLapseExp',                 isChainSupported(EXPLOIT_CHAINS.PSFREE_MODULAR, fwNum));
     toggleVisibility('bundleLapseExp',                  isChainSupported(EXPLOIT_CHAINS.PSFREE_BUNDLE, fwNum));
     toggleVisibility('badHoistExp',                     isChainSupported(EXPLOIT_CHAINS.BADHOIST, fwNum));

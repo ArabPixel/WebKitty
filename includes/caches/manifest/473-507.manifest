@@ -55,7 +55,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-backup.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
-../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
 ../../../includes/payloads/Bins/ps4-permanent-uart.bin
@@ -69,14 +68,7 @@ CACHE:
 ../../../includes/payloads/Bins/fan-thresholds/ps4-fan-threshold80.bin
 ../../../includes/payloads/Bins/fan-thresholds/ps4-fan-threshold85.bin
 ../../../includes/payloads/Linux/linux-1024mb.elf
-../../../includes/payloads/Linux/linux-128mb.elf
-../../../includes/payloads/Linux/linux-2048mb.elf
-../../../includes/payloads/Linux/linux-256mb.elf
-../../../includes/payloads/Linux/linux-3072mb.elf
-../../../includes/payloads/Linux/linux-32mb.elf
-../../../includes/payloads/Linux/linux-4096mb.elf
 ../../../includes/payloads/Linux/linux-512mb.elf
-../../../includes/payloads/Linux/linux-64mb.elf
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/PS4HEN-474.bin
