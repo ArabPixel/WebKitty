@@ -1,909 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>RAYAN PS4 HOST</title>
-    <meta name="description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04." />
-    <meta name="author" content="RAYAN PS4 HOST">
-    <meta name="keywords"
-        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
-
-
-    <!-- Facebook / Discord / WhatsApp -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="RAYAN PS4 HOST">
-    <meta property="og:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="RAYAN PS4 HOST">
-    <meta name="twitter:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" id="main-stylesheet" href="">
-    <link rel="stylesheet" id="color-stylesheet" href="">
-    <script>
-        // Prevent "Theme Flash" by applying the href before the body renders
-        var savedTheme = localStorage.getItem('theme') || "index";
-        var savedColor = localStorage.getItem('color') || "default";
-        if (savedTheme) {
-            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
-        }
-        if (savedColor) {
-            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
-        }
-        var rtlLangs = ["ar", "fa"];
-        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
-            document.dir = "rtl";
-        else
-            document.dir = "ltr";
-
-        // redirect to http request
-        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
-        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
-        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
-        var isCurrentHTTPS = window.location.protocol === 'https:';
-        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
-                window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
-            } else {
-                localStorage.setItem("dontHTTPS", "1");
-            }
-        }
-    </script>
-<style>
-/* RAYAN PS4 HOST branding */
-#initial-screen { position: relative; }
-#initial-screen::before {
-  content: "RAYAN";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(4rem, 18vw, 14rem);
-  font-weight: 900;
-  letter-spacing: .08em;
-  color: rgba(255,255,255,.045);
-  pointer-events: none;
-  white-space: nowrap;
-  z-index: 0;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="RAYAN PS4 HOST — صفحه معرفی و اطلاعات">
+  <title>RAYAN PS4 HOST</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090817;
+      --panel: rgba(22, 19, 48, .82);
+      --purple: #a855f7;
+      --blue: #39a7ff;
+      --muted: #aaa7c8;
+      --text: #f7f5ff;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(107, 46, 203, .32), transparent 38%),
+        radial-gradient(ellipse at 82% 72%, rgba(24, 117, 222, .27), transparent 40%),
+        linear-gradient(145deg, #090817 0%, #11102a 48%, #080d20 100%);
+      overflow-x: hidden;
+    }
+    body:before, body:after {
+      content: "";
+      position: fixed;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: .24;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body:before { background: #8b35f5; top: -110px; right: -100px; }
+    body:after { background: #168dff; bottom: -130px; left: -100px; }
+    .wrap {
+      position: relative; z-index: 1;
+      width: min(940px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 38px 0 24px;
+    }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 12px; letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#63e6be; margin-left:8px; box-shadow:0 0 12px #63e6be; }
+    .hero {
+      text-align: center;
+      border: 1px solid rgba(164, 132, 255, .18);
+      border-radius: 30px;
+      padding: clamp(24px, 5vw, 48px) 20px 34px;
+      background: linear-gradient(150deg, rgba(30, 22, 62, .83), rgba(11, 18, 43, .82));
+      box-shadow: 0 22px 80px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow { color:#b9a2ff; font-size:12px; letter-spacing:4px; font-weight:bold; }
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(58px, 13vw, 118px);
+      line-height: 1;
+      letter-spacing: .035em;
+      font-weight: 900;
+      background: linear-gradient(100deg, #d6a5ff 8%, #8b5cf6 46%, #46b9ff 94%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(129, 83, 255, .28));
+    }
+    .subtitle { margin: 12px 0 0; color:#d5d3f0; font-size: clamp(15px, 3vw, 21px); letter-spacing: 5px; }
+    .devil {
+      width: clamp(145px, 31vw, 220px);
+      margin: 22px auto 10px;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(160, 74, 255, .48));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+    .tagline { color:var(--muted); font-size:14px; margin:8px 0 0; }
+    .mode-panel {
+      margin: 24px auto 0;
+      max-width: 610px;
+      background: rgba(7, 9, 27, .54);
+      border: 1px solid rgba(136, 121, 218, .24);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .mode-title { margin:0 0 15px; font-size:16px; color:#e7e2ff; }
+    .modes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .mode {
+      appearance:none; border:1px solid rgba(255,255,255,.12);
+      border-radius:14px; color:white; padding:16px 10px;
+      font: bold 17px Tahoma, Arial, sans-serif;
+      cursor:pointer; transition:transform .18s, box-shadow .18s, border-color .18s;
+      background:linear-gradient(135deg, rgba(116,58,204,.42), rgba(41,104,200,.30));
+    }
+    .mode:last-child { background:linear-gradient(135deg, rgba(45,91,190,.48), rgba(35,157,220,.25)); }
+    .mode:hover { transform:translateY(-2px); }
+    .mode[aria-pressed="true"] {
+      border-color:#c49aff;
+      box-shadow:0 0 0 2px rgba(164,104,255,.22), 0 0 25px rgba(109,83,255,.2);
+    }
+    .mode small { display:block; font-size:11px; font-weight:normal; color:#d2ccef; margin-top:7px; }
+    .status {
+      margin:16px 0 0; padding:13px 12px; min-height:48px;
+      color:#d7d2ef; font-size:13px; line-height:1.9;
+      background:rgba(255,255,255,.045); border-radius:12px;
+    }
+    .notice {
+      max-width:610px; margin:16px auto 0;
+      color:#c3bfd8; font-size:12px; line-height:2;
+    }
+    .footer { text-align:center; color:#77738e; font-size:11px; line-height:2; margin-top:24px; }
+    .footer a { color:#a99bdf; text-decoration:none; }
+    @media (max-width:520px) {
+      .wrap { width:calc(100% - 20px); padding-top:18px; }
+      .topline { font-size:10px; }
+      .hero { border-radius:22px; padding:28px 12px; }
+      .subtitle { letter-spacing:3px; }
+      .mode-panel { padding:14px; }
+      .mode { padding:14px 7px; font-size:15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .devil { animation:none; } * { transition:none !important; } }
+  </style>
 </head>
-
-<body class="bg-gray-900 text-white">
-    <main class="mainContainer">
-        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
-            opacity-100">
-            <!-- Header Buttons -->
-            <header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
-                <div>
-                    <button onclick="settingsPopup()"
-                        class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="Settings">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            class="bi bi-gear" viewBox="0 0 16 16">
-                            <path
-                                d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
-                            <path
-                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
-                        </svg>
-                    </button>
-                    <button onclick="aboutPopup()"
-                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="About">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            viewBox="0 0 512 512">
-                            <path
-                                d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
-                        </svg>
-                    </button>
-                    <button onclick="themePopup()"
-                        class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="Theme Customization">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                            <path
-                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
-                        </svg>
-                    </button>
-                </div>
-                <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    Update Cache
-                </button>
-            </header>
-
-            <!-- PS Button -->
-            <button id="pslogo">
-                <div id="ps-logo-container"
-                    class="relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102">
-                    <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 32 32"
-                        fill="#3B82F6" xmlns="http://www.w3.org/2000/svg">
-                        <g id="SVGRepo_iconCarrier">
-                            <path
-                                d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z">
-                            </path>
-                        </g>
-                    </svg>
-                </div>
-            </button>
-            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
-            <button onclick="clearInterval(autoJbInterval);"
-                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
-                id="stopAutoJb">
-                Stop Auto Jailbreak
-            </button>
-
-            <div class="compatibilityMessage">
-                <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
-                <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
-            </div>
-            <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                <button
-                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - External link</button>
-            </a>
-
-            <!-- Jailbreak flavor options -->
-            <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
-                <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
-                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
-                    <label
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
-                        id="goldhen-label-initial">
-                        <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
-                    </label>
-                    <label id="PS4HEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
-                        <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
-                    </label>
-                    <label id="nexHEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
-                        <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Scroll Down Icon -->
-            <button id="scrollDown" class="absolute bottom-10 cursor-pointer"
-                onclick="ui.exploitScreen.scrollIntoView({block: 'end'});">
-                <svg xmlns="http://www.w3.org/2000/svg" width="30" fill="currentColor" viewBox="0 0 512 512">
-                    <polyline points="112 184 256 328 400 184"></polyline>
-                </svg>
-            </button>
-        </section>
-
-        <!-- Exploit section -->
-        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
-            <div id="exploitContainer" class="grid md:grid-cols-2">
-                <!-- Exploit console panel -->
-                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
-                    <div class="flex justify-between w-auto" style="align-items: baseline;">
-                        <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
-                        <button id="successRate" style="white-space: nowrap;"
-                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
-                            onclick="clearStats()">
-                            Success rate
-                        </button>
-                    </div>
-                    <div id="DebugConsole"
-                        class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono"
-                        dir="ltr">
-                        <pre id='console'><center>--</center></pre>
-                    </div>
-                    <!-- HEN Selector -->
-                    <div id="henSelection" class="flex items-center justify-center">
-                        <label
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
-                            id="goldhen-label-exploit">
-                            <input type="radio" name="hen2" value="GoldHEN" class="accent-blue-500 w-4 h-4 ml-2"
-                                onchange="saveJbFlavor(this.name, this.value)">
-                            <span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
-                        </label>
-                        <label id="PS4HEN-label-exploit"
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
-                            <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500 w-4 h-4 ml-2"
-                                onchange="saveJbFlavor(this.name, this.value)">
-                            <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
-                        </label>
-                        <label id="nexHEN-label-exploit"
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
-                            <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
-                                onchange="saveJbFlavor(this.name, this.value)">
-                            <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
-                        </label>
-                    </div>
-                    <div id="exploitActions">
-                        <button id="exploitRun"
-                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
-                                class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
-                                <path
-                                    d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
-                            </svg>
-                            <span id="exploitRunLabel">Click to start</span>
-                        </button>
-                        <button id="autoJbTempStop"
-                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
-                            Pause Auto-Jailbreak Retries
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Payloads section -->
-                <div id="payloadsSection" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full">
-                    <div class="flex justify-between">
-                        <div>
-                            <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
-                                Payloads
-                            </h2>
-                            <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
-                                <button onclick="settingsPopup()"
-                                    class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="Settings">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
-                                        class="bi bi-gear" viewBox="0 0 16 16">
-                                        <path
-                                            d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
-                                        <path
-                                            d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
-                                    </svg>
-                                </button>
-                                <button onclick="aboutPopup()"
-                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="About">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
-                                        viewBox="0 0 512 512">
-                                        <path
-                                            d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
-                                    </svg>
-                                </button>
-                                <button onclick="themePopup()"
-                                    class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="Theme Customization">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                                        <path
-                                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
-                                    </svg>
-                                </button>
-                            </header>
-                        </div>
-                        <div class="flex items-center flex-col gap-2">
-                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
-                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
-                                placeholder="PS4 IP Address">
-                            <select style="background: transparent;" id="ps4FwSelect"
-                                class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
-                                <option selected hidden>PS4 FW</option>
-                                <option value="4.50">4.50</option>
-                                <option value="4.55">4.55</option>
-                                <option value="4.70">4.70</option>
-                                <option value="4.71">4.71</option>
-                                <option value="4.72">4.72</option>
-                                <option value="4.73">4.73</option>
-                                <option value="4.71">4.71</option>
-                                <option value="4.74">4.74</option>
-                                <option value="5.00">5.00</option>
-                                <option value="5.01">5.01</option>
-                                <option value="5.03">5.03</option>
-                                <option value="5.05">5.05</option>
-                                <option value="5.07">5.07</option>
-                                <option value="5.50">5.50</option>
-                                <option value="5.53">5.53</option>
-                                <option value="5.55">5.55</option>
-                                <option value="5.56">5.56</option>
-                                <option value="6.00">6.00</option>
-                                <option value="6.02">6.02</option>
-                                <option value="6.20">6.20</option>
-                                <option value="6.50">6.50</option>
-                                <option value="6.51">6.51</option>
-                                <option value="6.70">6.70</option>
-                                <option value="6.71">6.71</option>
-                                <option value="6.72">6.72</option>
-                                <option value="7.00">7.00</option>
-                                <option value="7.01">7.01</option>
-                                <option value="7.02">7.02</option>
-                                <option value="7.50">7.50</option>
-                                <option value="7.51">7.51</option>
-                                <option value="7.55">7.55</option>
-                                <option value="8.00">8.00</option>
-                                <option value="8.01">8.01</option>
-                                <option value="8.03">8.03</option>
-                                <option value="8.50">8.50</option>
-                                <option value="8.52">8.52</option>
-                                <option value="9.00">9.00</option>
-                                <option value="9.03">9.03</option>
-                                <option value="9.04">9.04</option>
-                                <option value="9.50">9.50</option>
-                                <option value="9.51">9.51</option>
-                                <option value="9.60">9.60</option>
-                                <option value="10.00">10.00</option>
-                                <option value="10.01">10.01</option>
-                                <option value="10.50">10.50</option>
-                                <option value="10.70">10.70</option>
-                                <option value="10.71">10.71</option>
-                                <option value="11.00">11.00</option>
-                                <option value="11.02">11.02</option>
-                                <option value="11.50">11.50</option>
-                                <option value="11.52">11.52</option>
-                                <option value="12.00">12.00</option>
-                                <option value="12.02">12.02</option>
-                                <option value="12.50">12.50</option>
-                                <option value="12.52">12.52</option>
-                                <option value="13.00">13.00</option>
-                                <option value="13.02">13.02</option>
-                                <option value="13.04">13.04</option>
-                                <option value="13.50">13.50</option>
-                                <option value="13.52">13.52</option>
-                                <option value="14.00">14.00</option>
-                                <option value="14.02">14.02</option>
-                                <option value="14.04">14.04</option>
-                                <option value="14.05">14.05</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="border-b border-gray-200 border-gray-700 w-full sticky top-0 bg-gray-800 z-10 tabs">
-                        <ul class="flex flex-wrap -mb-px text-sm font-medium text-center w-full" id="default-tab"
-                            data-tabs-toggle="#default-tab-content" role="tablist">
-                            <li class="flex-1" role="presentation">
-                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="tools-tab"
-                                    data-tabs-target="#tools" type="button" role="tab" aria-controls="tools"
-                                    aria-selected="false">Tools</button>
-                            </li>
-                            <li class="flex-1" role="presentation">
-                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="homebrew-tab"
-                                    data-tabs-target="#homebrew" type="button" role="tab" aria-controls="homebrew"
-                                    aria-selected="false">Homebrew</button>
-                            </li>
-                            <li class="flex-1" role="presentation">
-                                <button
-                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
-                                    id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
-                                    aria-controls="linux" aria-selected="false">Linux</button>
-                            </li>
-                            <li id="advancedPayloadsTab" class="hidden flex-1" role="presentation">
-                                <button
-                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
-                                    id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
-                                    aria-controls="advanced" aria-selected="false">Advanced</button>
-                            </li>
-                            <li class="hidden flex-1" id="customPayloadsTab" role="presentation">
-                                <button
-                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
-                                    id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
-                                    aria-controls="custom" aria-selected="false">Custom</button>
-                            </li>
-                        </ul>
-                    </div>
-                    <div id="payloadsGrid" class="space-y-3 overflow-y-auto flex-grow max-h-[calc(100vh-250px)]"
-                        style="overflow-x: hidden !important;">
-                        <div id="default-tab-content" class="bg-gray-800">
-                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="tools" role="tabpanel"
-                                aria-labelledby="tools-tab">
-                            </div>
-                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="homebrew" role="tabpanel"
-                                aria-labelledby="homebrew-tab">
-                            </div>
-                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="linux" role="tabpanel"
-                                aria-labelledby="linux-tab">
-                            </div>
-                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="advanced" role="tabpanel"
-                                aria-labelledby="advanced-tab">
-                            </div>
-                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel"
-                                aria-labelledby="custom-tab">
-                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload
-                                    file</p>
-                                <div class="flex gap-2">
-                                    <input type="file" id="customPayloadInput" style="width: 150px;"
-                                        class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
-                                        accept=".bin,.elf">
-                                    <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
-                                        class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px"
-                                            shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
-                                            image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
-                                            viewBox="0 0 512 512.006">
-                                            <path fill="#fff" fill-rule="nonzero"
-                                                d="M11.671 160.968L498.394.692c8.503-3.038 15.951 4.41 12.915 12.915L351.027 500.328c-5.264 15.865-27.364 15.388-32.617-.357l-71.675-234.703-234.703-71.675c-15.889-5.275-16.073-27.373-.361-32.625zm13.952 16.188l226.175 69.064L465.84 32.177 25.623 177.156z" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <a hidden
-                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                        <button
-                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - External link</button>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-
-    <!-- Popups -->
-    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
-        id="about-popup-overlay">
-        <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold">About RAYAN PS4 HOST</h2>
-            <div class="space-y-2 text-white/80">
-                <p>Version: 2.0</p>
-                <p>A feature rich exploit host to jailbreak your PS4</p>
-                <p>Hosted on GitHub</p>
-            </div>
-            <div id="PS4FWOK" class="mt-4">
-                <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
-                <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
-                    <p id="fw450-507">4.50-5.07</p>
-                    <p id="fw67">6.7x</p>
-                    <p id="fw7">7.xx</p>
-                    <p id="fw8">8.xx</p>
-                    <p id="fw9">9.xx</p>
-                    <p id="fw10">10.xx</p>
-                    <p id="fw11">11.xx</p>
-                    <p id="fw12">12.xx</p>
-                    <p id="fw13">13.xx</p>
-                    <p id="fw140x">14.0x</p>
-                    <p id="fw1404">14.04</p>
-                </div>
-            </div>
-            <small id="payloaderFirmwareSemiSupported">
-                <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
-            </small>
-            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
-                <p>abc</p>
-                <p>sleirsgoevy</p>
-                <p>TheFlow</p>
-                <p>Flatz</p>
-                <p>Al Azif</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>Nathan Fargo</p>
-                <p>ufm42</p>
-                <p>Egycnq</p>
-                <p>Fire30</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>Jordy</p>
-                <p>Sonic-Iso</p>
-                <p>Feyzee61</p>
-                <p>Raw Game</p>
-                <p>m0zz</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>ArabPixel</p>
-                <p>Dr.Yenyen</p>
-                <p>Teligin174</p>
-                <p>Payloads' devs</p>
-            </div>
-
-            <button onclick="aboutPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-about">Close</button>
-        </div>
+<body>
+  <main class="wrap">
+    <div class="topline">
+      <span><i class="dot"></i> RAYAN HOST</span>
+      <span>PLAYSTATION 4 · COMMUNITY PROJECT</span>
     </div>
 
-    <!-- Settings popup -->
-    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
-        id="settings-popup-overlay">
-        <div id="settings-popup"
-            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">RAYAN PS4 HOST settings</h2>
-            <!-- Choose GoldHEN version -->
-            <div id="chooseGoldHEN" class="mb-4">
-                <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
-                <div class="radio-group space-y-2">
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b19 - </p>
-                        <pre id="latestVer"> Latest</pre>
-                    </label>
-                    <details>
-                        <summary>Other versions</summary>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.14</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.13</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.12</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.10</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.9</p>
-                        </label>
-                    </details>
-                </div>
-            </div>
-            <div id="chooseExploitChain" class="mb-4">
-                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
-                <div class="radio-group space-y-2 flex flex-wrap">
-                    <label class="flex items-center text-white/80" id="modularLapseExp">
-                        <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
-                        <p id="modularLapse">PSFree Lapse Modular</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="bundleLapseExp">
-                        <input type="radio" name="exploitChain" value="1" onchange="exploitChain(this.value);">
-                        <p id="bundleLapse">PSFree Lapse Bundle</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="badHoistExp">
-                        <input type="radio" name="exploitChain" value="2" onchange="exploitChain(this.value);">
-                        <p id="badHoist">BadHoist</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="cssFontFaceNetCtrlExp">
-                        <input type="radio" name="exploitChain" value="3" onchange="exploitChain(this.value);">
-                        <p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="cssFontFaceLapseExp">
-                        <input type="radio" name="exploitChain" value="4" onchange="exploitChain(this.value);">
-                        <p id="cssFontFaceLapse">CSSFontFace Lapse</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="slopKitLapseExp">
-                        <input type="radio" name="exploitChain" value="5" onchange="exploitChain(this.value);">
-                        <p id="slopKitLapse">Slopkit Lapse</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="slopKitNetCtrlExp">
-                        <input type="radio" name="exploitChain" value="6" onchange="exploitChain(this.value);">
-                        <p id="slopKitNetCtrl">Slopkit Netctrl</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="relapseExp">
-                        <input type="radio" name="exploitChain" value="7" onchange="exploitChain(this.value);">
-                        <p id="relapse">Slopkit Relapse</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="bpfDoubleFreeExp">
-                        <input type="radio" name="exploitChain" value="8" onchange="exploitChain(this.value);">
-                        <p id="bpfDoubleFree">Bpf Double Free</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="slopkitAfterglowExp">
-                        <input type="radio" name="exploitChain" value="9" onchange="exploitChain(this.value);">
-                        <p id="slopkitAfterglow">Slopkit Afterglow</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="wobkotLapseExp">
-                        <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value);">
-                        <p id="wobkotLapse">Wobkot lapse</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="wobkotAfterglowExp">
-                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
-                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="cssFontFaceAfterglow6xxExp">
-                        <input type="radio" name="exploitChain" value="12" onchange="exploitChain(this.value);">
-                        <p id="cssFontFaceAfterglow6xx">CSSFontFace Afterglow 6.xx</p>
-                    </label>
-                    <label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
-                        <input type="radio" name="exploitChain" value="13" onchange="exploitChain(this.value);">
-                        <p id="slopkitBlackpool">Slopkit Blackpool</p>
-                    </label>
-                </div>
-            </div>
-            <div id="advancedPayloads" class="mb-6">
-                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
-                <div class="radio-group flex flex-wrap mb-4">
-                    <label class="flex items-center text-white/80">
-                        <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
-                        <p id="showAdvancedPayloads">Show Advanced Payloads</p>
-                    </label>
-                </div>
-                <div class="flex">
-                    <label id="autoJbOption" class="flex items-center text-white/80">
-                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
-                        <p id="autoJbText">Auto Jailbreak</p>
-                    </label>
-                    
-                    <div id="autoJbTimer">
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
-                            onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
-                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
-                            onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
-                    </div>
-                </div>
-                <label id="autoJbContainer" class="flex items-center text-white/80">
-                    <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
-                    <p id="autoJbRetryText">Auto-Retry Jailbreak</p>
-                </label>
-                <label id="reloadAfterJb" class="flex items-center text-white/80">
-                    <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
-                    <p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
-                </label>
-                <label id="bareboneJBOption" class="flex items-center text-white/80">
-                    <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
-                    <p id="bareboneJB">Barebone Jailbreak Experience</p>
-                </label>
-            </div>
-            <button onclick="ipGuess()"
-                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="scanPayLoader">
-                Scan for payload loader server
-            </button>
-            <button onclick="shutdownServer()"
-                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
-                id="shutdownServerBtn">
-                Shutdown Server
-            </button>
-            <button onclick="settingsPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-settings">Close</button>
+    <section class="hero" aria-labelledby="brand">
+      <div class="eyebrow">WELCOME TO</div>
+      <h1 id="brand">RAYAN</h1>
+      <div class="subtitle">PS4 HOST</div>
+
+      <svg class="devil" viewBox="0 0 240 220" role="img" aria-label="لبخند شیطانی بنفش">
+        <defs>
+          <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0a1ff"/>
+            <stop offset=".52" stop-color="#9b55f5"/>
+            <stop offset="1" stop-color="#477dff"/>
+          </linearGradient>
+          <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b77aff"/><stop offset="1" stop-color="#4f6df5"/>
+          </linearGradient>
+        </defs>
+        <path d="M58 67 C35 53 24 30 27 9 C48 20 65 34 76 53" fill="url(#horn)" stroke="#d7a4ff" stroke-width="3"/>
+        <path d="M182 67 C205 53 216 30 213 9 C192 20 175 34 164 53" fill="url(#horn)" stroke="#8fb5ff" stroke-width="3"/>
+        <path d="M120 32 C178 32 211 73 205 128 C199 179 164 207 120 210 C76 207 41 179 35 128 C29 73 62 32 120 32Z" fill="url(#face)" stroke="#d8b1ff" stroke-width="4"/>
+        <path d="M66 91 Q88 66 108 93 Q87 110 66 91Z" fill="#17112f"/>
+        <path d="M174 91 Q152 66 132 93 Q153 110 174 91Z" fill="#17112f"/>
+        <path d="M73 87 L103 91" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M167 87 L137 91" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M64 126 Q120 187 176 126 Q169 184 120 188 Q71 184 64 126Z" fill="#20102e" stroke="#250d36" stroke-width="3"/>
+        <path d="M79 139 L91 150 L101 142 L112 153 L123 144 L135 153 L147 142 L160 139" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M89 164 Q120 174 151 164" fill="none" stroke="#ffb5f2" stroke-width="3" stroke-linecap="round"/>
+        <path d="M51 112 Q39 125 48 137 M189 112 Q201 125 192 137" fill="none" stroke="#f4baff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <p class="tagline">قدرت، رنگ و حال‌وهوای گیمینگ؛ با امضای RAYAN</p>
+
+      <div class="mode-panel">
+        <h2 class="mode-title">حالت نمایش را انتخاب کن</h2>
+        <div class="modes">
+          <button class="mode" id="autoMode" type="button" aria-pressed="true" onclick="selectMode('auto')">
+            AUTO
+            <small>نمایش خودکار اطلاعات</small>
+          </button>
+          <button class="mode" id="manualMode" type="button" aria-pressed="false" onclick="selectMode('manual')">
+            MANUAL
+            <small>انتخاب دستی اطلاعات</small>
+          </button>
         </div>
-    </div>
+        <p class="status" id="modeStatus" aria-live="polite">حالت AUTO انتخاب شده است. این انتخاب فقط نمایشی است.</p>
+      </div>
 
-    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
-        id="theme-popup-overlay">
-        <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
-            <!-- Language chooser -->
-            <div id="chooselang" class="mb-6">
-                <h3 class="text-lg font-semibold mb-2">Language</h3>
-                <div class="radio-group space-y-2 flex flex-wrap">
-                    <!-- Language options -->
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="en" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>English</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="fa" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>فارسی</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ar" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
-                        <p>العربية</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ru" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
-                        <p>Русский</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="es" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Espa&ntilde;ol</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="tr" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>T&uuml;rk&ccedil;e</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="de" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Deutsch</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="zh-cn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>简体中文</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="pt-br" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Português (Brasil)</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="az" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Azərbaycan</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="vi-vn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Tiếng Việt</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="idn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Bahasa Indonesia</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ja" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>日本語</p>
-                    </label>
-                </div>
-            </div>
-            <div id="chooseTheme" class="mb-4 flex">
-                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
-                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
-                        <p id="defaultTheme">Default</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
-                        <p id="compactTheme">Compact</p>
-                    </label>
-                </div>
-                <!-- Color  -->
-                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
-                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
-                        <p id="defaultColor">Default</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
-                        <p id="vibrantColor">Vibrant</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
-                        <p id="catppuccinoColor">Catppuccino</p>
-                    </label>
-                </div>
-            </div>
-            <button onclick="themePopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-theme">Close</button>
-        </div>
-    </div>
+      <p class="notice">
+        این صفحه نسخهٔ معرفی و رابط نمایشی RAYAN PS4 HOST است؛ دکمه‌ها فقط حالت نمایش را تغییر می‌دهند و هیچ اکسپلویت یا Payload اجرا یا ارسال نمی‌کنند.
+      </p>
+    </section>
 
-    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
-        id="choose-fanThreshold-overlay">
-        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
-            <div class="space-y-2 text-white/80">
-                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
-            </div>
-            <div class="mt-6">
-                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
-                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
-                        onclick="loadFanThreshold(this.id);">60°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
-                        onclick="loadFanThreshold(this.id);">70°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
-                        onclick="loadFanThreshold(this.id);">80°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
-                        onclick="loadFanThreshold(this.id);">85°C</button>
-                </div>
-            </div>
+    <footer class="footer">
+      رابط کاربری مستقل با الهام از پروژهٔ WebKitty؛ پروژهٔ اصلی و مشارکت‌کنندگان آن محفوظ‌اند.
+      <br>
+      <a href="https://github.com/ArabPixel/WebKitty">مشاهدهٔ پروژهٔ اصلی WebKitty</a>
+      · <a href="https://github.com/rayanabad92-oss/WebKitty">مخزن این نسخه</a>
+      <br>
+      WebKitty is licensed under AGPL-3.0. نام و مجوز پروژهٔ اصلی حفظ شده‌اند.
+    </footer>
+  </main>
 
-            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
-                <small class="text-center">&#8593;</small>
-                <small class="text-center" id="defaultTemp">Default</small>
-            </div>
-            <button onclick="chooseFanThreshold()"
-                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-fanChoose">
-                Close</button>
-        </div>
-    </div>
+  <script>
+    function selectMode(mode) {
+      var autoButton = document.getElementById('autoMode');
+      var manualButton = document.getElementById('manualMode');
+      var status = document.getElementById('modeStatus');
+      var isAuto = mode === 'auto';
 
-    <script>
-        // Global Error Tracker
-        function reportGlobalError(title, details) {
-            var errorConsole = document.getElementById('console');
-            if (!errorConsole) return;
+      autoButton.setAttribute('aria-pressed', isAuto ? 'true' : 'false');
+      manualButton.setAttribute('aria-pressed', isAuto ? 'false' : 'true');
 
-            if (errorConsole.textContent.trim() === '--') {
-                errorConsole.textContent = '';
-            }
-
-            var entry = document.createElement('span');
-            entry.style.color = '#f87171';
-            entry.style.whiteSpace = 'pre-wrap';
-            entry.textContent = title + '\n' + details + '\n\n';
-            errorConsole.appendChild(entry);
-
-            var consolePanel = document.getElementById('DebugConsole');
-            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
-        }
-
-        window.onerror = function (msg, url, lineno, colno, error) {
-            var stack = error && error.stack ? error.stack : 'No stack trace';
-            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
-            console.error('[onerror]', msg, url, lineno, colno, stack);
-            reportGlobalError('Error: ' + msg, details);
-            return true;
-        };
-
-        // Catch unhandled promise rejections
-        window.addEventListener('unhandledrejection', function (event) {
-            var reason = event.reason;
-            var msg = reason instanceof Error
-                ? reason.message + '\n\nStack:\n' + reason.stack
-                : String(reason);
-            console.error('[unhandledrejection]', reason);
-            reportGlobalError('Unhandled Promise Rejection:', msg);
-        });
-
-        var ua = navigator.userAgent;
-        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
-        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
-        window.entrypoint672_result = 0;
-        window.exploitsetup672_result = 0;
-
-        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
-        // Load 6.7x entrypoint if needed conditionally
-        // This MUST run before DOMContentLoaded for the exploit timing to work.
-        if (isPS4 && is67x && jailbreakNow) {
-            try {
-                var xhr = new XMLHttpRequest();
-                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
-                xhr.send('');
-                if (xhr.status === 200) {
-                    eval.call(top.window, xhr.responseText);
-                }
-            } catch (e) {
-                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
-                console.error("Early entrypoint hook failed: " + e.message);
-            }
-        }
-    </script>
-    <script src="./includes/js/storage.js"></script>
-    <script src="./includes/js/testMode.js"></script>
-    <script src="./includes/js/firmware.js"></script>
-    <script src="./includes/js/utilities.js"></script>
-    <script src="./includes/js/HENs.js"></script>
-    <script src="./includes/js/checkFw.js"></script>
-    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
-    <script id="main-logic-loader">
-        (function () {
-            var isModern = 'noModule' in document.createElement('script');
-            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
-            document.write('<script src="' + scriptPath + '"><\/script>');
-        })();
-    </script>
-    <script src="./includes/js/initial.js"></script>
-    <script src="./includes/js/cache.js"></script>
-    <script src="./includes/js/deliverPayload.js"></script>
-    <script src="./includes/js/payloadsList.js"></script>
-    <script src="./includes/js/design.js"></script>
-    <script src="./includes/js/language.js"></script>
-    <script src="./includes/js/autoJbRetry.js"></script>
-    <script src="./includes/js/events.js"></script>
-    <script src="./includes/js/payloadsHandler.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (window.abortLoading) return;
-            if (typeof loadSettings === 'function') {
-                loadSettings();
-            }
-        });
-    </script>
+      status.textContent = isAuto
+        ? 'حالت AUTO انتخاب شده است. اطلاعات نمایشی به‌صورت خودکار نشان داده می‌شود؛ هیچ عملیات سیستمی اجرا نمی‌شود.'
+        : 'حالت MANUAL انتخاب شده است. کنترل انتخاب‌های نمایشی در اختیار شماست؛ هیچ اکسپلویت یا Payload اجرا نمی‌شود.';
+    }
+  </script>
 </body>
-
 </html>
