@@ -384,7 +384,7 @@ function _bpfDoubleFree() {
 }
 function wobkot() {
   return _wobkot.apply(this, arguments);
-} // Apply language after loading the language file
+}
 function _wobkot() {
   _wobkot = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
     var _t7;
@@ -409,31 +409,89 @@ function _wobkot() {
   }));
   return _wobkot.apply(this, arguments);
 }
-function initLanguage() {
-  return _initLanguage.apply(this, arguments);
-} // Load settings
-function _initLanguage() {
-  _initLanguage = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
+function slopkitBackpool() {
+  return _slopkitBackpool.apply(this, arguments);
+}
+function _slopkitBackpool() {
+  _slopkitBackpool = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
     var _t8;
     return _regenerator().w(function (_context0) {
       while (1) switch (_context0.p = _context0.n) {
         case 0:
-          _context0.p = 0;
-          _context0.n = 1;
+          log("Loading slopkit Backpool exploit chain");
+          _context0.p = 1;
+          _context0.n = 2;
+          return getScript("src/slopkit-blackpool/main.js", false, devMode);
+        case 2:
+          _context0.n = 3;
+          return getScript("src/slopkit-blackpool/js/jb.js", true, devMode);
+        case 3:
+          _context0.n = 5;
+          break;
+        case 4:
+          _context0.p = 4;
+          _t8 = _context0.v;
+          log(_t8, "red");
+        case 5:
+          return _context0.a(2);
+      }
+    }, _callee0, null, [[1, 4]]);
+  }));
+  return _slopkitBackpool.apply(this, arguments);
+}
+function exlpo() {
+  return _exlpo.apply(this, arguments);
+} // Apply language after loading the language file
+function _exlpo() {
+  _exlpo = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
+    var _t9;
+    return _regenerator().w(function (_context1) {
+      while (1) switch (_context1.p = _context1.n) {
+        case 0:
+          log("Loading 14.05 exploit chain");
+          _context1.p = 1;
+          _context1.n = 2;
+          return getScript("src/exlpo/main.js", false, devMode);
+        case 2:
+          run();
+          _context1.n = 4;
+          break;
+        case 3:
+          _context1.p = 3;
+          _t9 = _context1.v;
+          log(_t9, "red");
+        case 4:
+          return _context1.a(2);
+      }
+    }, _callee1, null, [[1, 3]]);
+  }));
+  return _exlpo.apply(this, arguments);
+}
+function initLanguage() {
+  return _initLanguage.apply(this, arguments);
+} // Load settings
+function _initLanguage() {
+  _initLanguage = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10() {
+    var _t0;
+    return _regenerator().w(function (_context10) {
+      while (1) switch (_context10.p = _context10.n) {
+        case 0:
+          _context10.p = 0;
+          _context10.n = 1;
           return loadLanguage();
         case 1:
           applyLanguage(user.currentLanguage);
           updateJbStats(false, false);
-          _context0.n = 3;
+          _context10.n = 3;
           break;
         case 2:
-          _context0.p = 2;
-          _t8 = _context0.v;
-          console.error(_t8);
+          _context10.p = 2;
+          _t0 = _context10.v;
+          console.error(_t0);
         case 3:
-          return _context0.a(2);
+          return _context10.a(2);
       }
-    }, _callee0, null, [[0, 2]]);
+    }, _callee10, null, [[0, 2]]);
   }));
   return _initLanguage.apply(this, arguments);
 }
@@ -441,15 +499,15 @@ function loadSettings() {
   return _loadSettings.apply(this, arguments);
 }
 function _loadSettings() {
-  _loadSettings = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
-    var _t9;
-    return _regenerator().w(function (_context1) {
-      while (1) switch (_context1.p = _context1.n) {
+  _loadSettings = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
+    var _t1;
+    return _regenerator().w(function (_context11) {
+      while (1) switch (_context11.p = _context11.n) {
         case 0:
-          _context1.p = 0;
+          _context11.p = 0;
           CheckFW();
           loadJbFlavor();
-          _context1.n = 1;
+          _context11.n = 1;
           return initLanguage();
         case 1:
           loadTheme();
@@ -462,16 +520,16 @@ function _loadSettings() {
           autoJailbreak();
           updateBareboneJB();
           loadExploitChain();
-          _context1.n = 3;
+          _context11.n = 3;
           break;
         case 2:
-          _context1.p = 2;
-          _t9 = _context1.v;
-          alert("Error in loadSettings: " + _t9.message);
+          _context11.p = 2;
+          _t1 = _context11.v;
+          alert("Error in loadSettings: " + _t1.message);
         case 3:
-          return _context1.a(2);
+          return _context11.a(2);
       }
-    }, _callee1, null, [[0, 2]]);
+    }, _callee11, null, [[0, 2]]);
   }));
   return _loadSettings.apply(this, arguments);
 }
@@ -479,18 +537,18 @@ function ipGuess() {
   return _ipGuess.apply(this, arguments);
 }
 function _ipGuess() {
-  _ipGuess = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10() {
-    return _regenerator().w(function (_context10) {
-      while (1) switch (_context10.n) {
+  _ipGuess = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12() {
+    return _regenerator().w(function (_context12) {
+      while (1) switch (_context12.n) {
         case 0:
-          _context10.n = 1;
+          _context12.n = 1;
           return getScript("./includes/js/goldhenScanner.js", false, devMode);
         case 1:
           guessIp();
         case 2:
-          return _context10.a(2);
+          return _context12.a(2);
       }
-    }, _callee10);
+    }, _callee12);
   }));
   return _ipGuess.apply(this, arguments);
 }
@@ -538,3 +596,5 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL] = slopkitBackpool;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = exlpo;

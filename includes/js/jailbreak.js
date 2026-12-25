@@ -227,7 +227,7 @@ async function exlpo() {
   log("Loading 14.05 exploit chain");
   try {
     await getScript("src/exlpo/main.js", false, devMode);
-     __go();
+     run();
   } catch (error) {
     log(error, "red");
   }
