@@ -108,9 +108,9 @@ function updateHenFlavorVisibility(fwVersion) {
     if (isNaN(fwNum)) return;
     var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
     
-    var hidenexHEN = (fwNum > commonMax || fwNum < 4.74) ? true : false;
+    var hidenexHEN = (fwNum > 14.05 || fwNum < 4.74) ? true : false;
 
-    var hidePS4HEN = (fwNum > commonMax && fwNum != 4.55 && fwNum != 4.74) ? true : false;
+    var hidePS4HEN = (fwNum > 14.05 && fwNum != 4.55 && fwNum != 4.74) ? true : false;
 
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');

@@ -136,7 +136,7 @@ var FIRMWARE_RANGES = [
     },
     {
         id:          EXPLOIT_CHAINS.EXLPO,
-        label:       'Slopkit Blackpool',
+        label:       'EXPLO',
         min:         14.05,
         max:         14.05,
         isDefault:   true,
