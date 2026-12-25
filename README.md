@@ -60,6 +60,7 @@ This table indicates firmware versions for which the *current version* of this r
 | **Slopkit**     | Relapse  |  12.50 - 13.52 |
 | **Slopkit**     | Afterglow  |  14.00 - 14.02 |
 | **Slopkit**     | Blackpool  |  14.04 |
+| **-**     | -  |  14.05 |
 | **HEN Payload Loader** | - | 5.05 - latest |
 
 ---
@@ -199,5 +200,6 @@ AGPL-3.0-or-later (see [LICENSE](LICENSE)). Part of this repo belongs to the gro
 - **ufm42:** For CSSFontFace Netctrl and Lapse and Wobkot Lapse and Afterglow implementations.
 - **m0zz:** For slopkit afterglow AI implementation
 - **saudid0s and Mansour:** For slopkit blackpool AI implementation
+- **Mansour:** for the source of 14.05 jailbreak
 
 Check the appropriate files for any **extra** contributors. Unless otherwise stated, everything here can also be credited to us.

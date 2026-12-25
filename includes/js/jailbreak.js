@@ -223,6 +223,16 @@ async function slopkitBackpool() {
 }
 
 
+async function exlpo() {
+  log("Loading 14.05 exploit chain");
+  try {
+    await getScript("src/exlpo/main.js", false, devMode);
+    // __go()
+  } catch (error) {
+    log(error, "red");
+  }
+}
+
 // Apply language after loading the language file
 async function initLanguage() {
   try {
@@ -306,3 +316,4 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL] = slopkitBackpool;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = exlpo;
