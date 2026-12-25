@@ -258,9 +258,10 @@ var payloadsList = [
     name: "PS4Debug-NG",
     author: "golden, Pharaoh2k",
     description: "Next-Gen version of ps4debug for PlayStation 4",
-    specificFW: "5.05 - 14.02",
+    specificFW: "5.05 - 14.05",
     category: "advanced",
-    src: payloadsPath + "ps4debug-ng_v1.3.4.bin"
+    src: payloadsPath + "ps4debug-ng_v1.3.5.bin",
+    requiresInternet: true
   },
   {
     id: "PUPDecrypt",
