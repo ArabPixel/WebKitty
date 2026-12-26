@@ -3404,22 +3404,6 @@ function run() {
   }
 }
 
-var __started = false;
-
-function __go() {
-  if (__started) return;
-  __started = true;
-  setTimeout(run, 0);
-}
-// document.getElementById("b").onclick = __go;
-// Auto-start after the output panel is ready.
-window.addEventListener("load", function () {
-  alert("tesd")
-  setTimeout(__go, 1200);
-}, {
-  once: false
-});
-
 
 (function () {
   var logEl = document.getElementById("console");
