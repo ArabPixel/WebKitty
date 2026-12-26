@@ -1268,9 +1268,9 @@ function run() {
                 } catch (e) {
                   plog("X1408S-G-T0ERR", String(e));
                 }
-                plog("X1408S-WORKER-SPAWN", "url=/rpc_worker.js");
+                plog("X1408S-WORKER-SPAWN", "url=src/exlpo/rpc_worker.js");
                 try {
-                  worker398 = new Worker("rpc_worker.js");
+                  worker398 = new Worker("src/exlpo/rpc_worker.js");
                 } catch (e) {
                   plog("X1408S-WSPAWNERR", String(e));
                   return;
@@ -1580,7 +1580,7 @@ function run() {
                   ];
                   for (var w2i = 0; w2i < w2pairs.length && !rig2; w2i++) {
                     try {
-                      w2 = new Worker("rpc_worker.js");
+                      w2 = new Worker("src/exlpo/rpc_worker.js");
                       keep.push(w2);
                       rpc402 = makeRpc398(w2);
                       rig2 = await makeWorkerRig(rpc402, w2, w2pairs[w2i][0], w2pairs[w2i][1], "w2_" + w2i);
@@ -1696,7 +1696,7 @@ function run() {
                     length: PARK_N
                   }).map(function (_, piw) {
                     return (async function () {
-                      var ww = new Worker("rpc_worker.js");
+                      var ww = new Worker("src/exlpo/rpc_worker.js");
                       keep.push(ww);
                       var rc = makeRpc398(ww);
                       await rc("ping");
@@ -3409,20 +3409,15 @@ var __started = false;
 function __go() {
   if (__started) return;
   __started = true;
-  try {
-    var b = document.getElementById("b");
-    if (!b) return;
-    b.className = "off";
-    b.disabled = true;
-  } catch (e) { }
   setTimeout(run, 0);
 }
 // document.getElementById("b").onclick = __go;
 // Auto-start after the output panel is ready.
 window.addEventListener("load", function () {
+  alert("tesd")
   setTimeout(__go, 1200);
 }, {
-  once: true
+  once: false
 });
 
 
