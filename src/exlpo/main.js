@@ -167,7 +167,7 @@ function run() {
     var fontAb = null;
     try {
       var fx = new XMLHttpRequest();
-      fx.open("GET", "f.ttf", false);
+      fx.open("GET", "src/exlpo/f.ttf", false);
       fx.responseType = "arraybuffer";
       fx.send();
       if (fx.response) fontAb = fx.response;
@@ -177,7 +177,7 @@ function run() {
     if (!fontAb) {
       try {
         var fy = new XMLHttpRequest();
-        fy.open("GET", "f.ttf", false);
+        fy.open("GET", "src/exlpo/f.ttf", false);
         fy.overrideMimeType("text/plain; charset=x-user-defined");
         fy.send();
         var rt = fy.responseText;
