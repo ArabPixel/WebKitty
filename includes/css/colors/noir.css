@@ -1,0 +1,378 @@
+/* PlayStation mark */
+#ps-logo {
+    fill: #ffffff !important;
+}
+
+/* Initial screen */
+#initial-screen.compact {
+    background-color: #141414 !important;
+}
+
+/* Selected firmware / selection state */
+.fwSelected {
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #080808;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555555;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888888;
+}
+
+/* Payload category labels: grayscale instead of category colors */
+.category-tools,
+.category-advanced,
+.category-linux,
+.category-homebrew {
+    background-color: #292929 !important;
+    color: #eeeeee !important;
+    border: 1px solid #414141 !important;
+}
+
+/* Background utility classes */
+.bg-gray-900 {
+    background-color: #0d0d0d;
+}
+
+.bg-gray-800 {
+    background-color: #141414;
+}
+
+.bg-gray-700 {
+    background-color: #202020;
+}
+
+.bg-gray-700\/60 {
+    background-color: rgba(38, 38, 38, 0.6);
+}
+
+.bg-black\/50 {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.bg-white\/5 {
+    background-color: rgba(255, 255, 255, 0.035);
+}
+
+.bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+/* Former colored utility backgrounds converted to monochrome */
+.bg-yellow-600,
+.bg-yellow-700,
+.bg-blue-600,
+.bg-red-600,
+.bg-red-700 {
+    background-color: #e5e5e5;
+}
+
+.bg-gray-50 {
+    background-color: #f5f5f5;
+}
+
+/* Text colors */
+.text-white {
+    color: #ffffff;
+}
+
+.text-white\/70 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.text-white\/80 {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.text-white\/90 {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.text-yellow-200,
+.text-yellow-200\/80,
+.text-blue-500 {
+    color: #d4d4d4;
+}
+
+.text-gray-600 {
+    color: #a3a3a3;
+}
+
+/* Borders */
+.border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-2 {
+    border-width: 2px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-b {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.border-white\/20 {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.border-blue-500,
+.border-yellow-500\/50 {
+    border-color: #777777;
+}
+
+.border-transparent {
+    border-color: transparent;
+}
+
+.border-gray-200 {
+    border-color: #d4d4d4;
+}
+
+.border-gray-700 {
+    border-color: #353535;
+}
+
+/* Hover states */
+.hover\:bg-gray-700:hover {
+    background-color: #303030;
+}
+
+.hover\:text-white:hover {
+    color: #ffffff;
+}
+
+.hover\:bg-white\/10:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-500\/40:hover {
+    background-color: #cfcfcf;
+}
+
+.hover\:text-gray-600:hover {
+    color: #d4d4d4;
+}
+
+.hover\:border-gray-300:hover {
+    border-color: #bdbdbd;
+}
+
+/* Focus states */
+.focus-within\:border-blue-500:focus-within {
+    border-color: #bdbdbd;
+}
+
+.focus\:ring-2:focus,
+.focus\:ring-blue-400:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+    outline: none;
+}
+
+/* Accent color for radio buttons and checkboxes */
+.accent-blue-500 {
+    accent-color: #ffffff;
+}
+
+/* Tabs */
+.tabs ul {
+    border-color: #353535;
+}
+
+.tabs button {
+    border-color: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.tabs button[aria-selected="true"] {
+    border-color: #ffffff;
+    color: #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+.tabs button:not([aria-selected="true"]):hover {
+    color: #ffffff;
+    border-color: #777777;
+}
+
+/* Subtle interaction polish; visual only, no layout or behavior changes */
+button,
+[role="button"] {
+    transition: background-color 160ms ease, color 160ms ease,
+                border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* Keep disabled controls visibly subdued */
+button:disabled,
+[role="button"][aria-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+::selection {
+    background: #ffffff;
+    color: #080808;
+}
+
+/* Light utility backgrounds must always pair with dark text */
+.bg-yellow-600,
+.bg-yellow-700,
+.bg-blue-600,
+.bg-red-600,
+.bg-red-700,
+.bg-gray-50 {
+    color: #111111 !important;
+}
+
+/* Explicitly cover buttons and clickable controls */
+button.bg-yellow-600,
+button.bg-yellow-700,
+button.bg-blue-600,
+button.bg-red-600,
+button.bg-red-700,
+button.bg-gray-50,
+[role="button"].bg-yellow-600,
+[role="button"].bg-yellow-700,
+[role="button"].bg-blue-600,
+[role="button"].bg-red-600,
+[role="button"].bg-red-700,
+[role="button"].bg-gray-50 {
+    color: #111111 !important;
+}
+
+/* Keep nested labels and icons readable on light buttons */
+button.bg-yellow-600 *,
+button.bg-yellow-700 *,
+button.bg-blue-600 *,
+button.bg-red-600 *,
+button.bg-red-700 *,
+button.bg-gray-50 *,
+[role="button"].bg-yellow-600 *,
+[role="button"].bg-yellow-700 *,
+[role="button"].bg-blue-600 *,
+[role="button"].bg-red-600 *,
+[role="button"].bg-red-700 *,
+[role="button"].bg-gray-50 * {
+    color: inherit !important;
+}
+
+/* Disabled buttons retain dark text but appear visually subdued */
+button:disabled,
+[role="button"][aria-disabled="true"] {
+    color: #333333;
+}
+
+/* Remove container-level selected styling */
+label:has(input[type="radio"]:checked),
+label:has(input[type="checkbox"]:checked),
+button:has(input[type="radio"]:checked),
+[role="button"]:has(input[type="radio"]:checked),
+[role="radio"][aria-checked="true"],
+[role="checkbox"][aria-checked="true"],
+.selected,
+.active-option,
+.option-selected,
+[aria-pressed="true"] {
+    background-color: unset !important;
+    color: inherit !important;
+    border-color: inherit !important;
+    box-shadow: none !important;
+}
+
+/* Preserve descendant text and icon colors */
+label:has(input[type="radio"]:checked) *,
+label:has(input[type="checkbox"]:checked) *,
+button:has(input[type="radio"]:checked) *,
+[role="button"]:has(input[type="radio"]:checked) *,
+[role="radio"][aria-checked="true"] *,
+[role="checkbox"][aria-checked="true"] *,
+.selected *,
+.active-option *,
+.option-selected *,
+[aria-pressed="true"] * {
+    color: inherit !important;
+    fill: currentColor;
+}
+
+/* Noir checkbox indicators:
+   unchecked = dark gray, checked = white with a dark check mark. */
+input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 13px !important;
+    height: 13px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #888888 !important;
+    border-radius: 2px !important;
+    background: #555555 !important;
+    background-color: #555555 !important;
+    background-image: none !important;
+    accent-color: #ffffff !important;
+    vertical-align: middle;
+}
+
+input[type="checkbox"]:checked {
+    border-color: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l2.5 2.5L10 3' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 10px 10px !important;
+}
+
+/* Cancel broad selected-state surface styling */
+label:has(input:checked),
+label:has(input:checked):hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Noir radio indicators:
+   inactive = dark gray, selected = white.
+   This rule is intentionally limited to radio inputs in Noir. */
+input[type="radio"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 2px solid #a3a3a3 !important;
+    border-radius: 50%;
+    background: #555555 !important;
+    background-color: #555555 !important;
+    accent-color: #ffffff !important;
+}
+
+input[type="radio"]:checked {
+    border-color: #ffffff !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* Noir checkbox state contrast:
+   unchecked controls are dimmed; checked controls retain the white accent. */
+input[type="checkbox"]:not(:checked) {
+    filter: brightness(0.55) !important;
+}
+
+input[type="checkbox"]:checked {
+    filter: none !important;
+}
