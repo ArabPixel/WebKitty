@@ -1,34 +1,19 @@
-:root {
-    --crimson-black: #030303;
-    --crimson-bg: #080808;
-    --crimson-panel: #101010;
-    --crimson-elevated: #171717;
-    --crimson-hover: #242424;
-    --crimson-border: #482027;
-    --crimson-red: #e32636;
-    --crimson-red-bright: #ff4657;
-    --crimson-red-deep: #c51f32;
-    --crimson-text: #f2f2f2;
-    --crimson-muted: #a6a6a6;
-}
-
 /* PlayStation mark */
 #ps-logo {
-    fill: var(--crimson-red) !important;
+    fill: #e32636 !important;
     filter: drop-shadow(0 0 5px rgba(227, 38, 54, 0.22));
 }
 
 /* Initial screen */
 #initial-screen.compact {
-    background-color: var(--crimson-panel) !important;
+    background-color: #101010 !important;
 }
-
 
 /* Selected firmware */
 .fwSelected {
     border-radius: 5px;
-    background-color: var(--crimson-red) !important;
-    color: var(--crimson-black) !important;
+    background-color: #e32636 !important;
+    color: #030303 !important;
 }
 
 /* Scrollbars */
@@ -42,7 +27,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--crimson-red-deep);
+    background: #c51f32;
 }
 
 /* Payload categories */
@@ -51,21 +36,21 @@
 .category-linux,
 .category-homebrew {
     background-color: rgba(197, 31, 50, 0.12) !important;
-    color: var(--crimson-red-bright) !important;
+    color: #ff4657 !important;
     border: 1px solid #5b2029 !important;
 }
 
 /* Background utility classes */
 .bg-gray-900 {
-    background-color: var(--crimson-bg);
+    background-color: #080808;
 }
 
 .bg-gray-800 {
-    background-color: var(--crimson-panel);
+    background-color: #101010;
 }
 
 .bg-gray-700 {
-    background-color: var(--crimson-elevated);
+    background-color: #171717;
 }
 
 .bg-gray-700\/60 {
@@ -91,13 +76,13 @@
 .bg-red-600,
 .bg-red-700,
 .bg-gray-50 {
-    background-color: var(--crimson-red) !important;
-    color: var(--crimson-black) !important;
+    background-color: #e32636 !important;
+    color: #030303 !important;
 }
 
 /* Text colors */
 .text-white {
-    color: var(--crimson-text);
+    color: #f2f2f2;
 }
 
 .text-white\/70 {
@@ -115,11 +100,11 @@
 .text-yellow-200,
 .text-yellow-200\/80,
 .text-blue-500 {
-    color: var(--crimson-red-bright);
+    color: #ff4657;
 }
 
 .text-gray-600 {
-    color: var(--crimson-muted);
+    color: #a6a6a6;
 }
 
 /* Borders */
@@ -158,16 +143,16 @@
 }
 
 .border-gray-700 {
-    border-color: var(--crimson-border);
+    border-color: #482027;
 }
 
 /* Hover states */
 .hover\:bg-gray-700:hover {
-    background-color: var(--crimson-hover);
+    background-color: #242424;
 }
 
 .hover\:text-white:hover {
-    color: var(--crimson-red-bright);
+    color: #ff4657;
 }
 
 .hover\:bg-white\/10:hover {
@@ -180,16 +165,16 @@
 }
 
 .hover\:text-gray-600:hover {
-    color: var(--crimson-red-bright);
+    color: #ff4657;
 }
 
 .hover\:border-gray-300:hover {
-    border-color: var(--crimson-red-deep);
+    border-color: #c51f32;
 }
 
 /* Focus states */
 .focus-within\:border-blue-500:focus-within {
-    border-color: var(--crimson-red);
+    border-color: #e32636;
 }
 
 .focus\:ring-2:focus,
@@ -200,12 +185,12 @@
 
 /* Accent utility */
 .accent-blue-500 {
-    accent-color: var(--crimson-red);
+    accent-color: #e32636;
 }
 
 /* Tabs */
 .tabs ul {
-    border-color: var(--crimson-border);
+    border-color: #482027;
 }
 
 .tabs button {
@@ -216,14 +201,14 @@
 }
 
 .tabs button[aria-selected="true"] {
-    border-color: var(--crimson-red);
-    color: var(--crimson-red);
-    border-bottom: 1px solid var(--crimson-red);
+    border-color: #e32636;
+    color: #e32636;
+    border-bottom: 1px solid #e32636;
     text-shadow: 0 0 8px rgba(227, 38, 54, 0.18);
 }
 
 .tabs button:not([aria-selected="true"]):hover {
-    color: var(--crimson-red-bright);
+    color: #ff4657;
     border-color: #6b2630;
 }
 
@@ -252,7 +237,7 @@ button.bg-gray-50,
 [role="button"].bg-red-600,
 [role="button"].bg-red-700,
 [role="button"].bg-gray-50 {
-    color: var(--crimson-black) !important;
+    color: #030303 !important;
 }
 
 button.bg-yellow-600 *,
@@ -279,8 +264,8 @@ button:disabled,
 
 /* Text selection */
 ::selection {
-    background: var(--crimson-red);
-    color: var(--crimson-black);
+    background: #e32636;
+    color: #030303;
 }
 
 /* Cancel broad container-level selection treatments */
@@ -315,12 +300,11 @@ button:has(input[type="radio"]:checked) *,
     fill: currentColor;
 }
 
-
 /* Native checkboxes use the same red accent */
 input[type="checkbox"] {
     appearance: auto !important;
     -webkit-appearance: checkbox !important;
-    accent-color: var(--crimson-red) !important;
+    accent-color: #e32636 !important;
     background: transparent !important;
     background-color: transparent !important;
 }
@@ -345,8 +329,8 @@ label:has(input:checked):hover {
 #payloadsGrid .bg-lime-600,
 #payloadsGrid [class~="bg-blue-600"],
 #payloadsGrid [class~="bg-red-500"] {
-    background-color: var(--crimson-panel) !important;
-    border-color: var(--crimson-border) !important;
+    background-color: #101010 !important;
+    border-color: #482027 !important;
     box-shadow: none !important;
 }
 
@@ -357,7 +341,7 @@ label:has(input:checked):hover {
 #payloadsGrid #linux > div,
 #payloadsGrid #advanced > div,
 #payloadsGrid #custom > div {
-    border-color: var(--crimson-border) !important;
+    border-color: #482027 !important;
     box-shadow: none !important;
 }
 
@@ -365,11 +349,10 @@ label:has(input:checked):hover {
    Keep the existing border width and geometry from the HTML. */
 #choosejb-initial label:has(input[type="radio"]:checked),
 #henSelection label:has(input[type="radio"]:checked) {
-    border-color: var(--crimson-red) !important;
-    outline-color: var(--crimson-red) !important;
+    border-color: #e32636 !important;
+    outline-color: #e32636 !important;
     box-shadow: none !important;
 }
-
 
 /* Final payload wrapper fix:
    The bright accent block comes from Tailwind's bg-gray-50 class on each
@@ -382,8 +365,8 @@ label:has(input:checked):hover {
 #payloadsGrid [id="linux"],
 #payloadsGrid [id="advanced"],
 #payloadsGrid [id="custom"] {
-    background-color: var(--crimson-panel) !important;
-    background: var(--crimson-panel) !important;
+    background-color: #101010 !important;
+    background: #101010 !important;
 }
 
 /* Remove the extra outline from the payload tab's direct wrapper.
@@ -393,7 +376,7 @@ label:has(input:checked):hover {
 #payloadsGrid #linux > div,
 #payloadsGrid #advanced > div,
 #payloadsGrid #custom > div {
-    background-color: var(--crimson-panel) !important;
+    background-color: #101010 !important;
     border: 0 !important;
     outline: none !important;
     box-shadow: none !important;
@@ -405,12 +388,10 @@ label:has(input:checked):hover {
 #payloadsGrid #linux > div > div,
 #payloadsGrid #advanced > div > div,
 #payloadsGrid #custom > div > div {
-    border: 1px solid var(--crimson-border) !important;
+    border: 1px solid #482027 !important;
     outline: none !important;
     box-shadow: none !important;
 }
-
-
 
 /* PS start button: strengthen only the translucent red circle. */
 #ps-logo-container {
@@ -424,7 +405,7 @@ label:has(input:checked):hover {
 /* Native radio selection: match default.css behavior. */
 input[type="radio"]:checked {
     border: none;
-    background: var(--crimson-red);
+    background: #e32636;
 }
 
 /* Checkbox state contrast:
