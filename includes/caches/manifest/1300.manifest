@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v4
-# Generated on 2026-12-25
+# v5
+# Generated on 2026-12-28
 
 CACHE:
 ../../../
@@ -15,6 +15,10 @@ CACHE:
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
 ../../../includes/css/colors/catppuccino.css
+../../../includes/css/colors/noir.css
+../../../includes/css/colors/crimson.css
+../../../includes/css/colors/matrix.css
+../../../includes/css/colors/white.css
 ../../../includes/css/layouts/compact.css
 ../../../includes/css/layouts/index.css
 ../../../includes/js/HENs.js

@@ -1,0 +1,427 @@
+:root {
+    --matrix-black: #050805;
+    --matrix-bg: #080d08;
+    --matrix-panel: #0b120b;
+    --matrix-elevated: #111b11;
+    --matrix-hover: #172617;
+    --matrix-border: #234423;
+    --matrix-green: #39ff14;
+    --matrix-green-bright: #5cff3a;
+    --matrix-green-deep: #00cc66;
+    --matrix-text: #e5f5e5;
+    --matrix-muted: #91a891;
+}
+
+/* PlayStation mark */
+#ps-logo {
+    fill: var(--matrix-green) !important;
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.22));
+}
+
+/* Initial screen */
+#initial-screen.compact {
+    background-color: var(--matrix-panel) !important;
+}
+
+
+/* Selected firmware */
+.fwSelected {
+    border-radius: 5px;
+    background-color: var(--matrix-green) !important;
+    color: var(--matrix-black) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #286328;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--matrix-green-deep);
+}
+
+/* Payload categories */
+.category-tools,
+.category-advanced,
+.category-linux,
+.category-homebrew {
+    background-color: rgba(0, 204, 102, 0.12) !important;
+    color: var(--matrix-green-bright) !important;
+    border: 1px solid #245b32 !important;
+}
+
+/* Background utility classes */
+.bg-gray-900 {
+    background-color: var(--matrix-bg);
+}
+
+.bg-gray-800 {
+    background-color: var(--matrix-panel);
+}
+
+.bg-gray-700 {
+    background-color: var(--matrix-elevated);
+}
+
+.bg-gray-700\/60 {
+    background-color: rgba(17, 27, 17, 0.72);
+}
+
+.bg-black\/50 {
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+.bg-white\/5 {
+    background-color: rgba(57, 255, 20, 0.035);
+}
+
+.bg-white\/10 {
+    background-color: rgba(57, 255, 20, 0.075);
+}
+
+/* Former accent backgrounds become terminal-green actions */
+.bg-yellow-600,
+.bg-yellow-700,
+.bg-blue-600,
+.bg-red-600,
+.bg-red-700,
+.bg-gray-50 {
+    background-color: var(--matrix-green) !important;
+    color: var(--matrix-black) !important;
+}
+
+/* Text colors */
+.text-white {
+    color: var(--matrix-text);
+}
+
+.text-white\/70 {
+    color: rgba(229, 245, 229, 0.72);
+}
+
+.text-white\/80 {
+    color: rgba(229, 245, 229, 0.82);
+}
+
+.text-white\/90 {
+    color: rgba(229, 245, 229, 0.92);
+}
+
+.text-yellow-200,
+.text-yellow-200\/80,
+.text-blue-500 {
+    color: var(--matrix-green-bright);
+}
+
+.text-gray-600 {
+    color: var(--matrix-muted);
+}
+
+/* Borders */
+.border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-2 {
+    border-width: 2px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-b {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.border-white\/20 {
+    border-color: rgba(57, 255, 20, 0.18);
+}
+
+.border-blue-500,
+.border-yellow-500\/50 {
+    border-color: #286328;
+}
+
+.border-transparent {
+    border-color: transparent;
+}
+
+.border-gray-200 {
+    border-color: #477347;
+}
+
+.border-gray-700 {
+    border-color: var(--matrix-border);
+}
+
+/* Hover states */
+.hover\:bg-gray-700:hover {
+    background-color: var(--matrix-hover);
+}
+
+.hover\:text-white:hover {
+    color: var(--matrix-green-bright);
+}
+
+.hover\:bg-white\/10:hover {
+    background-color: rgba(57, 255, 20, 0.11);
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-500\/40:hover {
+    background-color: #27d90b;
+}
+
+.hover\:text-gray-600:hover {
+    color: var(--matrix-green-bright);
+}
+
+.hover\:border-gray-300:hover {
+    border-color: var(--matrix-green-deep);
+}
+
+/* Focus states */
+.focus-within\:border-blue-500:focus-within {
+    border-color: var(--matrix-green);
+}
+
+.focus\:ring-2:focus,
+.focus\:ring-blue-400:focus {
+    box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.42);
+    outline: none;
+}
+
+/* Accent utility */
+.accent-blue-500 {
+    accent-color: var(--matrix-green);
+}
+
+/* Tabs */
+.tabs ul {
+    border-color: var(--matrix-border);
+}
+
+.tabs button {
+    border-color: transparent;
+    color: rgba(229, 245, 229, 0.72);
+    transition: color 160ms ease, border-color 160ms ease,
+                background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.tabs button[aria-selected="true"] {
+    border-color: var(--matrix-green);
+    color: var(--matrix-green);
+    border-bottom: 1px solid var(--matrix-green);
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.18);
+}
+
+.tabs button:not([aria-selected="true"]):hover {
+    color: var(--matrix-green-bright);
+    border-color: #286328;
+}
+
+/* Restrained interaction polish */
+button,
+[role="button"] {
+    transition: background-color 160ms ease, color 160ms ease,
+                border-color 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover:not(:disabled),
+[role="button"]:hover:not([aria-disabled="true"]) {
+    border-color: rgba(57, 255, 20, 0.28);
+}
+
+/* Light green action surfaces always use dark readable content */
+button.bg-yellow-600,
+button.bg-yellow-700,
+button.bg-blue-600,
+button.bg-red-600,
+button.bg-red-700,
+button.bg-gray-50,
+[role="button"].bg-yellow-600,
+[role="button"].bg-yellow-700,
+[role="button"].bg-blue-600,
+[role="button"].bg-red-600,
+[role="button"].bg-red-700,
+[role="button"].bg-gray-50 {
+    color: var(--matrix-black) !important;
+}
+
+button.bg-yellow-600 *,
+button.bg-yellow-700 *,
+button.bg-blue-600 *,
+button.bg-red-600 *,
+button.bg-red-700 *,
+button.bg-gray-50 *,
+[role="button"].bg-yellow-600 *,
+[role="button"].bg-yellow-700 *,
+[role="button"].bg-blue-600 *,
+[role="button"].bg-red-600 *,
+[role="button"].bg-red-700 *,
+[role="button"].bg-gray-50 * {
+    color: inherit !important;
+}
+
+/* Disabled controls remain distinguishable */
+button:disabled,
+[role="button"][aria-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* Text selection */
+::selection {
+    background: var(--matrix-green);
+    color: var(--matrix-black);
+}
+
+/* Cancel broad container-level selection treatments */
+label:has(input[type="radio"]:checked),
+label:has(input[type="checkbox"]:checked),
+button:has(input[type="radio"]:checked),
+[role="button"]:has(input[type="radio"]:checked),
+[role="radio"][aria-checked="true"],
+[role="checkbox"][aria-checked="true"],
+.selected,
+.active-option,
+.option-selected,
+[aria-pressed="true"] {
+    background-color: unset !important;
+    color: inherit !important;
+    border-color: inherit !important;
+    box-shadow: none !important;
+}
+
+/* Do not recolor text or icons inside selected options */
+label:has(input[type="radio"]:checked) *,
+label:has(input[type="checkbox"]:checked) *,
+button:has(input[type="radio"]:checked) *,
+[role="button"]:has(input[type="radio"]:checked) *,
+[role="radio"][aria-checked="true"] *,
+[role="checkbox"][aria-checked="true"] *,
+.selected *,
+.active-option *,
+.option-selected *,
+[aria-pressed="true"] * {
+    color: inherit !important;
+    fill: currentColor;
+}
+
+
+/* Native checkboxes use the same green accent */
+input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    accent-color: var(--matrix-green) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Prevent label/container highlight on checked controls */
+label:has(input:checked),
+label:has(input:checked):hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Payload card/wrapper accent backgrounds: use the normal dark
+   panel surface instead of the bright Matrix action green. */
+#payloadsGrid .bg-blue-600,
+#payloadsGrid .bg-green-400,
+#payloadsGrid .bg-green-500,
+#payloadsGrid .bg-green-600,
+#payloadsGrid .bg-lime-400,
+#payloadsGrid .bg-lime-500,
+#payloadsGrid .bg-lime-600,
+#payloadsGrid [class~="bg-blue-600"],
+#payloadsGrid [class~="bg-green-500"] {
+    background-color: var(--matrix-panel) !important;
+    border-color: var(--matrix-border) !important;
+    box-shadow: none !important;
+}
+
+/* Payload cards keep a restrained green outline.
+   Do not change their padding, margin, dimensions, or layout. */
+#payloadsGrid #tools > div,
+#payloadsGrid #homebrew > div,
+#payloadsGrid #linux > div,
+#payloadsGrid #advanced > div,
+#payloadsGrid #custom > div {
+    border-color: var(--matrix-border) !important;
+    box-shadow: none !important;
+}
+
+/* Selected HEN option: green outline on BOTH HEN selectors.
+   Keep the existing border width and geometry from the HTML. */
+#choosejb-initial label:has(input[type="radio"]:checked),
+#henSelection label:has(input[type="radio"]:checked) {
+    border-color: var(--matrix-green) !important;
+    outline-color: var(--matrix-green) !important;
+    box-shadow: none !important;
+}
+
+
+/* Final payload wrapper fix:
+   The neon block comes from Tailwind's bg-gray-50 class on each
+   payload tab panel (#tools, #homebrew, #linux, etc.). The global
+   bg-gray-50 rule above turns that class neon green, so override
+   it only inside the payload area. */
+#payloadsGrid .bg-gray-50,
+#payloadsGrid [id="tools"],
+#payloadsGrid [id="homebrew"],
+#payloadsGrid [id="linux"],
+#payloadsGrid [id="advanced"],
+#payloadsGrid [id="custom"] {
+    background-color: var(--matrix-panel) !important;
+    background: var(--matrix-panel) !important;
+}
+
+/* Remove the extra outline from the payload tab's direct wrapper.
+   The individual payload cards retain their own existing thin outline. */
+#payloadsGrid #tools > div,
+#payloadsGrid #homebrew > div,
+#payloadsGrid #linux > div,
+#payloadsGrid #advanced > div,
+#payloadsGrid #custom > div {
+    background-color: var(--matrix-panel) !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Preserve one subtle green outline on each actual payload card. */
+#payloadsGrid #tools > div > div,
+#payloadsGrid #homebrew > div > div,
+#payloadsGrid #linux > div > div,
+#payloadsGrid #advanced > div > div,
+#payloadsGrid #custom > div > div {
+    border: 1px solid var(--matrix-border) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Native radio selection: match default.css behavior. */
+input[type="radio"]:checked {
+    border: none;
+    background: var(--matrix-green);
+}
+
+/* Checkbox state contrast:
+   unchecked controls are dimmed; checked controls retain the theme accent. */
+input[type="checkbox"]:not(:checked) {
+    filter: brightness(0.55) !important;
+}
+
+input[type="checkbox"]:checked {
+    filter: none !important;
+}

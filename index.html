@@ -744,7 +744,7 @@
             </div>
             <div id="chooseTheme" class="mb-4 flex">
                 <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
-                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+                <div class="radio-group flex flex-col gap-1" id="layouts">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
                         <p id="defaultTheme">Default</p>
@@ -756,7 +756,7 @@
                 </div>
                 <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
-                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
+                <div class="radio-group grid grid-cols-2 gap-x-4 gap-y-2" id="colors">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
                         <p id="defaultColor">Default</p>
@@ -768,6 +768,22 @@
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
                         <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="noir" onchange="setTheme(this.value);">
+                        <p id="noirColor">Noir</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="crimson" onchange="setTheme(this.value);">
+                        <p id="crimsonColor">Crimson</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="matrix" onchange="setTheme(this.value);">
+                        <p id="matrixColor">Matrix</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="white" onchange="setTheme(this.value);">
+                        <p id="whiteColor">White</p>
                     </label>
                 </div>
             </div>
