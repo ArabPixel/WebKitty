@@ -29,6 +29,26 @@
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+    <style>
+        /* Internet connectivity indicator (independent of WebKitty themes) */
+        #internetStatus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            color: #9ca3af !important;
+            line-height: 1;
+            transition: color 180ms ease;
+        }
+        #internetStatus svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke: currentColor;
+        }
+        #internetStatus.is-online { color: #22c55e !important; }
+        #internetStatus.is-offline { color: #ef4444 !important; }
+    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -102,10 +122,22 @@
                         </svg>
                     </button>
                 </div>
-                <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    Update Cache
-                </button>
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <span id="internetStatus" role="status" aria-label="Checking internet connection"
+                        title="Checking internet connection" aria-live="polite">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </span>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        Update Cache
+                    </button>
+                </div>
             </header>
 
             <!-- PS Button -->
@@ -696,11 +728,6 @@
                         <p>T&uuml;rk&ccedil;e</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="it" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Italiano</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
                         <input type="radio" name="language" value="de" class="ml-2"
                             onchange="saveLanguage(this.value);">
                         <p>Deutsch</p>
@@ -914,6 +941,63 @@
     <script src="./includes/js/autoJbRetry.js"></script>
     <script src="./includes/js/events.js"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        // Perform one lightweight internet reachability check per page load.
+        // This is independent of the offline cache and does not delay WebKitty startup.
+        (function () {
+            function checkInternetConnection() {
+                var indicator = document.getElementById('internetStatus');
+                if (!indicator) return;
+
+                var finished = false;
+                var pingImage = new Image();
+                var timeoutId = setTimeout(function () {
+                    setConnectionStatus(false);
+                }, 5000);
+
+                function setConnectionStatus(isOnline) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timeoutId);
+                    pingImage.onload = null;
+                    pingImage.onerror = null;
+
+                    var statusClass = isOnline ? 'is-online' : 'is-offline';
+                    var statusColor = isOnline ? '#22c55e' : '#ef4444';
+                    var globe = indicator.querySelector('svg');
+
+                    indicator.classList.remove('is-online', 'is-offline');
+                    indicator.classList.add(statusClass);
+
+                    // Apply the status color directly to both the wrapper and SVG.
+                    // This avoids theme CSS or inherited styles overriding the icon.
+                    indicator.style.setProperty('color', statusColor, 'important');
+                    if (globe) {
+                        globe.style.setProperty('color', statusColor, 'important');
+                        globe.style.setProperty('stroke', statusColor, 'important');
+                        globe.setAttribute('stroke', statusColor);
+                    }
+
+                    indicator.setAttribute('aria-label', isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached');
+                    indicator.title = isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached';
+                }
+
+                pingImage.onload = function () { setConnectionStatus(true); };
+                pingImage.onerror = function () { setConnectionStatus(false); };
+                pingImage.src = 'https://www.google.com/favicon.ico?webkitty-connectivity=' + new Date().getTime();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkInternetConnection);
+            } else {
+                checkInternetConnection();
+            }
+        })();
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;
