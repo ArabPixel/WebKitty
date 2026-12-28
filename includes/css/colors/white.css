@@ -1,24 +1,12 @@
-:root {
-    --noir-black: #111111;
-    --noir-bg: #eaeaea;
-    --noir-panel: #ffffff;
-    --noir-elevated: #f5f5f5;
-    --noir-hover: #e5e5e5;
-    --noir-border: #c8c8c8;
-    --noir-muted: #666666;
-    --noir-white: #111111;
-}
-
 /* PlayStation mark */
 #ps-logo {
-    fill: var(--noir-white) !important;
+    fill: #111111 !important;
 }
 
 /* Initial screen */
 #initial-screen.compact {
-    background-color: var(--noir-panel) !important;
+    background-color: #ffffff !important;
 }
-
 
 /* Selected firmware / selection state */
 .fwSelected {
@@ -53,15 +41,15 @@
 
 /* Background utility classes */
 .bg-gray-900 {
-    background-color: var(--noir-bg);
+    background-color: #eaeaea;
 }
 
 .bg-gray-800 {
-    background-color: var(--noir-panel);
+    background-color: #ffffff;
 }
 
 .bg-gray-700 {
-    background-color: var(--noir-elevated);
+    background-color: #f5f5f5;
 }
 
 .bg-gray-700\/60 {
@@ -321,7 +309,6 @@ button:has(input[type="radio"]:checked) *,
     color: inherit !important;
     fill: currentColor;
 }
-
 
 /* White checkbox indicators:
    unchecked = dark gray, checked = white with a dark check mark. */
