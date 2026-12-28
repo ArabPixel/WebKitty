@@ -425,3 +425,12 @@ input[type="checkbox"]:checked {
     color: #111111 !important;
     -webkit-text-fill-color: #111111 !important;
 }
+
+/* White theme: Scroll down arrow */
+#scrollDown {
+    color: #111111 !important;
+}
+
+#scrollDown svg {
+    fill: #111111 !important;
+}
