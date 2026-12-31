@@ -203,7 +203,7 @@ function Loadpayloadlocal(PLfile, name, id, needsPayloadLoader, customPort) {
                     log("Failed to load with jailbreak id", 'orange');
                     return; 
                 }
-                if (confirm(window.lang.disabledBinloader)) {
+                if (confirm(window.lang.disabledBinloader) && isPS4Console()) {
                     Loadpayloadonline(PLfile);
                 }
             } else {

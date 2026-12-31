@@ -62,7 +62,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-permanent-uart.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin

@@ -1319,3 +1319,8 @@ html[dir="rtl"] #autoJbTimer {
 #exploitActions > button + button {
     margin-top: 8px;
 }
+
+/* for legacy browsers */
+#colors {
+  flex: 40%; /* or - flex: 0 50% - or - flex-basis: 50% - */
+}

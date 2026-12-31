@@ -99,7 +99,7 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "ps4-websrv.bin",
-    needsPayloadLoader: true,
+    needsPayloadLoader: true
   },
   {
     id: "NpFakeSignin",
@@ -175,7 +175,7 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "user-update-unblock.bin",
-    requiresInternet: true,
+    requiresInternet: true
   },
   {
     id: "user-update-block",
@@ -185,7 +185,7 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "user-update-block.bin",
-    requiresInternet: true,
+    requiresInternet: true
   },
   {
     id: "Linux512mb",
@@ -284,6 +284,17 @@ var payloadsList = [
     requiresInternet: true
   },
   {
+    id: "ps4Kstuff",
+    name: "PS4-Kstuff",
+    author: "ItzJokerZz",
+    description: "A library and payload for enabling PS4-HEN's patches as a standalone.<br>Enables kernel crash log",
+    specificFW: "4.74 - latest",
+    category: "advanced",
+    src: payloadsPath + "ps4-kstuff.bin",
+    requiresPayloadServer: true,
+    requiresInternet: true
+  },
+  {
     id: "PUPDecrypt",
     name: "PUP Decrypt",
     author: "andy-man",
@@ -330,7 +341,8 @@ var payloadsList = [
     description: "Enabled hardware based UART without a kernel patch, persists though updates.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-permanent-uart.bin"
+    src: payloadsPath + "ps4-permanent-uart.bin",
+    requiresInternet: true
   },
   {
     id: "RIFRenamer",

@@ -958,3 +958,8 @@ html[dir="rtl"] #autoJbTimer {
     flex-wrap: wrap;
     justify-content: center;
 }
+
+/* for legacy browsers */
+#colors {
+  flex: 40%; /* or - flex: 0 50% - or - flex-basis: 50% - */
+}

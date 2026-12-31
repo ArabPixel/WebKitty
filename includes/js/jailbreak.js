@@ -36,7 +36,7 @@ async function jailbreak() {
 
   // add one jailbreak attempt to stats
   // prevent double exploit attempt for 6.7x
-  if (storage.session.getBoolean('jailbreakNow', null) !== true && user.exploitChain !== EXPLOIT_CHAINS.BADHOIST) {
+  if (storage.session.getBoolean('jailbreakNow', null) !== true) {
     updateJbStats(1, 0);
   }
 

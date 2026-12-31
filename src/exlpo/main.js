@@ -69,8 +69,6 @@ function plog(tag, detail) {
     if (p === undefined) return;
     if (p === 0) {
       __lastP = 0;
-      var f = document.getElementById("fill");
-      if (f) f.style.width = "0%";
       if (m && (tag === "X1408S-RETRY" || tag === "X1408S-NOWIN")) {
         m.textContent = "Retry...";
         m.style.display = "block";
@@ -79,8 +77,6 @@ function plog(tag, detail) {
     }
     if (p <= __lastP) return;
     __lastP = p;
-    var f = document.getElementById("fill");
-    if (f) f.style.width = p + "%";
     if (p >= 100 && m) {
       m.style.display = "none";
     }
@@ -639,6 +635,10 @@ function run() {
         }
       }
       plog("X1408S-CHAIN", "cf2=0x" + cfpFound.toString(16) + " view=0x" + viewPtr.toString(16) + " base=0x" + baseAddr.toString(16) + " len=" + byteLen.toString() + " buf=0x" + bufferPtr.toString(16));
+      if (cfpFound.toString(16) == 0 && viewPtr.toString(16) == 0 && baseAddr.toString(16) == 0 && byteLen.toString() == 0 && bufferPtr.toString(16) == 0){
+        plog("Userland exploit failed, refresh and try again");
+        throw new Error();
+      }
       if (bufferPtr !== 0n) {
         var bufferD = readMem(bufferPtr, 128);
         plog("X1408S-BUF", "d=" + bufferD);
@@ -3390,6 +3390,7 @@ function run() {
                     return;
                   }
                   plog("X1408S-DONE", "ok");
+                  jailbreakSuccess();
                   return;
                 } else {
 
@@ -3416,20 +3417,10 @@ function run() {
 (function () {
   var logEl = document.getElementById("console");
   var scrollEl = document.getElementById("DebugConsole") || logEl;
-  var stEl = document.getElementById("hdr-st");
-  var barEl = document.getElementById("bar");
-  var fillEl = document.getElementById("fill");
-  var btn = document.getElementById("b");
-  var goldBtn = document.getElementById("btn-hen");
   var lines = [];
   var LOGMAX = 400;
   var origPlog = window.plog;
 
-  function setSt(text, cls) {
-    if (!stEl) return;
-    stEl.textContent = text;
-    stEl.className = "st" + (cls ? " " + cls : "");
-  }
 
   function classFor(text) {
     if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
@@ -3452,35 +3443,12 @@ function run() {
   }
   var sentDone = false;
 
-  function sendTail(reason) {
-    try {
-      var txt = "KEX14 " + reason + " attempt=" + (window.__kexAttempt || 1) + "\n" + lines.join("\n") + "\n";
-      if (navigator.sendBeacon) navigator.sendBeacon("/result", txt);
-    } catch (e) { }
-  }
 
   function statusFor(tag, detail) {
     var s = tag + " " + (detail || "");
     if (tag === "X1408S-DONE") {
-      setSt("DONE", "ok");
-      if (barEl) barEl.className = "ok";
-      if (fillEl) fillEl.style.width = "100%";
-      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
       addLine("Payload Loaded!", "ok");
-      if (typeof jailbreakSuccess == "function") jailbreakSuccess();
       return;
-    }
-    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
-      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
-      if (barEl) barEl.className = "bad";
-      return;
-    }
-    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-/.test(tag)) {
-      setSt("RUN", "run");
     }
   }
 
@@ -3495,9 +3463,7 @@ function run() {
     } catch (e) { }
     if (!sentDone && String(tag || "") === "X1408S-DONE") {
       sentDone = true;
-      sendTail("DONE");
     }
-    if (String(tag || "") === "X1408S-RETRY") sendTail("RETRY");
   };
 
   // Preserve the retry counter across the page's own reload.
@@ -3507,21 +3473,7 @@ function run() {
     window.__kexAttempt = 1;
   }
 
-  var m = /PlayStation/.test(navigator.userAgent || "");
-  setSt("READY", "");
-  addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
-
-  if (btn) {
-    btn.addEventListener("click", function () {
-      setSt("RUN", "run");
-      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
-    });
-  }
   window.addEventListener("error", function (e) {
     addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
-    sendTail("JS-ERR");
-  });
-  window.addEventListener("pagehide", function () {
-    sendTail("PAGEHIDE");
   });
 })();
