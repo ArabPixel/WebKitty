@@ -198,9 +198,12 @@ function exploitChain(value) {
     }
 }
 
+// force bareboneJb for bad hoist chain because it fails otherwise.
 function updateBareboneJB() {
     if (ui.bareboneJBInput) {
-        ui.bareboneJBInput.checked = user.bareboneJB;
+        var checked = user.bareboneJB == true || user.exploitChain === EXPLOIT_CHAINS.BADHOIST;
+        storage.set('bareboneJB', checked);
+        ui.bareboneJBInput.checked = checked;
     }
 }
 

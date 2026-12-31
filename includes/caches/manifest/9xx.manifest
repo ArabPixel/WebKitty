@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.7
-# Generated on 2026-12-28
+# Generated on 2026-12-31
 
 CACHE:
 ../../../
@@ -35,6 +35,7 @@ CACHE:
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
 ../../../includes/js/languages/ja.js
+../../../includes/js/languages/fr.js
 ../../../includes/js/languages/pl.js
 ../../../includes/js/languages/sk.js
 ../../../includes/assets/icons/webkitty.svg

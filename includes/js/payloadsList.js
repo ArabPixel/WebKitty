@@ -168,6 +168,26 @@ var payloadsList = [
     src: payloadsPath + "ps4-app2usb.bin"
   },
   {
+    id: "user-update-unblock",
+    name: "Unblock app patches modification",
+    author: "TheVorkMan",
+    description: "Unblocks app update patch modification. Can be used if other something had blocked updates for all or separate titles.",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "user-update-unblock.bin",
+    requiresInternet: true,
+  },
+  {
+    id: "user-update-block",
+    name: "Block app patches modification",
+    author: "TheVorkMan",
+    description: "Makes update patch modification for all apps impossible. Useful for blocking automatic app updates from PSN without setting NP enviroment.<br><strong>But makes any patch installation or removal impossible unless unblocked afterwards, including an installation through Package Installer!</strong>",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "user-update-block.bin",
+    requiresInternet: true,
+  },
+  {
     id: "Linux512mb",
     name: "Linux Loader 512MB (recommended)",
     author: "ps4boot<br>ArabPixel, rmux",

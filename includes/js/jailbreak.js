@@ -28,14 +28,15 @@ async function jailbreak() {
   log("Loading: " + payloadPath);
 
   // barebone exploit preferred? go to exploit file
-  if (user.bareboneJB) {
+  // bad hoist requires barebone, I am lazy to fix it to work without it.
+  if (user.bareboneJB || user.exploitChain === EXPLOIT_CHAINS.BADHOIST) {
     window.location.href = testModeUrl("./exploit.html");
     return;
   }
 
   // add one jailbreak attempt to stats
   // prevent double exploit attempt for 6.7x
-  if (storage.session.getBoolean('jailbreakNow', null) !== true) {
+  if (storage.session.getBoolean('jailbreakNow', null) !== true && user.exploitChain !== EXPLOIT_CHAINS.BADHOIST) {
     updateJbStats(1, 0);
   }
 
