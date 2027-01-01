@@ -81,5 +81,6 @@ window.lang = {
     "catppuccino": "Catppuccino",
     "jailbreakSuccess": "Jailbreak başarılı!",
     "alreadyJailbroken": "Zaten Jailbreak yapılmış ...",
-    "reloadAfterJbText": "Başarılı bir jailbreakten sonra sayfayı yeniden yükle"
+    "reloadAfterJbText": "Başarılı bir jailbreakten sonra sayfayı yeniden yükle",
+    "lockAllCurrentSettings": "Tüm Mevcut Ayarları Kilitle",
 }

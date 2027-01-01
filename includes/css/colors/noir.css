@@ -376,3 +376,10 @@ input[type="checkbox"]:not(:checked) {
 input[type="checkbox"]:checked {
     filter: none !important;
 }
+
+/* Disabled checkboxes should appear visibly subdued. */
+input[type="checkbox"]:disabled {
+    opacity: 0.55 !important;
+    filter: brightness(0.55) !important;
+    cursor: not-allowed;
+}

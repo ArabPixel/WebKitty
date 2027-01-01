@@ -81,5 +81,6 @@ window.lang = {
     "catppuccino": "Catppuccino",
     "jailbreakSuccess": "¡Jailbreak exitoso!",
     "alreadyJailbroken": "Ya se ha hecho jailbreak ...",
-    "reloadAfterJbText": "Recargar después de un jailbreak exitoso"
+    "reloadAfterJbText": "Recargar después de un jailbreak exitoso",
+    "lockAllCurrentSettings": "Bloquear todos los ajustes actuales",
 }

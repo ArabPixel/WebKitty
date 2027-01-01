@@ -89,4 +89,5 @@ window.lang = {
     "jailbreakSuccess": "Jailbreak thành công!",
     "alreadyJailbroken": "Đã Jailbreak trước đó...",
     "reloadAfterJbText": "Tải lại trang sau khi jailbreak thành công",
+    "lockAllCurrentSettings": "Khóa tất cả cài đặt hiện tại",
 }

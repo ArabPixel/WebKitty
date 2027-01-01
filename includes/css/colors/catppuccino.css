@@ -245,3 +245,9 @@ input[type="checkbox"]:checked {
 ::-webkit-scrollbar-track {
     background: #1f1714 !important;
 }
+
+/* Disabled checkboxes */
+input[type="checkbox"]:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed;
+}

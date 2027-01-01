@@ -408,3 +408,9 @@ input[type="checkbox"]:not(:checked) {
 input[type="checkbox"]:checked {
     filter: none !important;
 }
+
+/* Disabled checkboxes */
+input[type="checkbox"]:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed;
+}

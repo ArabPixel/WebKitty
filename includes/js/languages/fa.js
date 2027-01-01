@@ -88,4 +88,5 @@ window.lang = {
     "jailbreakSuccess": "جیلبریک با موفقیت انجام شد!",
     "alreadyJailbroken": "قبلاً جیلبریک شده است ...",
     "reloadAfterJbText": "بارگذاری مجدد پس از جیلبریک موفق",
+   "lockAllCurrentSettings": "قفل کردن همه تنظیمات فعلی",
 }

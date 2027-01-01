@@ -269,3 +269,9 @@ input[type="radio"]:checked {
     border-color: #d1d5db;
     /* Approximation for gray-300 */
 }
+
+/* Disabled checkboxes */
+input[type="checkbox"]:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed;
+}

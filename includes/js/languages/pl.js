@@ -89,4 +89,5 @@ window.lang = {
     "jailbreakSuccess": "Jailbreak zakończony pomyślnie!",
     "alreadyJailbroken": "Jailbreak już wykonany...",
     "reloadAfterJbText": "Odśwież po udanym jailbreaku",
+    "lockAllCurrentSettings": "Zablokuj wszystkie bieżące ustawienia",
 }
