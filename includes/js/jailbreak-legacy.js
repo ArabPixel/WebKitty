@@ -521,6 +521,8 @@ function _loadSettings() {
           autoJailbreak();
           updateBareboneJB();
           loadExploitChain();
+          updateLockAllCurrentSettings();
+          applySettingsLock();
           _context11.n = 3;
           break;
         case 2:

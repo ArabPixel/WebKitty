@@ -255,7 +255,18 @@ function applySettingsLock() {
         var elements = document.querySelectorAll(settingsSelectors[i]);
 
         for (var j = 0; j < elements.length; j++) {
-            elements[j].disabled = locked;
+            var element = elements[j];
+            element.disabled = locked;
+
+            var settingLabel = element.parentNode;
+
+            if (settingLabel && settingLabel.tagName === 'LABEL') {
+                if (locked) {
+                    settingLabel.classList.add('settings-locked');
+                } else {
+                    settingLabel.classList.remove('settings-locked');
+                }
+            }
         }
     }
 
