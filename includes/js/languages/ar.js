@@ -89,4 +89,5 @@ window.lang = {
   "jailbreakSuccess": "تم التعديل بنجاح!",
   "alreadyJailbroken": "تم التعديل مسبقاً ...",
   "reloadAfterJbText": "إعادة تحميل الصفحة بعد عملية التعديل",
+ "lockAllCurrentSettings": "قفل جميع الإعدادات الحالية",
 }

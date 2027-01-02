@@ -85,5 +85,6 @@ window.lang = {
     "catppuccino": "Коттопучино",
     "jailbreakSuccess": "Взлом успешен!",
     "alreadyJailbroken": "Уже взломан ...",
-    "reloadAfterJbText": "Перезагрузить после успешного взлома"
+    "reloadAfterJbText": "Перезагрузить после успешного взлома",
+    "lockAllCurrentSettings": "Заблокировать все текущие настройки",
 }

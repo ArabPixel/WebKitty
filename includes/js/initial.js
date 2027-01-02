@@ -17,6 +17,7 @@ var user = {
   ps4Fw: storage.getString('ps4Fw', null),                                  // Used for sending payload over network
   clearLog: true,
   bareboneJB: storage.getBoolean('bareboneJB', false),
+  lockAllCurrentSettings: storage.getBoolean('lockAllCurrentSettings', false),
   exploitChain: storage.getNumber('exploitChain', null),                    // Exploit chain method
   blockJailbreak: false,                                                    // Prevent double jailbreak execution
 };

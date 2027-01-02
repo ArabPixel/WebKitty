@@ -89,4 +89,5 @@ window.lang = {
     "jailbreakSuccess": "ジェイルブレイクに成功しました！",
     "alreadyJailbroken": "すでにジェイルブレイク済みです...",
     "reloadAfterJbText": "ジェイルブレイク成功後にページを再読み込み",
+    "lockAllCurrentSettings": "現在のすべての設定をロック",
 }

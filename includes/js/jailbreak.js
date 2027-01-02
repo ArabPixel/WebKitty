@@ -261,6 +261,8 @@ async function loadSettings() {
     autoJailbreak();
     updateBareboneJB();
     loadExploitChain();
+    updateLockAllCurrentSettings();
+    applySettingsLock();
   } catch (e) {
     alert("Error in loadSettings: " + e.message);
   }

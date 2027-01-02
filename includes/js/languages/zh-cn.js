@@ -92,6 +92,7 @@ window.lang = {
     "catppuccino": "猫咪卡布奇诺",
     "jailbreakSuccess": "越狱成功！",
     "reloadAfterJbText": "越狱成功后重新加载页面",
+    "lockAllCurrentSettings": "锁定所有当前设置",
     "payloadCategories": {
         "tools": "工具",
         "linux": "Linux",

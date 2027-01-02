@@ -89,4 +89,5 @@ window.lang = {
     "jailbreakSuccess": "Jailbreak uğurla tamamlandı!",
     "alreadyJailbroken": "Jailbreak artıq aktivdir...",
     "reloadAfterJbText": "Jailbreak uğurla tamamlandıqdan sonra səhifəni yenilə",
+    "lockAllCurrentSettings": "Bütün cari parametrləri kilidlə",
 }

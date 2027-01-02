@@ -166,6 +166,7 @@ function applyLanguage(lang) {
         updateText(ui.settingsPopup.querySelector('#scanPayLoader'), 'scanPayloadLoader');
         updateText(ui.settingsPopup.querySelector('#shutdownServerBtn'), 'shutdownServerBtn');
         updateText(ui.settingsPopup.querySelector('#reloadAfterJbText'), 'reloadAfterJbText');
+        updateText(ui.settingsPopup.querySelector('#lockAllCurrentSettings'), 'lockAllCurrentSettings');
         updateText(document.getElementById('autoJbText'), 'autoJbOption');
     }
 

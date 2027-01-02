@@ -89,4 +89,5 @@ window.lang = {
     "jailbreakSuccess": "Jailbreak úspešný!",
     "alreadyJailbroken": "Už jailbreaknuté ...",
     "reloadAfterJbText": "Reštart po úspešnom jailbreaku",
+    "lockAllCurrentSettings": "Uzamknúť všetky aktuálne nastavenia",
 }

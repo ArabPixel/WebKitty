@@ -1,3 +1,5 @@
+var lastScrollY = 0;
+var lastSection = "initial";
 // DOM event listeners and popup toggle functions.
 
 // Scroll snap (PS4 only)
@@ -160,6 +162,7 @@ function chooseFanThreshold() {
 
 // Settings handlers
 function setAdvancedPayloads(inputState) {
+    if (user.lockAllCurrentSettings) return;
     user.advancedPayloads = inputState;
     storage.set('advancedPayloads', inputState);
     if (inputState) {
@@ -189,6 +192,7 @@ function loadExploitChain() {
 
 // Saves exploit chain choice to storage and updates user state
 function exploitChain(value) {
+    if (user.lockAllCurrentSettings) return;
     storage.set('exploitChain', value);
     user.exploitChain = parseFloat(value);
     if (ui.exploitChainLabel){
@@ -208,9 +212,75 @@ function updateBareboneJB() {
 }
 
 function setBareboneJB(checked) {
+    if (user.lockAllCurrentSettings) return;
     storage.set('bareboneJB', checked);
     user.bareboneJB = checked;
 }
+// Lock All Current Settings
+function updateLockAllCurrentSettings() {
+    var lockInput = document.getElementById('lockAllCurrentSettingsInput');
+
+    if (lockInput) {
+        lockInput.checked = user.lockAllCurrentSettings;
+    }
+}
+
+function setLockAllCurrentSettings(checked) {
+    user.lockAllCurrentSettings = checked;
+    storage.set('lockAllCurrentSettings', checked);
+
+    updateLockAllCurrentSettings();
+    applySettingsLock();
+}
+
+function applySettingsLock() {
+    var locked = user.lockAllCurrentSettings;
+
+    var settingsSelectors = [
+        'input[name="goldhen"]',
+        'input[name="exploitChain"]',
+        'input[name="hen"]',
+        'input[name="hen2"]',
+        'input[name="language"]',
+        'input[name="theme"]',
+        'input[name="colorTheme"]',
+        '#advancedPayloadsInput',
+        '#autoJb',
+        '#autoJbRetry',
+        '#reloadAfterJbInput',
+        '#bareboneJBInput'
+    ];
+
+    for (var i = 0; i < settingsSelectors.length; i++) {
+        var elements = document.querySelectorAll(settingsSelectors[i]);
+
+        for (var j = 0; j < elements.length; j++) {
+            var element = elements[j];
+            element.disabled = locked;
+
+            var settingLabel = element.parentNode;
+
+            if (settingLabel && settingLabel.tagName === 'LABEL') {
+                if (locked) {
+                    settingLabel.classList.add('settings-locked');
+                } else {
+                    settingLabel.classList.remove('settings-locked');
+                }
+            }
+        }
+    }
+
+    // Keep the Lock All Current Settings checkbox available.
+    var lockInput = document.getElementById('lockAllCurrentSettingsInput');
+
+    if (lockInput) {
+        lockInput.disabled = false;
+    }
+}
+
+// Apply saved lock state when the page initializes.
+updateLockAllCurrentSettings();
+applySettingsLock();
 
 function clearStats() {
     if (!confirm(window.lang.clearStatsConfirm)) return;

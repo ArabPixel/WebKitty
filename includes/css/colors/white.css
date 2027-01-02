@@ -367,14 +367,21 @@ input[type="radio"]:checked {
     background-color: #111111 !important;
 }
 
-/* White checkbox state contrast:
-   unchecked controls are dimmed; checked controls retain the white accent. */
+/* White theme checkbox states:
+   unchecked = dimmed, checked = white,
+   disabled = visibly subdued. */
 input[type="checkbox"]:not(:checked) {
     filter: brightness(0.55) !important;
 }
 
 input[type="checkbox"]:checked {
     filter: none !important;
+}
+
+input[type="checkbox"]:disabled {
+    opacity: 0.55 !important;
+    filter: brightness(0.55) !important;
+    cursor: not-allowed;
 }
 
 /* White theme: header utility buttons and icons. */
@@ -433,4 +440,15 @@ input[type="checkbox"]:checked {
 
 #scrollDown svg {
     fill: #111111 !important;
+}
+
+/* Lock All Current Settings */
+.settings-locked {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+.settings-locked,
+.settings-locked * {
+    color: #808080 !important;
 }
